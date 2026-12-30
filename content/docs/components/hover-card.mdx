@@ -1,0 +1,48 @@
+---
+title: Hover Card
+description: Previews what a link leads to.
+---
+
+<Example id="hover_card/profile" title="Hover card on a name" tall />
+
+## Usage
+
+Give the card a name for screen readers and the control it belongs to.
+
+```rust
+let author = Link::new("author", "Ana Souza").href("https://example.com/ana");
+HoverCard::new("author-card", "About Ana Souza", author)
+    .child("Maintains the design system.");
+```
+
+The card opens after the pointer rests on the trigger for 700ms, or after the trigger has had keyboard focus for the same time. It closes 300ms after the pointer and the focus leave, which gives the pointer time to move into the card. Escape or a click outside closes it at once.
+
+The card is 256px wide. Change it with a style method, for example `.w(px(320.))`.
+
+### Keep the content available elsewhere
+
+The card cannot be the only way to reach something. It never takes focus, Tab skips the controls inside it, and touch users may never see it. Use it to preview what the trigger opens, and keep the same information and actions there.
+
+Use [Popover](/docs/components/popover) when people have to work with the content, and [Tooltip](/docs/components/tooltip) for a short hint.
+
+## Examples
+
+### Side and alignment
+
+`side` and `align` say where it opens. It moves to the opposite side when it does not fit in the window.
+
+<Example id="hover_card/placement" title="Hover cards on each side" tall />
+
+## API
+
+### HoverCard
+
+<ApiTable name="HoverCard" />
+
+### Side
+
+<ApiTable name="Side" />
+
+### Align
+
+<ApiTable name="Align" />

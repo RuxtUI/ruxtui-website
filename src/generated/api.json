@@ -1012,6 +1012,160 @@
       "children": false,
       "kind": "struct"
     },
+    "DatePicker": {
+      "docs": "Field that picks a date, or a range of dates, in a `Calendar` that opens below it.\n\nIt is controlled: the caller keeps the date, passes it to `selected` and updates it in `on_change`. For a range, use `selected_range` and `on_range_change` instead. It fills the width of its container.\n\nEnter, Space and Down open the calendar at the selected day, where the keys are those of `Calendar`. Picking the day, or the second end of a range, closes it and gives the focus back to the field. So does Escape, which picks nothing. A date cannot be typed.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a date picker without a date. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "placeholder",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Text shown while there is no date."
+        },
+        {
+          "name": "selected",
+          "params": [
+            "date: Option<Date>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the selected day."
+        },
+        {
+          "name": "selected_range",
+          "params": [
+            "range: Option<DateRange>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Makes it pick a range, and sets the selected one."
+        },
+        {
+          "name": "format",
+          "params": [
+            "format: impl Fn(&Date) -> T + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how the field writes a date. By default it is like `2026-12-29`. In a range, it writes each end."
+        },
+        {
+          "name": "today",
+          "params": [
+            "date: Date"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the day marked as the current one. By default it is `Date::today`."
+        },
+        {
+          "name": "earliest",
+          "params": [
+            "date: Date"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the first day the user can pick."
+        },
+        {
+          "name": "latest",
+          "params": [
+            "date: Date"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the last day the user can pick."
+        },
+        {
+          "name": "disabled_days",
+          "params": [
+            "filter: impl Fn(&Date) -> bool + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Disables the days for which `filter` returns `true`. A range can still go over them."
+        },
+        {
+          "name": "first_weekday",
+          "params": [
+            "weekday: Weekday"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the day in the first column. By default it is Sunday."
+        },
+        {
+          "name": "names",
+          "params": [
+            "names: CalendarNames"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Replaces the English names of the calendar."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "invalid",
+          "params": [
+            "invalid: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks the date as invalid."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&Date, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the day the user picked."
+        },
+        {
+          "name": "on_range_change",
+          "params": [
+            "handler: impl Fn(&DateRange, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new range after each pick. It has no end after the first one."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "DescriptionList": {
       "docs": "Names and values, such as the details of an order.",
       "methods": [
@@ -1093,6 +1247,52 @@
       "members": [],
       "styled": true,
       "children": true,
+      "kind": "struct"
+    },
+    "DropdownMenu": {
+      "docs": "Menu of actions that opens from a button.\n\nGive it the button: DropdownMenu replaces its `on_click`, and screen readers use its label as the name of the menu. It keeps by itself whether it is open.\n\nEnter, Space, Down and Up open the menu from the button. In the menu, the arrows, Home, End and the first letters of a name move, and Enter or Space choose. Space leaves the menu open on a checkbox or a radio item. Right opens a submenu, Left and Escape go back one menu, and Tab closes them all. Focus then goes back to the button.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "trigger: Button"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty menu attached to `trigger`. The `id` must be unique in the window."
+        },
+        {
+          "name": "menu",
+          "params": [
+            "menu: MenuList"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the items."
+        },
+        {
+          "name": "side",
+          "params": [
+            "side: Side"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Side of the button where it opens. The default is below."
+        },
+        {
+          "name": "align",
+          "params": [
+            "align: Align"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "How it lines up with the button. The default is the start."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
       "kind": "struct"
     },
     "EmptyState": {
@@ -1202,6 +1402,44 @@
       ],
       "members": [],
       "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "HoverCard": {
+      "docs": "Card with a preview of what its trigger leads to, such as a profile behind a name.\n\nIt opens when the pointer rests on the trigger or the trigger gets keyboard focus, and closes shortly after they leave. The pointer can move into the card. Escape or a click outside closes it.\n\nThe card never takes focus and Tab skips what is inside it. Touch users may never see it either, so its content must also be available somewhere else, such as the page that the trigger opens.\n\n`Styled` methods adjust the card, for example `.w(px(320.))`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>",
+            "trigger: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a card attached to `trigger`, which should be a control, such as a `Link`, so that the keyboard reaches it. Screen readers use `label` as the name of the card. The `id` must be unique in the window."
+        },
+        {
+          "name": "side",
+          "params": [
+            "side: Side"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Side of the trigger where it opens. The default is below."
+        },
+        {
+          "name": "align",
+          "params": [
+            "align: Align"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "How it lines up with the trigger. The default is centered."
+        }
+      ],
+      "members": [],
+      "styled": true,
       "children": true,
       "kind": "struct"
     },
@@ -1635,6 +1873,149 @@
       "children": false,
       "kind": "struct"
     },
+    "MenuEntry": {
+      "docs": "One item of a `MenuList`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an item that runs an action."
+        },
+        {
+          "name": "checkbox",
+          "params": [
+            "label: impl Into<SharedString>",
+            "checked: bool"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an item that turns something on and off. The caller keeps the value and changes it in `on_click`."
+        },
+        {
+          "name": "radio",
+          "params": [
+            "label: impl Into<SharedString>",
+            "selected: bool"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates one of several options of which one is selected. The caller keeps the selection and changes it in `on_click`."
+        },
+        {
+          "name": "submenu",
+          "params": [
+            "label: impl Into<SharedString>",
+            "menu: MenuList"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an item that opens another menu to its side."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the label."
+        },
+        {
+          "name": "shortcut",
+          "params": [
+            "binding: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a shortcut, written as in `Kbd::shortcut`. The application binds the keys."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes no clicks and the keyboard skips it."
+        },
+        {
+          "name": "destructive",
+          "params": [
+            "destructive: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks an action that deletes or cannot be undone."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called on click, or on Enter or Space. The menu is already closed, and focus is back where it was. An item with a submenu opens it instead."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "MenuList": {
+      "docs": "The items of a menu, in groups.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty list."
+        },
+        {
+          "name": "item",
+          "params": [
+            "item: MenuEntry"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds an item."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = MenuEntry>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds several items. An `Option` adds one or none."
+        },
+        {
+          "name": "group",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Starts a group with a heading. It goes on until the next group or separator."
+        },
+        {
+          "name": "separator",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a line between items."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "NumberInputChange": {
       "docs": "Events emitted by a `NumberInput`. Listen with `cx.subscribe`.",
       "methods": [],
@@ -1766,28 +2147,28 @@
       "kind": "struct"
     },
     "Side": {
-      "docs": "Side of the trigger where a floating element opens. It moves to the opposite side when it does not fit in the window.",
+      "docs": "Side of the trigger where a floating element opens, or edge of the window that a `Sheet` comes from. A floating element moves to the opposite side when it does not fit in the window.",
       "methods": [],
       "members": [
         {
           "name": "Top",
           "type": null,
-          "docs": "Above the trigger."
+          "docs": "Above the trigger, or the top edge."
         },
         {
           "name": "Right",
           "type": null,
-          "docs": "To the right of the trigger."
+          "docs": "To the right of the trigger, or the right edge."
         },
         {
           "name": "Bottom",
           "type": null,
-          "docs": "Below the trigger."
+          "docs": "Below the trigger, or the bottom edge."
         },
         {
           "name": "Left",
           "type": null,
-          "docs": "To the left of the trigger."
+          "docs": "To the left of the trigger, or the left edge."
         }
       ],
       "styled": false,
@@ -2002,6 +2383,70 @@
       "children": false,
       "kind": "struct"
     },
+    "Rating": {
+      "docs": "Score shown as stars.\n\nIt is controlled: the caller keeps the value and updates it in `on_change`. Without `on_change` it is read only, and screen readers announce it as a picture, such as \"Average: 4.5 of 5 stars\".\n\nThe user picks whole stars, and the pointer previews them. Like in `RadioGroup`, Tab stops once, and the arrows, Home and End move through the stars and select them: Right and Down add a star, Left and Up remove one.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a rating with five empty stars. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "value",
+          "params": [
+            "value: f32"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how many stars are filled. A fraction fills part of a star, and 0 means that there is no score yet. Values outside the range are clamped."
+        },
+        {
+          "name": "count",
+          "params": [
+            "count: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the number of stars."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size of the stars: 16px, 20px or 24px."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&f32, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the number of stars the user selected, always a whole number."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "ScrollAxes": {
       "docs": "Directions in which a `ScrollArea` moves.",
       "methods": [],
@@ -2150,6 +2595,70 @@
       "children": false,
       "kind": "struct"
     },
+    "Sheet": {
+      "docs": "Panel that slides in from an edge of the window, over the page.\n\nIt works like `Dialog`: render it always, set `open`, and close it in `on_close`, which runs on Escape, on the close button and on a click outside. While open, Tab stays inside. Closing gives focus back to the control that had it.\n\nOn the left and on the right it is as tall as the window. At the top and at the bottom it is as wide as the window and as tall as its content. Content that does not fit scrolls between the title and the footer.\n\nIt slides out when it closes, so keep passing the same content.\n\n`Styled` methods adjust the panel, for example `.max_w(px(560.))`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a closed sheet on the right. The `id` must be unique in the window."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Supporting text below the title."
+        },
+        {
+          "name": "side",
+          "params": [
+            "side: Side"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Edge of the window that it comes from."
+        },
+        {
+          "name": "open",
+          "params": [
+            "open: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether it is open."
+        },
+        {
+          "name": "action",
+          "params": [
+            "action: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a control to the footer, which is a column. Call it once for each, the main action first."
+        },
+        {
+          "name": "on_close",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user asks to close the sheet."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
     "Skeleton": {
       "docs": "Placeholder with the shape of content that is still loading.\n\nIt has no size of its own: set one with the `Styled` methods. Screen readers skip it, so also say that something is loading, for example with a `Spinner`.",
       "methods": [
@@ -2263,6 +2772,106 @@
           "returns": "Self",
           "associated": false,
           "docs": "Sets the color. Without it, the spinner takes the color of the text."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Step": {
+      "docs": "One step of a `Stepper`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a step with a title."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a text under the title."
+        },
+        {
+          "name": "invalid",
+          "params": [
+            "invalid: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks a step that has something to fix."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, the user cannot choose the step. Its look stays the same."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Stepper": {
+      "docs": "Steps of a process, and how far the user is.\n\nIt is controlled: the caller keeps the index of the current step. The steps before it are done and the ones after it are upcoming.\n\nWith `on_change` every step is a button, reached with Tab and chosen with Enter or Space. Without it, the stepper only shows progress.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty stepper. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "steps",
+          "params": [
+            "steps: impl IntoIterator<Item = Step>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the steps, from the first to the last."
+        },
+        {
+          "name": "current",
+          "params": [
+            "index: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the index of the current step. The number of steps means that all of them are done."
+        },
+        {
+          "name": "vertical",
+          "params": [
+            "vertical: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Puts the steps in a column, with the text beside the numbers."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the step the user chose."
         }
       ],
       "members": [],

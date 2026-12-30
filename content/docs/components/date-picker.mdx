@@ -1,0 +1,100 @@
+---
+title: Date Picker
+description: Picks a date or a range in a calendar that opens below the field.
+---
+
+<Example id="date_picker/interaction" title="Date picker" tall="popup" />
+
+## Usage
+
+```rust
+DatePicker::new("due", "Due date")
+    .placeholder("Pick a date")
+    .selected(Date::new(2026, 12, 29))
+    .on_change(|date, _window, _cx| println!("{date}"));
+```
+
+The caller keeps the date and updates it in `on_change`. The date picker opens and closes by itself. It uses the `Date` and `DateRange` of [Calendar](/docs/components/calendar).
+
+A date picker fills the width it is given. Screen readers announce the label passed to `new`, but it is not drawn, so put it in a [Field](/docs/components/field).
+
+A date cannot be typed: the calendar is the only way to pick one. For a date far from today, such as a birthday, Page Up and Page Down with Shift move by a year.
+
+## Keyboard
+
+| Key                  | Action                                           |
+| -------------------- | ------------------------------------------------ |
+| Enter, Space or Down | Opens the calendar, at the selected day or today |
+| Arrows               | Move by a day or a week                          |
+| Home, End            | Go to the ends of the week                       |
+| Page Up, Page Down   | Move by a month, or by a year with Shift         |
+| Enter or Space       | Picks the day                                    |
+| Tab                  | Moves between the days and the month buttons     |
+| Escape               | Closes the calendar without picking              |
+
+When the calendar closes, the focus goes back to the field.
+
+## Examples
+
+### Range
+
+The calendar stays open until the second pick. If the user closes it before that, `end` is `None` and the next pick ends the range.
+
+<Example id="date_picker/range" title="Date picker for a range" tall="popup" />
+
+### Text of the date
+
+By default a date is written like `2026-12-29`. Pass `format` to write it another way. In a range, it writes each end.
+
+```rust
+DatePicker::new("due", "Due date")
+    .selected(Some(Date::today()))
+    .format(|date| format!("{:02}/{:02}/{}", date.day(), date.month(), date.year()));
+```
+
+### Limits and disabled days
+
+They work as in Calendar, and so do `names`, `first_weekday` and `today`.
+
+```rust
+let today = Date::today();
+DatePicker::new("visit", "Visit")
+    .earliest(today)
+    .latest(today.add_months(3))
+    .disabled_days(|date| matches!(date.weekday(), Weekday::Saturday | Weekday::Sunday));
+```
+
+### Invalid
+
+`invalid` changes the outline. The message goes in the field.
+
+```rust
+Field::new("start-field", "Start")
+    .error(Some("Pick the day it starts"))
+    .child(DatePicker::new("start", "Start").invalid(true));
+```
+
+### Sizes and disabled
+
+The heights match a select, a button and a text field of the same size. A disabled date picker keeps showing its date, but takes neither focus nor clicks.
+
+```rust
+DatePicker::new("created", "Created")
+    .selected(Date::new(2026, 12, 29))
+    .size(tokens::ControlSize::Sm)
+    .disabled(true);
+```
+
+## API
+
+### DatePicker
+
+<ApiTable name="DatePicker" />
+
+### Date
+
+<ApiTable name="Date" />
+
+### DateRange
+
+<ApiTable name="DateRange" />

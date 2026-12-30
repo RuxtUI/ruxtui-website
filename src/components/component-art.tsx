@@ -1,4 +1,5 @@
 import {
+  CalendarDays,
   Check,
   ChevronDown,
   ChevronRight,
@@ -12,6 +13,7 @@ import {
   Minus,
   Plus,
   Search,
+  Star,
   X,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -188,6 +190,12 @@ const DRAWINGS: Record<string, ReactNode> = {
       </span>
     </div>
   ),
+  'date-picker': (
+    <div className={`${SURFACE} flex w-40 items-center gap-2 px-2.5 py-1.5`}>
+      <CalendarDays className={`size-3.5 ${MUTED}`} />
+      <span>2026-12-30</span>
+    </div>
+  ),
   'description-list': (
     <div className="grid w-44 grid-cols-2 gap-x-4 gap-y-2.5">
       <span className={MUTED}>Order</span>
@@ -207,6 +215,18 @@ const DRAWINGS: Record<string, ReactNode> = {
           <span className="rounded-md border px-2 py-1">Cancel</span>
           <span className={`${DESTRUCTIVE} rounded-md px-2 py-1`}>Delete</span>
         </div>
+      </div>
+    </div>
+  ),
+  'dropdown-menu': (
+    <div className="flex flex-col items-start gap-1">
+      <span className={`${SURFACE} flex items-center gap-1 px-2 py-1 font-medium`}>
+        File
+        <ChevronDown className="size-3" />
+      </span>
+      <div className={`${SURFACE} flex w-32 flex-col p-1 shadow-sm`}>
+        <span className="rounded bg-fd-muted px-2 py-0.5">Rename</span>
+        <span className="px-2 py-0.5">Duplicate</span>
       </div>
     </div>
   ),
@@ -234,6 +254,18 @@ const DRAWINGS: Record<string, ReactNode> = {
       <div className={`${SURFACE} flex flex-col gap-2.5 p-3`}>
         <Toggle on label="Use a proxy" />
         <span className={`${LINE} w-2/3`} />
+      </div>
+    </div>
+  ),
+  'hover-card': (
+    <div className="flex flex-col items-center gap-1.5">
+      <span className="font-medium underline underline-offset-4">Ana Souza</span>
+      <div className={`${SURFACE} flex w-40 items-center gap-2 p-2.5 shadow-sm`}>
+        <span className="size-7 rounded-full bg-fd-foreground/10" />
+        <div className="flex flex-1 flex-col gap-1.5">
+          <span className={`${LINE} w-full`} />
+          <span className={`${LINE} w-2/3`} />
+        </div>
       </div>
     </div>
   ),
@@ -325,6 +357,13 @@ const DRAWINGS: Record<string, ReactNode> = {
       <Radio label="Only my team" />
     </div>
   ),
+  rating: (
+    <div className="flex gap-1">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <Star key={star} className={`size-5 ${star < 5 ? 'fill-current' : MUTED}`} />
+      ))}
+    </div>
+  ),
   'scroll-area': (
     <div className={`${SURFACE} flex h-24 w-36 justify-between overflow-hidden p-1`}>
       <div className="flex flex-col divide-y px-2">
@@ -357,6 +396,15 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className="font-medium">Billing</span>
     </div>
   ),
+  sheet: (
+    <div className="flex h-24 w-44 justify-end overflow-hidden rounded-lg border bg-fd-foreground/15">
+      <div className="flex w-24 flex-col gap-2 bg-fd-background p-2.5">
+        <span className="font-medium">Edit profile</span>
+        <span className={`${LINE} w-full`} />
+        <span className={`mt-auto rounded-md py-1 text-center font-medium ${PRIMARY}`}>Save</span>
+      </div>
+    </div>
+  ),
   skeleton: (
     <div className="flex w-44 items-center gap-3">
       <span className="size-10 rounded-full bg-fd-foreground/10" />
@@ -373,6 +421,17 @@ const DRAWINGS: Record<string, ReactNode> = {
     </div>
   ),
   spinner: <LoaderCircle className="size-7" />,
+  stepper: (
+    <div className="flex items-center gap-1.5 font-medium">
+      <span className={`grid size-6 place-items-center rounded-full ${PRIMARY}`}>
+        <Check className="size-3.5" />
+      </span>
+      <span className="h-px w-6 bg-fd-foreground" />
+      <span className={`grid size-6 place-items-center rounded-full ${PRIMARY}`}>2</span>
+      <span className="h-px w-6 bg-fd-border" />
+      <span className="grid size-6 place-items-center rounded-full border">3</span>
+    </div>
+  ),
   switch: (
     <div className="flex flex-col gap-2.5 font-medium">
       <Toggle on label="Security alerts" />
