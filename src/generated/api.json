@@ -299,6 +299,34 @@
       "children": true,
       "kind": "struct"
     },
+    "ButtonGroup": {
+      "docs": "Related buttons joined in one row.\n\nGive every button the same variant and size. To keep a choice pressed, use `ToggleGroup`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty group. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "buttons",
+          "params": [
+            "buttons: impl IntoIterator<Item = Button>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the buttons, from left to right."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Card": {
       "docs": "Surface that groups related content.\n\nCompose it with `CardHeader`, `CardContent` and `CardFooter`; every part is optional. `Styled` methods adjust the card, for example `.w(px(360.))`.",
       "methods": [
@@ -542,6 +570,61 @@
       ],
       "members": [],
       "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
+    "Field": {
+      "docs": "Form control with its label, help text and error message.\n\nAdd the control with `.child(...)`. The error takes the place of the description, and screen readers announce it when it appears. The control has its own invalid state, such as `Input::set_invalid`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a field without a control. The `id` must be unique in the window."
+        },
+        {
+          "name": "target",
+          "params": [
+            "target: FocusHandle"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the control that receives focus when the label is clicked."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds help text under the control."
+        },
+        {
+          "name": "error",
+          "params": [
+            "error: Option<impl Into<SharedString>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Says what is wrong with the value. `None` means that nothing is."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Dims the label and ignores clicks on it, to match a disabled control."
+        }
+      ],
+      "members": [],
+      "styled": false,
       "children": true,
       "kind": "struct"
     },
@@ -808,6 +891,61 @@
       "children": false,
       "kind": "struct"
     },
+    "RadioGroup": {
+      "docs": "List that picks one option and shows all of them.\n\nIt is controlled, like `Select`: the caller keeps the index of the selected option and updates it in `on_change`.\n\nTab stops once in the group. The arrows, Home and End move through the options and select them.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty group. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "options",
+          "params": [
+            "options: impl IntoIterator<Item = impl Into<SharedString>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the options, in the order they appear."
+        },
+        {
+          "name": "selected",
+          "params": [
+            "index: Option<usize>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the index of the selected option."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the option the user selected."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Select": {
       "docs": "Field that picks one option from a list.\n\nIt is controlled: the caller keeps the index of the selected option and updates it in `on_change`. It fills the width of its container.\n\nUp, Down, Enter and Space open the list. While it is open, the arrows, Home, End and the first letter of an option move through it, Enter or Space choose, and Escape or Tab close it.",
       "methods": [
@@ -922,6 +1060,71 @@
       "children": false,
       "kind": "struct"
     },
+    "Slider": {
+      "docs": "Bar that picks a number by dragging.\n\nIt is controlled: the caller keeps the value, passes it to `value` and updates it in `on_change`, which also runs while dragging. It fills the width of its container.\n\nThe arrows move one step, Page Up and Page Down move ten, Home and End go to the limits.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a slider from 0 to 100, in steps of 1. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "range",
+          "params": [
+            "min: f32",
+            "max: f32"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the smallest and the largest value."
+        },
+        {
+          "name": "step",
+          "params": [
+            "step: f32"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the distance between two values.\n\n# Panics\n\nIf `step` is not greater than 0."
+        },
+        {
+          "name": "value",
+          "params": [
+            "value: f32"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the current value."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&f32, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new value while the user moves the slider."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Spinner": {
       "docs": "Turning circle for work of unknown length.\n\nIt stands still when the application asks GPUI for reduced motion. For work that can be measured, use `Progress`. A `Button` has its own `loading` state.",
       "methods": [
@@ -998,6 +1201,164 @@
           "returns": "Self",
           "associated": false,
           "docs": "Called with the new value when the user flips the switch."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "ToggleVariant": {
+      "docs": "Appearance of a `Toggle`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Default",
+          "type": null,
+          "docs": "No outline."
+        },
+        {
+          "name": "Outline",
+          "type": null,
+          "docs": "With an outline."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Toggle": {
+      "docs": "Button that stays pressed, such as Bold in a text editor.\n\nIt is controlled: the caller keeps the value, passes it to `pressed` and updates it in `on_change`. For a setting with a visible name, use `Switch`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a toggle that is not pressed. The `id` must be unique in the window."
+        },
+        {
+          "name": "icon_only",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>",
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a square toggle that shows only an icon. Screen readers announce `label`."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the label."
+        },
+        {
+          "name": "pressed",
+          "params": [
+            "pressed: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether it is pressed."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: ToggleVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the appearance."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&bool, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new value when the user presses it."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "ToggleGroup": {
+      "docs": "Row of related `Toggle`s, such as the text styles of an editor.\n\nTab stops once in the group, at the first pressed item. The arrows, Home and End move through the items without pressing them. Each `Toggle` keeps its own value, so the caller decides whether one or many can be pressed.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty group. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = Toggle>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the items. Their `id`s only need to be unique in the group."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: ToggleVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the appearance of every item."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size of every item."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Disables every item."
         }
       ],
       "members": [],

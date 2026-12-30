@@ -1,0 +1,33 @@
+---
+title: Radio Group
+description: Picks one option and shows all of them.
+---
+
+<Example id="radio_group/interaction" title="Radio group" />
+
+## Usage
+
+```rust
+RadioGroup::new("visibility", "Visibility")
+    .options(["Private", "Team", "Public"])
+    .selected(Some(0))
+    .on_change(|index, _window, _cx| println!("{index}"));
+```
+
+The caller keeps the index of the selected option and updates it in `on_change`. With more than about five options, use [Select](/docs/components/select).
+
+Tab stops once in the group, at the selected option. The arrows, Home and End move through the options and select them.
+
+## Examples
+
+### Disabled
+
+A disabled group takes neither focus nor clicks.
+
+<Example id="radio_group/disabled" title="Disabled radio group" />
+
+## API
+
+### RadioGroup
+
+<ApiTable name="RadioGroup" />

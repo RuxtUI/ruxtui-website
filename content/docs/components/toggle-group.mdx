@@ -1,0 +1,33 @@
+---
+title: Toggle Group
+description: A row of related toggles.
+---
+
+<Example id="toggle_group/multiple" title="Text styles" />
+
+## Usage
+
+```rust
+ToggleGroup::new("style", "Text style").items([
+    Toggle::icon_only("bold", "Bold", IconName::LetterB).pressed(true),
+    Toggle::icon_only("italic", "Italic", IconName::Italic),
+]);
+```
+
+The items are [toggles](/docs/components/toggle), and the group gives them its variant and size.
+
+Tab stops once in the group, at the first pressed item. The arrows, Home and End move through the items without pressing them.
+
+## Examples
+
+### One at a time
+
+Each toggle keeps its own value, so the caller decides how many can be pressed.
+
+<Example id="toggle_group/single" title="Text alignment" />
+
+## API
+
+### ToggleGroup
+
+<ApiTable name="ToggleGroup" />

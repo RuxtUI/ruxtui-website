@@ -1,0 +1,31 @@
+---
+title: Button Group
+description: Related buttons joined in one row.
+---
+
+<Example id="button_group/actions" title="Message actions" />
+
+## Usage
+
+```rust
+ButtonGroup::new("history", "History").buttons([
+    Button::new("undo", "Undo").variant(ButtonVariant::Outline),
+    Button::new("redo", "Redo").variant(ButtonVariant::Outline),
+]);
+```
+
+Give every [button](/docs/components/button) the same variant and size. To keep a choice pressed, use [Toggle Group](/docs/components/toggle-group).
+
+## Examples
+
+### Filled buttons
+
+A thin gap separates them, since they have no border.
+
+<Example id="button_group/filled" title="Merge button with options" />
+
+## API
+
+### ButtonGroup
+
+<ApiTable name="ButtonGroup" />

@@ -1,0 +1,34 @@
+---
+title: Toggle
+description: A button that stays pressed.
+---
+
+<Example id="toggle/interaction" title="Toggle" />
+
+## Usage
+
+```rust
+Toggle::icon_only("bold", "Bold", IconName::LetterB)
+    .pressed(true)
+    .on_change(|pressed, _window, _cx| println!("{pressed}"));
+```
+
+The caller keeps the value and updates it in `on_change`. For a setting with a visible name, use [Switch](/docs/components/switch).
+
+## Examples
+
+### Variants
+
+The outline helps when the toggle stands alone.
+
+<Example id="toggle/variants" title="Toggle variants" />
+
+## API
+
+### Toggle
+
+<ApiTable name="Toggle" />
+
+### ToggleVariant
+
+<ApiTable name="ToggleVariant" />
