@@ -18,12 +18,14 @@ Official website and documentation for RuxtUI. The library lives in `../ruxtui-c
 
 - Follow shadcn/ui: neutral palette, Geist, 10px base radius, generous space, light and dark themes.
 - Use the same color and radius values as `ruxtui-core`. The site and the components must look like one product.
+- Icons come from Lucide, through `lucide-react`. No other icon set.
 - Pages meet WCAG AA, work with the keyboard and fit small screens.
 
 ## Files
 
 - Name files in kebab-case, in English, after what they hold: `hero-dark.png`, never `logo2.png`.
 - Images of the site go in `public/images`, icons of the web app manifest in `public/icons`.
+- Screenshots and test output never go in the repository. Save screenshots in `screenshots`, which Git ignores.
 - `public/showcase` and `src/generated` are written by `pnpm sync`. Do not edit them by hand.
 
 ## Tests
@@ -37,4 +39,5 @@ Official website and documentation for RuxtUI. The library lives in `../ruxtui-c
 - Always write commit messages in English: subject and body. The same goes for branch names and pull requests.
 - Follow [Conventional Commits](https://www.conventionalcommits.org): `feat: add the Tabs component`, `fix: keep focus inside the dialog`. Other types: `docs`, `test`, `refactor`, `chore`.
 - Write the subject in the imperative, in lowercase, without a final period and up to 72 characters.
+- Work goes to `develop`, with one commit per feature. `main` only receives what is ready to publish.
 - One subject per commit. Say why in the body when the subject is not enough.

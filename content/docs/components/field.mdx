@@ -1,0 +1,36 @@
+---
+title: Field
+description: A control with its label, help text and error.
+---
+
+<Example id="field/validation" title="Field that validates an email" />
+
+## Usage
+
+```rust
+// Create the input once, when your view is created.
+let email = cx.new(|cx| Input::new("Email", cx));
+
+Field::new("email", "Email")
+    .target(email.focus_handle(cx))
+    .description("We only use it to sign you in.")
+    .child(email);
+```
+
+`.error(Some("Add an @ to the address"))` takes the place of the description, and screen readers announce it when it appears. With `None`, the description comes back.
+
+With `target`, a click on the label focuses the control. The control has its own invalid state, such as `Input::set_invalid`.
+
+## Examples
+
+### Form
+
+Fields in a column, with a gap larger than the one inside them. Every control works with the keyboard.
+
+<Example id="field/form" title="Form that creates a workspace" />
+
+## API
+
+### Field
+
+<ApiTable name="Field" />

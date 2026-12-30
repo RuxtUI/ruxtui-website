@@ -1,0 +1,34 @@
+---
+title: Slider
+description: Picks a number by dragging.
+---
+
+<Example id="slider/interaction" title="Volume slider" />
+
+## Usage
+
+```rust
+Slider::new("volume", "Volume")
+    .range(0., 100.)
+    .step(5.)
+    .value(40.)
+    .on_change(|value, _window, _cx| println!("{value}"));
+```
+
+The caller keeps the value and updates it in `on_change`, which also runs while dragging. Use a slider when the exact number matters less than the effect, and show the number when it helps.
+
+The arrows move one step, Page Up and Page Down move ten, Home and End go to the limits.
+
+## Examples
+
+### Disabled
+
+A disabled slider takes neither focus nor clicks.
+
+<Example id="slider/disabled" title="Disabled slider" />
+
+## API
+
+### Slider
+
+<ApiTable name="Slider" />

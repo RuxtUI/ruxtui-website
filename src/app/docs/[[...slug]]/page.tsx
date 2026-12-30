@@ -4,13 +4,21 @@ import {
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
-} from 'fumadocs-ui/layouts/docs/page';
+  ViewOptionsPopover,
+} from 'fumadocs-ui/layouts/notebook/page';
+import { FileCode } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { JsonLd } from '@/components/json-ld';
 import { getMDXComponents } from '@/components/mdx';
-import { getPageImageUrl } from '@/lib/site';
+import { PageMeta, UnreleasedNote } from '@/components/page-notes';
+import { parseQuestions } from '@/lib/faq';
+import { describePage } from '@/lib/pages';
+import { absoluteUrl, appName, faqRoute } from '@/lib/site';
 import { source } from '@/lib/source';
+import { articleGraph } from '@/lib/structured-data';
 
 async function findPage(props: PageProps<'/docs/[[...slug]]'>) {
   const { slug } = await props.params;
@@ -20,24 +28,52 @@ async function findPage(props: PageProps<'/docs/[[...slug]]'>) {
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const page = await findPage(props);
   const { body: Content, toc } = await page.data.load();
+  const details = await describePage(page);
+  const { title, fullTitle, description, fullDescription, crumbs, component } = details;
   const markdownUrl = `${page.url}.md`;
+  const questions =
+    page.url === faqRoute ? parseQuestions(await page.data.getText('processed')) : undefined;
 
   return (
-    <DocsPage toc={toc}>
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex items-center gap-4 border-b pb-6 text-sm">
-        <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <a
-          href={markdownUrl}
-          className="text-fd-muted-foreground underline-offset-4 hover:text-fd-foreground hover:underline"
-        >
-          View as Markdown
-        </a>
+    <DocsPage toc={toc} full={page.data.full} breadcrumb={{ enabled: false }}>
+      <JsonLd
+        data={articleGraph({
+          ...details,
+          title: fullTitle,
+          description: fullDescription,
+          url: page.url,
+          questions,
+        })}
+      />
+      <Breadcrumbs crumbs={crumbs} />
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+        <DocsTitle className="text-3xl tracking-tight">{title}</DocsTitle>
+        <div className="flex items-center gap-2">
+          <MarkdownCopyButton markdownUrl={markdownUrl} />
+          <ViewOptionsPopover
+            markdownUrl={markdownUrl}
+            githubUrl={details.editUrl}
+            pageUrl={absoluteUrl(page.url)}
+          />
+        </div>
       </div>
-      <DocsBody>
+      <DocsDescription className="mb-0 text-base leading-7 text-pretty">
+        {description}
+      </DocsDescription>
+      {component && (
+        <a
+          href={component.sourceUrl}
+          className="flex w-fit items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+        >
+          <FileCode aria-hidden className="size-4" />
+          Component source
+        </a>
+      )}
+      {component && !component.released && <UnreleasedNote />}
+      <DocsBody className="mt-2">
         <Content components={getMDXComponents()} />
       </DocsBody>
+      <PageMeta {...details} released={component?.released} />
     </DocsPage>
   );
 }
@@ -48,11 +84,19 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): Promise<Metadata> {
   const page = await findPage(props);
-  const { title, description } = page.data;
+  const { fullTitle, fullDescription, image, modified } = await describePage(page);
   return {
-    title,
-    description,
+    title: fullTitle.includes(appName) ? { absolute: fullTitle } : fullTitle,
+    description: fullDescription,
     alternates: { canonical: page.url, types: { 'text/markdown': `${page.url}.md` } },
-    openGraph: { title, description, url: page.url, images: getPageImageUrl(page).url },
+    openGraph: {
+      type: 'article',
+      siteName: appName,
+      title: fullTitle,
+      description: fullDescription,
+      url: page.url,
+      images: { url: image, width: 1200, height: 630, alt: fullTitle },
+      modifiedTime: modified?.toISOString(),
+    },
   };
 }

@@ -1,0 +1,23 @@
+---
+title: Collapsible
+description: A section that opens and closes.
+---
+
+<Example id="collapsible/interaction" title="What a plan includes" />
+
+## Usage
+
+```rust
+Collapsible::new("advanced", "Advanced options")
+    .open(true)
+    .on_change(|open, _window, _cx| println!("{open}"))
+    .child("Hidden until the user asks for it.");
+```
+
+The caller keeps the value and updates it in `on_change`. The content exists only while it is open. For several sections in a column, use [Accordion](/docs/components/accordion).
+
+## API
+
+### Collapsible
+
+<ApiTable name="Collapsible" />

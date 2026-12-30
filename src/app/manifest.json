@@ -1,6 +1,11 @@
 {
+  "id": "/",
   "name": "RuxtUI",
   "short_name": "RuxtUI",
+  "description": "Native interface components for GPUI, in the style of shadcn/ui.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",
@@ -17,5 +22,6 @@
   ],
   "theme_color": "#ffffff",
   "background_color": "#ffffff",
-  "display": "standalone"
+  "display": "standalone",
+  "categories": ["developer", "productivity"]
 }

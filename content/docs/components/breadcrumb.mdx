@@ -1,0 +1,22 @@
+---
+title: Breadcrumb
+description: The path to the current page.
+---
+
+<Example id="breadcrumb/navigation" title="Path of a settings page" />
+
+## Usage
+
+```rust
+Breadcrumb::new("path", "Path")
+    .items(["Projects", "Website", "Settings"])
+    .on_open(|index, _window, _cx| println!("{index}"));
+```
+
+The last item is the current page, which is not a link. The path wraps when it does not fit.
+
+## API
+
+### Breadcrumb
+
+<ApiTable name="Breadcrumb" />

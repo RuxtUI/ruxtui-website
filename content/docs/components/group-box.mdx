@@ -1,0 +1,20 @@
+---
+title: Group Box
+description: An outlined box with a title.
+---
+
+<Example id="group_box/settings" title="Privacy settings" />
+
+## Usage
+
+```rust
+GroupBox::new("privacy", "Privacy").child(Switch::new("history", "Keep history"));
+```
+
+Use it to group controls about the same subject. For content with a description and a footer, use [Card](/docs/components/card).
+
+## API
+
+### GroupBox
+
+<ApiTable name="GroupBox" />

@@ -1,0 +1,20 @@
+---
+title: Description List
+description: Names and values, such as the details of an order.
+---
+
+<Example id="description_list/order" title="Details of an order" />
+
+## Usage
+
+```rust
+DescriptionList::new("order", "Order").items([("Number", "1042"), ("Status", "Paid")]);
+```
+
+The names take a third of the width. Long values wrap. For many records with the same fields, use [Table](/docs/components/table).
+
+## API
+
+### DescriptionList
+
+<ApiTable name="DescriptionList" />

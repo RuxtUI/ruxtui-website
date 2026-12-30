@@ -1,0 +1,22 @@
+---
+title: Avatar
+description: A picture of a person, or their initials.
+---
+
+<Example id="avatar/sizes" title="Avatar sizes" />
+
+## Usage
+
+```rust
+Avatar::new("author", "Ana Souza").image("https://example.com/ana.png");
+```
+
+The initials show while the image loads, when it fails and when there is none. Screen readers announce the name.
+
+GPUI needs an HTTP client to load images from the internet. Set one when your application starts, with `cx.set_http_client(...)`. Local images work without it.
+
+## API
+
+### Avatar
+
+<ApiTable name="Avatar" />

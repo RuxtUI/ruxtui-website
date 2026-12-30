@@ -20,6 +20,11 @@ export function asModule(code) {
   return `${PRELUDE}\nfn sample(window: &mut Window, cx: &mut App) {\n${code}}\n`;
 }
 
+/** Rust module name for a page, which may have hyphens in its path. */
+export function moduleName(file) {
+  return file.replace(/\.mdx$/, '').replaceAll(/\W/g, '_');
+}
+
 /* v8 ignore start */
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,7 +55,7 @@ ruxtui = { path = "${library}" }
   for (const file of await readdir(content, { recursive: true })) {
     if (!file.endsWith('.mdx')) continue;
     const blocks = rustBlocks(await readFile(path.join(content, file), 'utf8'));
-    const page = file.replace(/\.mdx$/, '').replaceAll(/[\\/]/g, '_');
+    const page = moduleName(file);
     for (const [index, code] of blocks.entries()) {
       const name = `${page}_${index + 1}`;
       await writeFile(path.join(sources, `${name}.rs`), asModule(code));

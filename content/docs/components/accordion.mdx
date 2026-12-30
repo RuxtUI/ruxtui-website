@@ -1,0 +1,25 @@
+---
+title: Accordion
+description: Sections that open and close in a column.
+---
+
+<Example id="accordion/single" title="Common questions" />
+
+## Usage
+
+```rust
+Accordion::new("faq", "Questions").items([
+    Collapsible::new("refund", "Can I get a refund?")
+        .open(true)
+        .child("Yes, for 30 days."),
+    Collapsible::new("cancel", "Can I cancel?"),
+]);
+```
+
+The sections are [collapsibles](/docs/components/collapsible), with a line between them. Each keeps its own value, so the caller decides whether one or many can be open.
+
+## API
+
+### Accordion
+
+<ApiTable name="Accordion" />

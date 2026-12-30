@@ -1,0 +1,23 @@
+---
+title: Kbd
+description: A keyboard key or a shortcut.
+---
+
+<Example id="kbd/shortcuts" title="Keyboard shortcuts" />
+
+## Usage
+
+```rust
+Kbd::new("Esc");
+Kbd::shortcut("secondary-k");
+```
+
+`Kbd::shortcut` takes the same text as a GPUI key binding and uses the key names of the system. `secondary` is Command on a Mac and Ctrl on the others.
+
+It only shows the keys. Bind the action with `cx.bind_keys`.
+
+## API
+
+### Kbd
+
+<ApiTable name="Kbd" />

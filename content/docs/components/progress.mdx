@@ -1,0 +1,20 @@
+---
+title: Progress
+description: Shows how much of a task is done.
+---
+
+<Example id="progress/values" title="Progress values" />
+
+## Usage
+
+```rust
+Progress::new("upload", "Uploading files").value(40.);
+```
+
+The value goes from 0 to 100 and the bar fills the width of its container. Screen readers announce the label and the value. When you cannot measure the work, use [Spinner](/docs/components/spinner).
+
+## API
+
+### Progress
+
+<ApiTable name="Progress" />

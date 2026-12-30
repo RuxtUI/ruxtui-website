@@ -24,22 +24,28 @@ export interface ApiItem {
   children: boolean;
 }
 
+export interface ExampleCode {
+  /** Only the components. */
+  snippet: string;
+  /** The whole file, ready to run. */
+  source: string;
+}
+
 export interface ApiRow {
   code: string;
   docs: string;
 }
 
 const items: Record<string, ApiItem> = api.items;
-const sources: Record<string, string> = examples;
+const sources: Record<string, ExampleCode> = examples;
 
-export const icons = api.icons;
 export const exampleIds = Object.keys(sources);
 
-export function getExample(id: string): string {
-  const source = sources[id];
-  if (!source)
+export function getExample(id: string): ExampleCode {
+  const example = sources[id];
+  if (!example)
     throw new Error(`Unknown example "${id}". Run pnpm sync after adding it to the core.`);
-  return source;
+  return example;
 }
 
 export function getApi(name: string): ApiItem {
@@ -47,6 +53,14 @@ export function getApi(name: string): ApiItem {
   if (!item)
     throw new Error(`Unknown API item "${name}". Run pnpm sync after adding it to the core.`);
   return item;
+}
+
+/** Name of the first column of an API table. */
+export function apiHeading(name: string): string {
+  const { kind, methods, members } = getApi(name);
+  if (members.length === 0) return 'Method';
+  const member = kind === 'enum' ? 'Variant' : 'Field';
+  return methods.length === 0 ? member : `${member} or method`;
 }
 
 /** One row per method, variant or field, in the order of the source code. */

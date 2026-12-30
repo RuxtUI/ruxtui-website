@@ -2,7 +2,26 @@ import { createGetUrl } from 'fumadocs-core/source';
 
 export const appName = 'RuxtUI';
 export const tagline = 'Native interface components for GPUI, in the style of shadcn/ui.';
+export const summary =
+  'RuxtUI is an open source library of native interface components for GPUI, the Rust UI framework from the Zed editor. It follows the design of shadcn/ui.';
 export const docsRoute = '/docs';
+export const componentsRoute = `${docsRoute}/components`;
+export const faqRoute = `${docsRoute}/faq`;
+export const installCommand = 'cargo add ruxtui';
+
+export const organizationUrl = 'https://github.com/RuxtUI';
+export const coreUrl = `${organizationUrl}/ruxtui-core`;
+export const websiteUrl = `${organizationUrl}/ruxtui-website`;
+export const crateUrl = 'https://crates.io/crates/ruxtui';
+export const apiUrl = 'https://docs.rs/ruxtui';
+export const licenseUrl = `${coreUrl}/blob/main/LICENSE`;
+
+export const mainLinks = [
+  { text: 'Docs', url: docsRoute },
+  { text: 'Components', url: componentsRoute },
+  { text: 'Theming', url: `${docsRoute}/theming` },
+  { text: 'FAQ', url: faqRoute },
+];
 
 /** Vercel gives the production domain of the project without the protocol. */
 export function resolveSiteUrl(env: Record<string, string | undefined>): string {
@@ -12,6 +31,10 @@ export function resolveSiteUrl(env: Record<string, string | undefined>): string 
 }
 
 export const siteUrl = resolveSiteUrl(process.env);
+
+export function absoluteUrl(path: string): string {
+  return new URL(path, siteUrl).href;
+}
 
 const getImageUrl = createGetUrl('/og/docs');
 

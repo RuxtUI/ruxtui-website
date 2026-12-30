@@ -1,9 +1,15 @@
 {
   "pages": [
+    "---Get started---",
     "index",
     "installation",
+    "components/index",
+    "---Guides---",
     "theming",
     "accessibility",
+    "---Project---",
+    "faq",
+    "comparison",
     "---Components---",
     "...components"
   ]

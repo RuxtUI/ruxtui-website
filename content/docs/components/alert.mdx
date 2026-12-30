@@ -1,0 +1,35 @@
+---
+title: Alert
+description: A message that stays on the page.
+---
+
+<Example id="alert/variants" title="Alert variants" />
+
+## Usage
+
+```rust
+Alert::new("payment", "Payment failed")
+    .description("Check the card number and try again.")
+    .icon(IconName::CircleExclamationPoint)
+    .variant(AlertVariant::Destructive);
+```
+
+Screen readers announce an alert when it appears. Use it for something the user has to know about the page, and keep it until the cause is gone. To ask for a decision, use [Dialog](/docs/components/dialog).
+
+## Examples
+
+### With an action
+
+Children go under the description. Offer the next step when there is one.
+
+<Example id="alert/action" title="Alert with an action" />
+
+## API
+
+### Alert
+
+<ApiTable name="Alert" />
+
+### AlertVariant
+
+<ApiTable name="AlertVariant" />

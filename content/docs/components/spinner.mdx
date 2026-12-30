@@ -1,0 +1,22 @@
+---
+title: Spinner
+description: Shows that work is going on.
+---
+
+<Example id="spinner/sizes" title="Spinner sizes and color" />
+
+## Usage
+
+```rust
+Spinner::new("projects", "Loading projects");
+```
+
+Screen readers announce the label. A [button](/docs/components/button#loading) has its own loading state. When you can measure the work, use [Progress](/docs/components/progress).
+
+With `cx.set_reduce_motion(true)`, the spinner stands still.
+
+## API
+
+### Spinner
+
+<ApiTable name="Spinner" />

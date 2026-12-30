@@ -5,12 +5,13 @@ import light from '../../public/images/hero-light.png';
 
 const ART = {
   alt: 'RuxtUI mascot: a smiling orange crab surrounded by cards, switches and a slider',
-  sizes: '(min-width: 640px) 480px, 100vw',
+  sizes: '320px',
 };
 
-export function Hero() {
+/** The artwork is symmetric around the crab, so it always sits in the middle of its section. */
+export function Mascot() {
   return (
-    <div className="w-full max-w-88 sm:max-w-120">
+    <div className="mx-auto w-full max-w-72">
       {/* Not preloaded: the browser skips the version that the theme hides. */}
       <Image {...ART} alt={ART.alt} src={light} className="h-auto w-full dark:hidden" />
       <Image {...ART} alt={ART.alt} src={dark} className="hidden h-auto w-full dark:block" />

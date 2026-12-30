@@ -1,11 +1,13 @@
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
 
-import { baseOptions, homeLinks } from '@/lib/layout';
+import { Footer } from '@/components/footer';
+import { baseOptions, menuLinks } from '@/lib/layout';
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
-    <HomeLayout {...baseOptions} links={homeLinks}>
+    <HomeLayout {...baseOptions} links={menuLinks}>
       {children}
+      <Footer />
     </HomeLayout>
   );
 }
