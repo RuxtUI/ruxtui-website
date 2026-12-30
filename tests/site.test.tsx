@@ -114,13 +114,15 @@ test('links to the project from every home page footer', () => {
     'CONTRIBUTING.md',
     'LICENSE',
     '/docs/components',
-    '/llms.txt',
+    '/examples',
+    '/create',
+    '/docs/changelog',
     'Apache License 2.0',
-    '© 2026 Nathan Nogueira',
     'Signature of Nathan Nogueira',
     'https://github.com/nathannogueira',
     'linkedin.com/in/nathannogueirar',
-    'Made in Brazil',
+    'alt="Brazil"',
+    'aria-label="Rust"',
   ]) {
     expect(footer).toContain(place);
   }
