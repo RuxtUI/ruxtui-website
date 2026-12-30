@@ -1,32 +1,83 @@
 import Link from 'next/link';
 
-import { appName, coreUrl, docsRoute } from '@/lib/site';
+import { Logo } from './logo';
+import { release } from '@/lib/release';
+import {
+  apiUrl,
+  appName,
+  componentsRoute,
+  coreUrl,
+  crateUrl,
+  docsRoute,
+  faqRoute,
+  licenseUrl,
+  websiteUrl,
+} from '@/lib/site';
 
-const LINKS = [
-  { text: 'Docs', url: docsRoute },
-  { text: 'GitHub', url: coreUrl },
-  { text: 'crates.io', url: 'https://crates.io/crates/ruxtui' },
-  { text: 'API reference', url: 'https://docs.rs/ruxtui' },
-  { text: 'Contribute', url: `${coreUrl}/blob/main/CONTRIBUTING.md` },
-  { text: 'License', url: `${coreUrl}/blob/main/LICENSE` },
+const GROUPS = [
+  {
+    title: 'Learn',
+    links: [
+      { text: 'Introduction', url: docsRoute },
+      { text: 'Installation', url: `${docsRoute}/installation` },
+      { text: 'Components', url: componentsRoute },
+      { text: 'Theming', url: `${docsRoute}/theming` },
+      { text: 'Accessibility', url: `${docsRoute}/accessibility` },
+    ],
+  },
+  {
+    title: 'Project',
+    links: [
+      { text: 'Questions and answers', url: faqRoute },
+      { text: 'Comparison', url: `${docsRoute}/comparison` },
+      { text: 'Changelog', url: `${coreUrl}/blob/main/CHANGELOG.md` },
+      { text: 'Contribute', url: `${coreUrl}/blob/main/CONTRIBUTING.md` },
+      { text: 'MIT license', url: licenseUrl },
+    ],
+  },
+  {
+    title: 'Elsewhere',
+    links: [
+      { text: 'GitHub', url: coreUrl },
+      { text: 'crates.io', url: crateUrl },
+      { text: 'API reference', url: apiUrl },
+      { text: 'Website source', url: websiteUrl },
+      { text: 'llms.txt', url: '/llms.txt' },
+    ],
+  },
 ];
 
 export function Footer() {
   return (
     <footer className="border-t">
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-fd-muted-foreground md:flex-row">
-        <p>{appName} is open source, under the MIT license.</p>
-        <nav aria-label="Project">
-          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-            {LINKS.map(({ text, url }) => (
-              <li key={text}>
-                <Link href={url} className="transition-colors hover:text-fd-foreground">
-                  {text}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 text-sm sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div className="flex max-w-72 flex-col gap-3 sm:col-span-3 lg:col-span-1">
+          <p className="flex items-center gap-2.5 text-lg font-semibold">
+            <Logo />
+            {appName}
+          </p>
+          <p className="leading-6 text-fd-muted-foreground">
+            Native interface components for GPUI. Version {release.version}, open source under the
+            MIT license.
+          </p>
+        </div>
+        {GROUPS.map(({ title, links }) => (
+          <nav key={title} aria-label={title}>
+            <h2 className="mb-3 font-medium">{title}</h2>
+            <ul className="flex flex-col gap-1">
+              {links.map(({ text, url }) => (
+                <li key={url}>
+                  <Link
+                    href={url}
+                    className="inline-block py-1 text-fd-muted-foreground transition-colors hover:text-fd-foreground"
+                  >
+                    {text}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
     </footer>
   );

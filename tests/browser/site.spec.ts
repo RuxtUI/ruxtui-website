@@ -9,10 +9,13 @@ test('goes from the home page to a component', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('GPUI');
   const artwork = page.getByRole('img', { name: /mascot/ }).filter({ visible: true });
   await expect(artwork).toHaveCount(1);
+  await artwork.scrollIntoViewIfNeeded();
   await expect
     .poll(() => artwork.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
   await page.getByRole('link', { name: 'View components' }).click();
+  await expect(page).toHaveURL('/docs/components');
+  await page.getByRole('article').getByRole('link', { name: 'Button', exact: true }).click();
   await expect(page).toHaveURL(button);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button');
 });
@@ -63,7 +66,14 @@ test('scrolls the page with the pointer over a preview', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
 });
 
-for (const path of ['/', '/docs/installation', '/docs/theming', '/docs/components/icon', button]) {
+for (const path of [
+  '/',
+  '/docs/installation',
+  '/docs/comparison',
+  '/docs/components',
+  '/docs/components/icon',
+  button,
+]) {
   test(`fits a small screen: ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
@@ -71,6 +81,28 @@ for (const path of ['/', '/docs/installation', '/docs/theming', '/docs/component
     expect(await overflow()).toBeLessThanOrEqual(0);
   });
 }
+
+test('runs the components of the home page', async ({ page }) => {
+  await page.goto('/');
+  await expect(ready(page)).toBeAttached({ timeout: 30_000 });
+  await expect(page.locator('iframe').first()).toHaveAttribute('title', 'RuxtUI components');
+});
+
+test('loads no module on a phone until someone asks', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const run = page.getByRole('button', { name: 'Run Card with a form' }).first();
+  await expect(run).toBeVisible();
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await run.click();
+  await expect(ready(page)).toBeAttached({ timeout: 30_000 });
+});
+
+test('switches the example beside its code', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('tab', { name: 'Dialog' }).click();
+  await expect(page.getByRole('tabpanel')).toContainText('Dialog::new');
+});
 
 test('answers unknown pages with a way back', async ({ page }) => {
   const response = await page.goto('/docs/missing');
