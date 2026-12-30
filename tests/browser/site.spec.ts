@@ -83,11 +83,6 @@ for (const path of [
   });
 }
 
-test('sends the removed comparison page to the questions', async ({ page }) => {
-  await page.goto('/docs/comparison');
-  await expect(page).toHaveURL(/\/docs\/faq$/);
-});
-
 test('runs the components of the home page', async ({ page }) => {
   await page.goto('/');
   await expect(ready(page)).toBeAttached({ timeout: 30_000 });

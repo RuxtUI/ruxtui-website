@@ -77,7 +77,7 @@ const FITS = [
 ];
 
 const MISFITS = [
-  'You need tables with thousands of rows, charts or a code editor: [GPUI Kit](https://gpui-kit.com) has them',
+  'You need tables with thousands of rows, charts or a code editor',
   'You are building a website: use [shadcn/ui](https://ui.shadcn.com) with React',
   'You need an API that never changes: RuxtUI is still at version 0.1',
 ];
