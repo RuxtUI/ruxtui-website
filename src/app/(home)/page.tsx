@@ -262,8 +262,8 @@ export default async function HomePage() {
         title="Is it the right library for you?"
         text={
           <p>
-            RuxtUI {release.version} is the first version. It is tested on Windows and in the
-            browser. macOS and Linux are not checked by hand yet.
+            RuxtUI {release.version} is a young library. It is tested on Windows and in the browser.
+            macOS and Linux are not checked by hand yet.
           </p>
         }
       >
