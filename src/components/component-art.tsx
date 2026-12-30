@@ -399,7 +399,7 @@ const DRAWINGS: Record<string, ReactNode> = {
     <div className="flex w-44 flex-col gap-3">
       <div className="flex self-start rounded-lg bg-fd-foreground/10 p-0.5 font-medium">
         <span className="rounded-md bg-fd-background px-2.5 py-1">Account</span>
-        <span className={`px-2.5 py-1 ${MUTED}`}>Billing</span>
+        <span className="px-2.5 py-1">Billing</span>
       </div>
       <span className={`${LINE} w-full`} />
       <span className={`${LINE} w-2/3`} />
