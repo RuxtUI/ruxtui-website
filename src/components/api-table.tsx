@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 
-import { apiRows, icons } from '@/lib/core';
+import { apiRows } from '@/lib/core';
 
 function InlineCode({ text }: { text: string }) {
   return text
@@ -38,18 +38,5 @@ export function ApiTable({ name }: { name: string }) {
         </tbody>
       </table>
     </div>
-  );
-}
-
-/** Names of the bundled icons. */
-export function IconList() {
-  return (
-    <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3">
-      {icons.map(({ name }) => (
-        <li key={name}>
-          <code>{name}</code>
-        </li>
-      ))}
-    </ul>
   );
 }

@@ -82,13 +82,20 @@ export async function buildShowcase(core, output, { execute = run, env = process
 export async function readApi(core) {
   const source = path.join(core, 'crates', 'ruxtui', 'src');
   const components = path.join(source, 'components');
-  const files = (await readdir(components)).sort().map((file) => path.join(components, file));
+  const files = (await readdir(components))
+    .filter((file) => file.endsWith('.rs'))
+    .sort()
+    .map((file) => path.join(components, file));
   const api = {};
   for (const file of [...files, path.join(source, 'theme.rs'), path.join(source, 'tokens.rs')]) {
     Object.assign(api, parseRustApi(await readFile(file, 'utf8')));
   }
-  const icons = parseIcons(await readFile(path.join(components, 'icon.rs'), 'utf8'));
-  return { items: api, icons };
+  return { items: api };
+}
+
+async function readIcons(core) {
+  const file = path.join('crates', 'ruxtui', 'src', 'components', 'icon', 'lucide.rs');
+  return parseIcons(await readFile(path.join(core, file), 'utf8'));
 }
 
 async function showcaseVersion(directory) {
@@ -117,6 +124,7 @@ export async function sync({ core, site, skipBuild = false, build = buildShowcas
   const data = {
     examples: await readExamples(path.join(core, 'apps', 'showcase', 'src', 'examples')),
     api: await readApi(core),
+    icons: await readIcons(core),
     showcase: { version: await showcaseVersion(showcase) },
   };
   for (const [name, value] of Object.entries(data)) {
@@ -135,13 +143,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     },
   });
   try {
-    const { examples, api } = await sync({
+    const { examples, api, icons } = await sync({
       core: path.resolve(values.core),
       site,
       skipBuild: values['skip-build'],
     });
     const items = Object.keys(api.items).length;
-    console.log(`Synced ${Object.keys(examples).length} examples and ${items} API items.`);
+    console.log(
+      `Synced ${Object.keys(examples).length} examples, ${items} API items and ${icons.length} icons.`,
+    );
   } catch (error) {
     if (!(error instanceof SyncError)) throw error;
     console.error(error.message);

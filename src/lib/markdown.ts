@@ -1,4 +1,5 @@
-import { apiRows, getExample, icons } from './core';
+import { apiRows, getExample } from './core';
+import icons from '@/generated/icons.json';
 
 const component = (name: string) => new RegExp(`<${name}\\b([^>]*?)/>`, 'g');
 const attribute = (attributes: string, name: string) =>
@@ -16,5 +17,7 @@ export function expandComponents(markdown: string): string {
       );
       return ['| Item | Description |', '|---|---|', ...rows].join('\n');
     })
-    .replace(component('IconList'), () => icons.map(({ name }) => `- \`${name}\``).join('\n'));
+    .replace(component('IconList'), () =>
+      icons.map(({ constant }) => `\`${constant}\``).join(', '),
+    );
 }

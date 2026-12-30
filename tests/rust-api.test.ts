@@ -86,7 +86,7 @@ test('cleans rustdoc and reads the icon table', () => {
   expect(cleanDocs(['See [`A`](Self::a)', 'and `b`.', '', 'More.'])).toBe(
     'See `A` and `b`.\n\nMore.',
   );
-  expect(parseIcons('icons! {\n    /// `arrow-up`\n    ArrowUp => "arrow-up.svg",\n}')).toEqual([
-    { name: 'ArrowUp', file: 'arrow-up' },
+  expect(parseIcons('lucide! {\n    ArrowUp "arrow-up" r#"<path d="m5 12" />"#;\n}')).toEqual([
+    { constant: 'ArrowUp', name: 'arrow-up', shapes: '<path d="m5 12" />' },
   ]);
 });

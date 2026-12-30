@@ -32,7 +32,6 @@ export interface ApiRow {
 const items: Record<string, ApiItem> = api.items;
 const sources: Record<string, string> = examples;
 
-export const icons = api.icons;
 export const exampleIds = Object.keys(sources);
 
 export function getExample(id: string): string {

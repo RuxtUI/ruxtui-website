@@ -398,6 +398,22 @@
       "children": true,
       "kind": "struct"
     },
+    "IconName": {
+      "docs": "Names a [Lucide](https://lucide.dev/icons) icon: `git-branch` is `IconName::GitBranch`.\n\nEvery icon is a constant that carries its own drawing, so an application only includes the icons it uses.",
+      "methods": [
+        {
+          "name": "name",
+          "params": [],
+          "returns": "&'static str",
+          "associated": false,
+          "docs": "The name in Lucide, such as `git-branch`."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Icon": {
       "docs": "Vector icon. Takes the surrounding text color unless one is set.",
       "methods": [
@@ -993,59 +1009,5 @@
       "children": false,
       "kind": "enum"
     }
-  },
-  "icons": [
-    {
-      "name": "ArrowRight",
-      "file": "arrow-right"
-    },
-    {
-      "name": "ArrowUp",
-      "file": "arrow-up"
-    },
-    {
-      "name": "Check",
-      "file": "check"
-    },
-    {
-      "name": "ChevronDown",
-      "file": "chevron-down"
-    },
-    {
-      "name": "CircleCheck",
-      "file": "circle-check"
-    },
-    {
-      "name": "GitBranch",
-      "file": "git-branch"
-    },
-    {
-      "name": "Mail",
-      "file": "mail"
-    },
-    {
-      "name": "Moon",
-      "file": "moon"
-    },
-    {
-      "name": "Plus",
-      "file": "plus"
-    },
-    {
-      "name": "Search",
-      "file": "search"
-    },
-    {
-      "name": "Sun",
-      "file": "sun"
-    },
-    {
-      "name": "Trash",
-      "file": "trash"
-    },
-    {
-      "name": "X",
-      "file": "x"
-    }
-  ]
+  }
 }

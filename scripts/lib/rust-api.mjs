@@ -123,10 +123,9 @@ export function parseRustApi(source) {
   return Object.fromEntries(Object.entries(items).filter(isPublic));
 }
 
-/** Icon names come from a macro table: `Name => "file.svg",`. */
+/** Icons come from a macro table: `GitBranch "git-branch" r#"<path />"#;`. */
 export function parseIcons(source) {
-  return [...source.matchAll(/^ {4}(\w+) => "([\w-]+)\.svg",$/gm)].map(([, name, file]) => ({
-    name,
-    file,
-  }));
+  return [...source.matchAll(/^ {4}(\w+) "([\w-]+)" r#"(.*)"#;\r?$/gm)].map(
+    ([, constant, name, shapes]) => ({ constant, name, shapes }),
+  );
 }

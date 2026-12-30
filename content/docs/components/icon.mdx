@@ -1,0 +1,34 @@
+---
+title: Icon
+description: A Lucide icon, drawn in the color of the text.
+---
+
+<Example id="icon/sizes" title="Icon sizes and colors" />
+
+## Usage
+
+```rust
+Icon::new(IconName::GitBranch);
+```
+
+Without a color, an icon takes the color of the text around it. [Button](/docs/components/button) and [Badge](/docs/components/badge) have their own `icon` method, which also picks the size.
+
+RuxtUI has every current icon of [Lucide](https://lucide.dev/icons). Each one is a constant with its own drawing, so your application only includes the icons it uses.
+
+Screen readers skip icons. Put the meaning in the text, or in the label of [an icon-only button](/docs/components/button#icons).
+
+## All icons
+
+Select an icon to copy its name.
+
+<IconList />
+
+## API
+
+### Icon
+
+<ApiTable name="Icon" />
+
+### IconName
+
+<ApiTable name="IconName" />

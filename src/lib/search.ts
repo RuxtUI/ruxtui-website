@@ -1,6 +1,6 @@
 import type { StructuredData } from 'fumadocs-core/mdx-plugins';
 
-import { apiRows, icons } from './core';
+import { apiRows } from './core';
 
 type Content = StructuredData['contents'][number];
 
@@ -10,9 +10,6 @@ export function searchContents(contents: Content[]): Content[] {
     const table = content.match(/^<ApiTable name="(\w+)"/);
     if (table) {
       return apiRows(table[1]).map((row) => ({ heading, content: `${row.code}: ${row.docs}` }));
-    }
-    if (content.startsWith('<IconList')) {
-      return { heading, content: icons.map(({ name }) => name).join(', ') };
     }
     return content.startsWith('<') ? [] : { heading, content };
   });

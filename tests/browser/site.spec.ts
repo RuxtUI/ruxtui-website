@@ -63,7 +63,7 @@ test('scrolls the page with the pointer over a preview', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
 });
 
-for (const path of ['/', '/docs/installation', '/docs/theming', button]) {
+for (const path of ['/', '/docs/installation', '/docs/theming', '/docs/components/icon', button]) {
   test(`fits a small screen: ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
@@ -76,4 +76,13 @@ test('answers unknown pages with a way back', async ({ page }) => {
   const response = await page.goto('/docs/missing');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('link', { name: 'Go to the documentation' })).toBeVisible();
+});
+
+test('finds an icon and copies its name', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/docs/components/icon');
+  await expect(page.getByRole('button', { name: 'Show more' })).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Search icons' }).fill('git branch plus');
+  await page.getByRole('button', { name: 'Copy IconName::GitBranchPlus' }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('IconName::GitBranchPlus');
 });

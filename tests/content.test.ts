@@ -4,7 +4,7 @@ import path from 'node:path';
 import { expect, test } from 'vitest';
 
 import api from '@/generated/api.json';
-import { apiRows, exampleIds, getApi, getExample, icons } from '@/lib/core';
+import { apiRows, exampleIds, getApi, getExample } from '@/lib/core';
 import { expandComponents } from '@/lib/markdown';
 import { searchContents } from '@/lib/search';
 
@@ -22,9 +22,8 @@ test('shows every example exactly once', () => {
 test('documents every component of the library', () => {
   const documented = new Set(used(/<ApiTable name="(\w+)"/g));
   documented.forEach((name) => expect(() => getApi(name)).not.toThrow());
-  // Icon is explained through the buttons that use it, TextSize is only a pair of numbers and
-  // ThemeMode has two self-explanatory values.
-  const omitted = ['Icon', 'TextSize', 'ThemeMode'];
+  // TextSize is only a pair of numbers and ThemeMode has two self-explanatory values.
+  const omitted = ['TextSize', 'ThemeMode'];
   const missing = Object.keys(api.items).filter((name) => !documented.has(name));
   expect(missing.sort()).toEqual(omitted);
 });
@@ -79,7 +78,7 @@ test('replaces components with text in Markdown pages', () => {
   );
   expect(markdown).toContain(`\`\`\`rust\n${getExample('button/sizes').trimEnd()}\n\`\`\``);
   expect(markdown).toContain('| `Badge::new(label: impl Into<SharedString>)` |');
-  expect(markdown).toContain(`- \`${icons[0].name}\``);
+  expect(markdown).toContain('`GitBranch`');
   expect(markdown).not.toMatch(/<(Example|ApiTable|IconList)/);
 });
 
@@ -92,7 +91,6 @@ test('indexes API methods and leaves previews out of the search', () => {
     { heading, content: 'Plain text' },
   ]).map(({ content }) => content);
   expect(contents[0]).toMatch(/^Badge::new/);
-  expect(contents.at(-2)).toContain('Check');
   expect(contents.at(-1)).toBe('Plain text');
-  expect(contents.join()).not.toContain('<Example');
+  expect(contents.join()).not.toMatch(/<(Example|IconList)/);
 });
