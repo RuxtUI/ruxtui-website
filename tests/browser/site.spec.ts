@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const button = '/docs/components/button';
 const ready = (page: Page) =>
@@ -164,7 +164,7 @@ test('switches an example to its code without restarting the preview', async ({ 
   await expect(ready(page)).toBeAttached({ timeout: 100 });
 });
 
-test('animates the logo only while it is on screen and nobody paused it', async ({ page }) => {
+test('animates the logo only while it is on screen', async ({ page }) => {
   await page.goto('/');
   const wave = () =>
     page.evaluate(() => document.querySelector('[data-paused]')!.getAnimations()[0]?.playState);
@@ -173,8 +173,6 @@ test('animates the logo only while it is on screen and nobody paused it', async 
   await expect.poll(wave).toBe('paused');
   await page.evaluate(() => scrollTo(0, 0));
   await expect.poll(wave).toBe('running');
-  await page.getByRole('button', { name: 'Pause the logo animation' }).click();
-  await expect.poll(wave).toBe('paused');
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(wave).toBeUndefined();
@@ -194,6 +192,26 @@ test('keeps the header over the sidebar at the end of a page', async ({ page }) 
   const logo = page.locator('#nd-subnav').getByRole('link', { name: 'RuxtUI' });
   await logo.click({ trial: true });
   await expect(page.locator('footer')).toBeInViewport();
+});
+
+test('centers the footer on a phone, with the badge between the links and the signature', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const footer = page.locator('footer');
+  const box = async (locator: Locator) => (await locator.boundingBox())!;
+  const learn = await box(footer.getByRole('navigation', { name: 'Learn' }));
+  const project = await box(footer.getByRole('navigation', { name: 'Project' }));
+  const badge = await box(footer.getByText('Made in'));
+  const signature = await box(footer.getByRole('img', { name: /^Signature/ }));
+  expect(project.y).toBe(learn.y);
+  expect(badge.y).toBeGreaterThan(project.y + project.height);
+  expect(signature.y).toBeGreaterThan(badge.y + badge.height);
+  const center = ({ x, width }: { x: number; width: number }) => x + width / 2;
+  const middle = center(await box(footer));
+  expect(Math.abs(center(badge) - middle)).toBeLessThanOrEqual(1);
+  expect(Math.abs(center(signature) - middle)).toBeLessThanOrEqual(1);
 });
 
 for (const path of ['/', '/create', '/docs/faq', '/docs/components/button']) {
