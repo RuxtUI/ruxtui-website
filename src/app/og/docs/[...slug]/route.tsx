@@ -14,8 +14,8 @@ export async function GET(_: Request, { params }: RouteContext<'/og/docs/[...slu
     title: page.data.title,
     description: page.data.description,
     site: appName,
-    // eslint-disable-next-line @next/next/no-img-element
     icon: (
+      // eslint-disable-next-line @next/next/no-img-element
       <img
         src={await publicImage('images/logo-with-background.png')}
         alt=""
