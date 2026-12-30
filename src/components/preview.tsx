@@ -158,13 +158,17 @@ export function Preview({
         </button>
       )}
       {!ready && (
-        <div className="absolute inset-0 flex items-center justify-center px-6 text-center">
+        <div
+          className={`absolute inset-0 flex justify-center px-6 text-center ${
+            placeholder ? 'items-end pb-4' : 'items-center'
+          }`}
+        >
           {asks && !source ? (
             <button
               type="button"
               onClick={run}
-              aria-label={`Run ${title}`}
-              className="flex h-10 items-center gap-2 rounded-lg border bg-fd-background px-4 text-sm font-medium transition-colors hover:bg-fd-muted focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none"
+              aria-label={`Run live preview of ${title}`}
+              className="flex h-10 items-center gap-2 rounded-lg border bg-fd-background px-4 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-muted focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none"
             >
               <Play aria-hidden className="size-3.5" />
               Run live preview

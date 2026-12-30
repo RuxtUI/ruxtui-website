@@ -3,6 +3,7 @@
 import { Moon, Sun } from 'lucide-react';
 import { useState } from 'react';
 
+import { FormPlaceholder } from './placeholders';
 import { Preview } from './preview';
 
 const MODES = [
@@ -43,7 +44,8 @@ export function ThemeDemo() {
         title="Form preview"
         theme={theme}
         start="desktop"
-        className={`h-[26rem] ${theme === 'dark' ? 'bg-[#0a0a0a]' : 'bg-white'}`}
+        placeholder={<FormPlaceholder />}
+        className={`h-[28rem] lg:h-[26rem] ${theme === 'dark' ? 'bg-[#0a0a0a] text-[#fafafa]' : 'bg-white text-[#0a0a0a]'}`}
       />
     </div>
   );

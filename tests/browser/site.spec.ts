@@ -92,11 +92,21 @@ test('runs the components of the home page', async ({ page }) => {
 test('loads no module on a phone until someone asks', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const run = page.getByRole('button', { name: 'Run Card with a form' }).first();
+  const run = page.getByRole('button', { name: /Run live preview.*Card with a form/ }).first();
   await expect(run).toBeVisible();
   await expect(page.locator('iframe')).toHaveCount(0);
   await run.click();
   await expect(ready(page)).toBeAttached({ timeout: 30_000 });
+});
+
+test('keeps the run button readable over a demo of the other theme', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const run = page.getByRole('button', { name: 'Run live preview of Form preview' });
+  await run.scrollIntoViewIfNeeded();
+  await expect(run).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(run).toHaveCSS('color', 'rgb(10, 10, 10)');
 });
 
 test('switches the example beside its code', async ({ page }) => {
