@@ -1,5 +1,7 @@
 # RuxtUI Website
 
+[![CI](https://github.com/RuxtUI/ruxtui-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RuxtUI/ruxtui-website/actions/workflows/ci.yml)
+
 Official website and documentation for RuxtUI, the native component library for GPUI.
 
 ## Requirements
@@ -23,9 +25,9 @@ Official website and documentation for RuxtUI, the native component library for 
 cp .env.example .env.local
 ```
 
-| Variable               | Description                                                     |
-| ---------------------- | --------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Public address of the site, used in metadata and in the sitemap |
+| Variable               | Description                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Public address of the site, used in metadata and in the sitemap. Optional on Vercel |
 
 `pnpm sync` also reads `WASM_BINDGEN` from the shell: the path to `wasm-bindgen`, when it is not in `PATH`.
 
