@@ -172,9 +172,11 @@ export function Preview({
           ) : (
             <p
               role="status"
-              className={`text-sm text-fd-muted-foreground ${
-                placeholder ? 'rounded-lg border bg-fd-background px-3 py-1.5' : ''
-              }`}
+              className={
+                placeholder && status === 'loading'
+                  ? 'absolute right-3 bottom-3 rounded-md border bg-fd-background px-2 py-0.5 text-xs text-fd-muted-foreground'
+                  : 'self-center rounded-lg bg-fd-background px-3 py-1.5 text-sm text-fd-muted-foreground'
+              }
             >
               {NOTES[status]}
             </p>
