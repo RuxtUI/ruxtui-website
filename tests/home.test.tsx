@@ -29,5 +29,5 @@ test('says what RuxtUI is and shows its components', async () => {
 }, 20_000);
 
 test('uses examples that exist', () => {
-  TAB_EXAMPLES.forEach(({ example }) => expect(() => getExample(example)).not.toThrow());
+  TAB_EXAMPLES.forEach(({ id }) => expect(() => getExample(id)).not.toThrow());
 });

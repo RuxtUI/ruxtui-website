@@ -46,7 +46,7 @@ export function LogoRings({ glow, paused }: { glow: Ref<HTMLDivElement>; paused:
       <div
         ref={glow}
         data-paused={paused}
-        className={`absolute inset-0 text-[#f4511e] ${styles.glow}`}
+        className={`absolute inset-0 text-[#f15322] ${styles.glow}`}
       >
         <Outlines />
       </div>

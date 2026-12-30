@@ -1,5 +1,5 @@
 import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
-import { ArrowRight, ArrowUpRight, Check, ChevronRight } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -11,10 +11,9 @@ import { InlineMarkdown } from '@/components/inline-markdown';
 import { JsonLd } from '@/components/json-ld';
 import { LinkButton } from '@/components/link-button';
 import { Mascot } from '@/components/mascot';
-import { Preview } from '@/components/preview';
+import { SampleWall } from '@/components/samples';
 import { ShowcaseTabs } from '@/components/showcase-tabs';
 import { ThemeDemo } from '@/components/theme-demo';
-import { CardPlaceholder, WallPlaceholder } from '@/components/placeholders';
 import { listComponents } from '@/lib/components';
 import { parseQuestions } from '@/lib/faq';
 import { release } from '@/lib/release';
@@ -24,6 +23,7 @@ import {
   coreUrl,
   crateUrl,
   docsRoute,
+  examplesRoute,
   faqRoute,
   installCommand,
   licenseUrl,
@@ -46,14 +46,11 @@ theme.radius = px(6.);
 theme.colors.primary = rgb(0x1D4ED8).into();
 theme.apply(cx);`;
 
-const KEYS = [
-  { keys: ['Tab'], action: 'Moves between controls and shows where the focus is' },
-  { keys: ['Enter', 'Space'], action: 'Activates the focused control' },
-  { keys: ['Up', 'Down'], action: 'Opens a select and moves through its options' },
-  { keys: ['Esc'], action: 'Closes a dialog or a list, and gives the focus back' },
-];
-
 const DESIGN = [
+  {
+    title: 'Clear to everyone',
+    text: 'Controls report their role, name and state to screen readers. Text in both themes meets the 4.5:1 contrast of WCAG AA, and a test in the library checks it.',
+  },
   {
     title: 'Builders you already know',
     text: 'Create a component with `new`, adjust it with methods and pass it to `.child(...)`, like any GPUI element.',
@@ -93,44 +90,29 @@ async function readQuestions() {
   return parseQuestions(await page.data.getText('processed')).slice(0, HOME_QUESTIONS);
 }
 
-function OverviewPreview() {
+function Key({ children }: { children: string }) {
   return (
-    <figure className="mt-12 w-full lg:mt-14">
-      <div className="overflow-hidden rounded-xl border bg-fd-background">
-        <div className="flex items-center justify-between gap-4 border-b bg-fd-muted/50 px-4 py-2.5 text-xs text-fd-muted-foreground">
-          <div className="flex min-w-0 items-center gap-2">
-            <span aria-hidden className="size-2 shrink-0 rounded-full bg-fd-foreground/30" />
-            <span className="truncate font-mono">
-              <span className="hidden md:inline">overview.rs</span>
-              <span className="md:hidden">card/composition.rs</span>
-            </span>
-          </div>
-          <a
-            href={`${coreUrl}/blob/develop/apps/showcase/src/examples/overview.rs`}
-            className="inline-flex shrink-0 items-center gap-1 font-medium underline-offset-4 hover:text-fd-foreground hover:underline focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none"
-          >
-            See its code
-            <ArrowUpRight aria-hidden className="size-3.5" />
-          </a>
-        </div>
-        <Preview
-          example="overview"
-          title="RuxtUI components"
-          placeholder={<WallPlaceholder />}
-          className="hidden h-[clamp(40rem,52vw,56rem)] md:block"
-        />
-        <Preview
-          example="card/composition"
-          title="Card with a form"
-          placeholder={<CardPlaceholder />}
-          start="desktop"
-          className="h-[28rem] md:hidden"
-        />
-      </div>
-      <figcaption className="mt-3 px-1 text-sm text-fd-muted-foreground">
-        The live preview is the Rust library itself, compiled to WebAssembly and drawn by GPUI.
-      </figcaption>
-    </figure>
+    <kbd className="rounded-md border bg-fd-muted/50 px-1.5 py-0.5 font-sans text-xs font-medium text-fd-foreground">
+      {children}
+    </kbd>
+  );
+}
+
+function Wall() {
+  return (
+    <div className="mt-12">
+      <SampleWall />
+      <p className="page-gutter flex flex-wrap justify-center gap-x-4 gap-y-1 text-center text-sm leading-6 text-fd-muted-foreground">
+        These are drawings. Below and in the docs, the library itself runs in your browser.
+        <Link
+          href={examplesRoute}
+          className="inline-flex items-center gap-1 font-medium text-fd-foreground underline-offset-4 hover:underline"
+        >
+          Run complete screens
+          <ArrowRight aria-hidden className="size-3.5" />
+        </Link>
+      </p>
+    </div>
   );
 }
 
@@ -143,7 +125,7 @@ export default async function HomePage() {
     <div className="flex flex-1 flex-col">
       <JsonLd data={siteGraph()} />
 
-      <Hero logo={<Mascot />} below={<OverviewPreview />}>
+      <Hero logo={<Mascot />} below={<Wall />}>
         <Link
           href={changelogRoute}
           className="mb-6 inline-flex items-center gap-2 rounded-full border bg-fd-muted/50 px-3 py-1 text-xs font-medium text-fd-muted-foreground transition-colors hover:text-fd-foreground focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none"
@@ -175,7 +157,7 @@ export default async function HomePage() {
 
       <HomeSection
         id="code"
-        title="The code beside what it draws"
+        title="See it, then copy it"
         text="Each example is a file of the Showcase application. The site compiles that file for the preview and prints the same one as code, so the two cannot drift apart."
       >
         <ShowcaseTabs />
@@ -191,10 +173,16 @@ export default async function HomePage() {
             <ComponentCard key={component.slug} {...component} />
           ))}
         </ul>
-        <Link href={componentsRoute} className={`${TEXT_LINK} mt-6`}>
-          See all {components.length} components
-          <ArrowRight aria-hidden className="size-4" />
-        </Link>
+        <div className="mt-6 flex flex-wrap gap-x-7 gap-y-4">
+          <Link href={componentsRoute} className={TEXT_LINK}>
+            See all {components.length} components
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+          <Link href={examplesRoute} className={TEXT_LINK}>
+            See complete screens
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </div>
       </HomeSection>
 
       <HomeSection
@@ -224,51 +212,19 @@ export default async function HomePage() {
       </HomeSection>
 
       <HomeSection
-        id="accessibility"
-        split
-        title="Works without a mouse"
-        text={
-          <>
-            <p>
-              Controls report their role, name and state to screen readers. Text in both themes
-              meets the 4.5:1 contrast of WCAG AA, and a test in the library checks it.
-            </p>
-            <Link
-              href={`${docsRoute}/accessibility`}
-              className={`${TEXT_LINK} mt-5 text-fd-foreground`}
-            >
-              Accessibility and its known limits
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </>
-        }
-      >
-        <dl className="divide-y border-y">
-          {KEYS.map(({ keys, action }) => (
-            <div key={action} className="grid gap-2 py-4 sm:grid-cols-[10rem_1fr] sm:items-center">
-              <dt className="flex gap-1.5">
-                {keys.map((key) => (
-                  <kbd
-                    key={key}
-                    className="rounded-md border bg-fd-muted/50 px-2 py-1 font-sans text-xs font-medium"
-                  >
-                    {key}
-                  </kbd>
-                ))}
-              </dt>
-              <dd className="text-sm leading-6">{action}</dd>
-            </div>
-          ))}
-        </dl>
-      </HomeSection>
-
-      <HomeSection
         id="design"
-        split
-        title="Made for the way GPUI works"
+        title="Made for GPUI, and for the keyboard"
         text="GPUI is the framework behind the Zed editor. It lays out and draws native windows on the GPU, and leaves the controls to you. RuxtUI is that missing layer."
       >
-        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        <dl className="grid gap-x-16 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <dt className="font-medium">Works without a mouse</dt>
+            <dd className="mt-1.5 text-sm leading-6 text-fd-muted-foreground">
+              <Key>Tab</Key> moves between controls, <Key>Enter</Key> or <Key>Space</Key> activates
+              them, the arrows move through a list, and <Key>Esc</Key> closes it and gives the focus
+              back.
+            </dd>
+          </div>
           {DESIGN.map(({ title, text }) => (
             <div key={title}>
               <dt className="font-medium">{title}</dt>
@@ -278,6 +234,10 @@ export default async function HomePage() {
             </div>
           ))}
         </dl>
+        <Link href={`${docsRoute}/accessibility`} className={`${TEXT_LINK} mt-10`}>
+          Accessibility and its known limits
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
       </HomeSection>
 
       <HomeSection
@@ -345,7 +305,7 @@ export default async function HomePage() {
       </HomeSection>
 
       <section aria-labelledby="start" className="border-t">
-        <div className="page-gutter flex w-full flex-col items-center py-20 text-center">
+        <div className="page-width flex w-full flex-col items-center py-20 text-center">
           <h2 id="start" className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Open your first window
           </h2>

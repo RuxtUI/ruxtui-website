@@ -41,13 +41,13 @@ export function Hero({ logo, below, children }: HeroProps) {
     <div
       onPointerMove={follow}
       onPointerLeave={() => moveGlow('-50%', '-50%')}
-      className="page-gutter relative isolate flex w-full flex-col overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24"
+      className="relative isolate flex w-full flex-col overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24"
     >
       <div
         ref={stage}
-        className="flex flex-col items-center gap-10 lg:flex-row-reverse lg:justify-between lg:gap-16 lg:pt-6 lg:pr-[6vw] lg:pb-10 lg:pl-[4vw]"
+        className="page-width flex w-full flex-col items-center gap-10 lg:flex-row-reverse lg:justify-between lg:gap-16 lg:pt-6 lg:pb-10"
       >
-        <div className="relative mt-2 w-52 shrink-0 lg:mt-0 lg:w-[clamp(20rem,28vw,32rem)]">
+        <div className="relative mt-2 w-52 shrink-0 lg:mt-0 lg:w-[clamp(20rem,28vw,30rem)]">
           <LogoRings glow={glow} paused={paused || !visible} />
           {logo}
         </div>
