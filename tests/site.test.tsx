@@ -15,6 +15,7 @@ import { GET as full } from '@/app/llms-full.txt/route';
 import { GET as index } from '@/app/llms.txt/route';
 import * as markdown from '@/app/llms.mdx/[...path]/route';
 import * as image from '@/app/og/docs/[...slug]/route';
+import { resolveSiteUrl } from '@/lib/site';
 import { source } from '@/lib/source';
 import proxy from '@/proxy';
 import { NextRequest } from 'next/server';
@@ -89,4 +90,13 @@ test('sends Markdown to clients that ask for it', () => {
   expect(open('/docs/theming', 'text/markdown')).toContain('/llms.mdx/docs/theming.md');
   expect(open('/docs/theming', 'text/html')).toBeNull();
   expect(open('/docs/theming.md', 'text/markdown')).toBeNull();
+});
+
+test('finds the public address of the site', () => {
+  const vercel = { VERCEL_PROJECT_PRODUCTION_URL: 'ruxtui.vercel.app' };
+  expect(resolveSiteUrl({})).toBe('http://localhost:3000');
+  expect(resolveSiteUrl(vercel)).toBe('https://ruxtui.vercel.app');
+  expect(resolveSiteUrl({ ...vercel, NEXT_PUBLIC_SITE_URL: 'https://ruxtui.dev' })).toBe(
+    'https://ruxtui.dev',
+  );
 });
