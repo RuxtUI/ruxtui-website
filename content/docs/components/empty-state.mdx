@@ -1,0 +1,23 @@
+---
+title: Empty State
+description: What a page shows when it has no content yet.
+---
+
+<Example id="empty_state/action" title="Empty state with actions" />
+
+## Usage
+
+```rust
+EmptyState::new("No projects yet")
+    .description("Create the first one to get started.")
+    .icon(IconName::Folder)
+    .child(Button::new("create", "Create project"));
+```
+
+Say why it is empty and what to do next. There is no outline at first: add one with `.border_1().border_dashed()`, as in the example.
+
+## API
+
+### EmptyState
+
+<ApiTable name="EmptyState" />

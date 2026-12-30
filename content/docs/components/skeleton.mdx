@@ -1,0 +1,23 @@
+---
+title: Skeleton
+description: Holds the place of content that is still loading.
+---
+
+<Example id="skeleton/card" title="Skeleton of a profile" />
+
+## Usage
+
+```rust
+Skeleton::new("title").h_4().w_48();
+Skeleton::new("photo").size_10().rounded_full();
+```
+
+A skeleton has no size of its own. Copy the shape of the content, so that nothing moves when it arrives.
+
+Screen readers skip it. Say that something is loading in another way, for example with a [Spinner](/docs/components/spinner).
+
+## API
+
+### Skeleton
+
+<ApiTable name="Skeleton" />

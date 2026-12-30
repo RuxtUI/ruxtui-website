@@ -1,5 +1,107 @@
 {
   "items": {
+    "AlertVariant": {
+      "docs": "Appearance of an `Alert`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Default",
+          "type": null,
+          "docs": "Neutral information."
+        },
+        {
+          "name": "Destructive",
+          "type": null,
+          "docs": "Something went wrong."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Alert": {
+      "docs": "Message that stays on the page until its cause is gone.\n\nScreen readers announce it when it appears. Children go under the description, for example a button that solves the problem.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an alert. The `id` must be unique in the window."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds text under the title."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon beside the text."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: AlertVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the appearance."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "Avatar": {
+      "docs": "Picture of a person, or their initials.\n\nThe initials show while the image loads, when it fails and when there is none. To load images from the internet, set an HTTP client in your GPUI application.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "name: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an avatar with the initials of `name`, which screen readers announce. The `id` must be unique in the window."
+        },
+        {
+          "name": "image",
+          "params": [
+            "image: impl Into<ImageSource>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the image. It is cropped to fill the circle."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size: 24, 32 or 40px."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "BadgeVariant": {
       "docs": "Appearance of a `Badge`.",
       "methods": [],
@@ -172,6 +274,15 @@
           "returns": "Self",
           "associated": false,
           "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "loading",
+          "params": [
+            "loading: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "While loading, a spinner takes the place of the icon and clicks are ignored. It keeps the focus, so keyboard users do not lose their place."
         },
         {
           "name": "on_click",
@@ -398,6 +509,42 @@
       "children": true,
       "kind": "struct"
     },
+    "EmptyState": {
+      "docs": "What a list or a page shows when it has no content yet.\n\nSay why it is empty and add the next step as a child. `Styled` methods adjust it, for example `.border_1().border_dashed()`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty state."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds text under the title."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon above the title."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
     "IconName": {
       "docs": "Names a [Lucide](https://lucide.dev/icons) icon: `git-branch` is `IconName::GitBranch`.\n\nEvery icon is a constant that carries its own drawing, so an application only includes the icons it uses.",
       "methods": [
@@ -570,6 +717,33 @@
       "children": false,
       "kind": "struct"
     },
+    "Kbd": {
+      "docs": "Keyboard key or shortcut.\n\nIt only shows the keys. The application binds the action.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "key: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Shows one key, with the text as given."
+        },
+        {
+          "name": "shortcut",
+          "params": [
+            "binding: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Shows a shortcut written like a GPUI key binding, such as `ctrl-shift-p`, with the key names of the user's system. `secondary` is Command on a Mac and Ctrl on the others. Text that is not a valid binding is shown as given."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Label": {
       "docs": "Name of a form control.\n\nGive it the control's focus handle and a click on the text moves focus there. `Checkbox` and `Switch` already include their label.",
       "methods": [
@@ -603,6 +777,34 @@
       ],
       "members": [],
       "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Progress": {
+      "docs": "Bar that shows how much of a task is done.\n\nIt fills the width of its container. For work of unknown length, use `Spinner`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty bar. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "value",
+          "params": [
+            "percent: f32"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how much is done, from 0 to 100. Values outside the range are clamped."
+        }
+      ],
+      "members": [],
+      "styled": true,
       "children": false,
       "kind": "struct"
     },
@@ -699,6 +901,61 @@
       ],
       "members": [],
       "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "Skeleton": {
+      "docs": "Placeholder with the shape of content that is still loading.\n\nIt has no size of its own: set one with the `Styled` methods. Screen readers skip it, so also say that something is loading, for example with a `Spinner`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a placeholder. The `id` must be unique in the window."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "Spinner": {
+      "docs": "Turning circle for work of unknown length.\n\nIt stands still when the application asks GPUI for reduced motion. For work that can be measured, use `Progress`. A `Button` has its own `loading` state.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a 16px spinner. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: Rems"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the width and height."
+        },
+        {
+          "name": "color",
+          "params": [
+            "color: Hsla"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the color. Without it, the spinner takes the color of the text."
+        }
+      ],
+      "members": [],
+      "styled": false,
       "children": false,
       "kind": "struct"
     },
