@@ -1,0 +1,79 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const button = '/docs/components/button';
+const ready = (page: Page) =>
+  page.getByRole('button', { name: /Use this preview with the keyboard/ }).first();
+
+test('goes from the home page to a component', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('GPUI');
+  const artwork = page.getByRole('img', { name: /mascot/ }).filter({ visible: true });
+  await expect(artwork).toHaveCount(1);
+  await expect
+    .poll(() => artwork.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  await page.getByRole('link', { name: 'View components' }).click();
+  await expect(page).toHaveURL(button);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button');
+});
+
+test('searches with the keyboard', async ({ page }) => {
+  await page.goto('/docs');
+  await page.waitForLoadState('networkidle');
+  await page.keyboard.press('Control+k');
+  await page.getByRole('dialog').getByRole('combobox').fill('trailing_icon');
+  await page
+    .getByRole('dialog')
+    .getByRole('option', { name: /trailing_icon/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(new RegExp(button));
+});
+
+test('runs a preview that follows the theme without taking focus', async ({ page }) => {
+  await page.goto(button);
+  await expect(ready(page)).toBeAttached({ timeout: 30_000 });
+  expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('BODY');
+
+  const preview = page.frameLocator('iframe').first();
+  await expect(preview.locator('canvas')).toBeVisible();
+  await page.locator('[data-theme-toggle]:visible').first().click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(preview.locator('html')).toHaveClass(/dark/);
+});
+
+test('lets the keyboard into a preview and out again', async ({ page }) => {
+  await page.goto(button);
+  const enter = ready(page);
+  await expect(enter).toBeAttached({ timeout: 30_000 });
+  await enter.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('iframe').first()).toBeFocused();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await expect(enter).toBeFocused();
+});
+
+test('scrolls the page with the pointer over a preview', async ({ page }) => {
+  await page.goto(button);
+  await expect(ready(page)).toBeAttached({ timeout: 30_000 });
+  await page.locator('iframe').first().hover();
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
+});
+
+for (const path of ['/', '/docs/installation', '/docs/theming', button]) {
+  test(`fits a small screen: ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(await overflow()).toBeLessThanOrEqual(0);
+  });
+}
+
+test('answers unknown pages with a way back', async ({ page }) => {
+  const response = await page.goto('/docs/missing');
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('link', { name: 'Go to the documentation' })).toBeVisible();
+});

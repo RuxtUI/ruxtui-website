@@ -1,0 +1,56 @@
+---
+title: Card
+description: A surface that groups related content and its actions.
+---
+
+<Example id="card/composition" title="Card with a form" tall />
+
+## Usage
+
+```rust
+Card::new()
+    .child(
+        CardHeader::new()
+            .child(CardTitle::new("New project"))
+            .child(CardDescription::new("Choose a name to get started"))
+            .action(Badge::new("Draft")),
+    )
+    .child(CardContent::new().child("Content"))
+    .child(CardFooter::new().child(Button::new("create", "Create")));
+```
+
+Every part is optional. A card fills the width it is given, so set a limit with a style method such as `.max_w(px(384.))`.
+
+## Examples
+
+### Content only
+
+Without a header or a footer, the card is a plain surface.
+
+<Example id="card/content" title="Card with only content" />
+
+## API
+
+### Card
+
+<ApiTable name="Card" />
+
+### CardHeader
+
+<ApiTable name="CardHeader" />
+
+### CardTitle
+
+<ApiTable name="CardTitle" />
+
+### CardDescription
+
+<ApiTable name="CardDescription" />
+
+### CardContent
+
+<ApiTable name="CardContent" />
+
+### CardFooter
+
+<ApiTable name="CardFooter" />

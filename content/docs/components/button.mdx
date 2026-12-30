@@ -1,0 +1,58 @@
+---
+title: Button
+description: Starts an action, by mouse or keyboard.
+---
+
+<Example id="button/variants" title="Button variants" />
+
+## Usage
+
+```rust
+Button::new("save", "Save")
+    .variant(ButtonVariant::Primary)
+    .on_click(|_, _window, _cx| println!("saved"));
+```
+
+The first argument is an id that must be unique in the window. The second is the label, which is also what screen readers announce. Keep one primary button per area, so the main action stands out.
+
+## Examples
+
+### Sizes
+
+The heights match a text field of the same size.
+
+<Example id="button/sizes" title="Button sizes" />
+
+### Icons
+
+Icons go before or after the label. A button with only an icon still needs a label for screen readers.
+
+<Example id="button/icons" title="Buttons with icons" />
+
+### Clicks
+
+`on_click` runs on a click, and on Enter or Space while the button has focus.
+
+<Example id="button/interaction" title="Button that counts clicks" />
+
+### Disabled
+
+A disabled button takes neither focus nor clicks.
+
+<Example id="button/disabled" title="Disabled buttons" />
+
+## API
+
+### Button
+
+<ApiTable name="Button" />
+
+### ButtonVariant
+
+<ApiTable name="ButtonVariant" />
+
+### IconName
+
+Bundled icons, from [Lucide](https://lucide.dev):
+
+<IconList />

@@ -1,0 +1,58 @@
+---
+title: Dialog
+description: A window over the page that asks for attention or input.
+---
+
+<Example id="dialog/form" title="Dialog with a form" tall />
+
+## Usage
+
+Render the dialog always, and let your view decide when it is open.
+
+```rust
+struct Project {
+    renaming: bool,
+}
+
+impl Render for Project {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let open = cx.listener(|this, _: &ClickEvent, _, cx| {
+            this.renaming = true;
+            cx.notify();
+        });
+        let view = cx.entity();
+
+        div()
+            .child(Button::new("rename", "Rename").on_click(open))
+            .child(
+                Dialog::new("rename-dialog", "Rename project")
+                    .description("Links to the old name stop working.")
+                    .open(self.renaming)
+                    .on_close(move |_, cx| {
+                        view.update(cx, |this, cx| {
+                            this.renaming = false;
+                            cx.notify();
+                        })
+                    })
+                    .child("Content")
+                    .action(Button::new("save", "Save")),
+            )
+    }
+}
+```
+
+`on_close` runs on Escape, on the close button and on a click outside. While the dialog is open, Tab stays inside. When it closes, focus goes back to the control that had it.
+
+## Examples
+
+### Confirmation
+
+Say what is going to happen, and name the action on the button.
+
+<Example id="dialog/confirmation" title="Confirmation dialog" tall />
+
+## API
+
+### Dialog
+
+<ApiTable name="Dialog" />

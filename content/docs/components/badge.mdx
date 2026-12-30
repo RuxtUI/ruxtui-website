@@ -1,0 +1,32 @@
+---
+title: Badge
+description: A short label for a status or a category.
+---
+
+<Example id="badge/variants" title="Badge variants" />
+
+## Usage
+
+```rust
+Badge::new("Beta").variant(BadgeVariant::Secondary);
+```
+
+A badge is not interactive. Its color only supports the text, so choose a label that is clear without it.
+
+## Examples
+
+### With an icon
+
+An icon makes a status faster to recognize.
+
+<Example id="badge/icon" title="Badge with an icon" />
+
+## API
+
+### Badge
+
+<ApiTable name="Badge" />
+
+### BadgeVariant
+
+<ApiTable name="BadgeVariant" />

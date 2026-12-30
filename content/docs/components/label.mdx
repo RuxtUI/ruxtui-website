@@ -1,0 +1,24 @@
+---
+title: Label
+description: The visible name of a form control.
+---
+
+<Example id="label/field" title="Label with a field" />
+
+## Usage
+
+Pass the focus handle of the control, and a click on the text moves focus there.
+
+```rust
+let email = cx.new(|cx| Input::new("Email", cx));
+
+Label::new("Email").target(email.focus_handle(cx));
+```
+
+[Checkbox](/docs/components/checkbox) and [Switch](/docs/components/switch) already include their label. [Input](/docs/components/input) announces its own label to screen readers, so use the same words in both places.
+
+## API
+
+### Label
+
+<ApiTable name="Label" />

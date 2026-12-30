@@ -1,0 +1,27 @@
+---
+title: Introduction
+description: RuxtUI is a library of native interface components for GPUI, written in Rust.
+---
+
+GPUI is the framework behind the Zed editor. It draws native windows on the GPU, and leaves the look and behavior of buttons, fields and dialogs to you. RuxtUI fills that gap with components that follow the measurements and the neutral palette of [shadcn/ui](https://ui.shadcn.com).
+
+```rust
+Button::new("save", "Save")
+    .icon(IconName::Check)
+    .on_click(|_, _window, _cx| println!("saved"));
+```
+
+## How it works
+
+- **Builders.** You create a component with `new`, adjust it with methods and add it to the element tree like any GPUI element.
+- **Controlled.** Your view keeps values such as whether a switch is on. The component shows them and reports changes. [Input](/docs/components/input) is the exception: it keeps its own text and caret.
+- **One theme.** Colors, radius and font come from a single value that you can change while the app runs. See [Theming](/docs/theming).
+- **Everything included.** The Geist font and the icons are part of the library, so there are no assets to set up.
+
+## Previews on this site
+
+The previews are not drawings. Each one is the Rust code shown below it, compiled to WebAssembly and running on GPUI in your browser. They need WebGPU or WebGL 2.
+
+## Status
+
+RuxtUI is at version 0.1. The API can still change. It has been tried on Windows and in the browser. macOS and Linux are supported by GPUI, but RuxtUI has not been tested there.

@@ -1,0 +1,43 @@
+---
+title: Switch
+description: Turns a setting on or off at once.
+---
+
+<Example id="switch/interaction" title="Switches" />
+
+## Usage
+
+Your view keeps the value. Pass it to `checked` and update it in `on_change`.
+
+```rust
+struct Network {
+    wifi: bool,
+}
+
+impl Render for Network {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        Switch::new("wifi", "Wi-Fi")
+            .checked(self.wifi)
+            .on_change(cx.listener(|this, checked: &bool, _, cx| {
+                this.wifi = *checked;
+                cx.notify();
+            }))
+    }
+}
+```
+
+Use a switch for a setting that takes effect immediately. If the change waits for a save button, use a [Checkbox](/docs/components/checkbox).
+
+## Examples
+
+### Disabled
+
+It keeps showing its value, but takes neither focus nor clicks.
+
+<Example id="switch/disabled" title="Disabled switches" />
+
+## API
+
+### Switch
+
+<ApiTable name="Switch" />

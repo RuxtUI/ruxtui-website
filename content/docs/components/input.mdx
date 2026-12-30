@@ -1,0 +1,80 @@
+---
+title: Input
+description: A single line of editable text.
+---
+
+<Example id="input/editing" title="Text field" />
+
+## Usage
+
+An input keeps its own text, caret and selection. Create it once, store the `Entity` in your view and add a clone of it to the element tree.
+
+```rust
+struct Profile {
+    name: Entity<Input>,
+    _subscription: Subscription,
+}
+
+impl Profile {
+    fn new(cx: &mut Context<Self>) -> Self {
+        let name = cx.new(|cx| Input::new("Name", cx).placeholder("Your name"));
+        let subscription = cx.subscribe(&name, |_, _, event, _| match event {
+            InputEvent::Change(value) => println!("changed to {value}"),
+            InputEvent::Submit => println!("submitted"),
+        });
+        Self {
+            name,
+            _subscription: subscription,
+        }
+    }
+}
+
+impl Render for Profile {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        div().child(self.name.clone())
+    }
+}
+```
+
+GPUI has a trait that is also called `InputEvent`. If you import everything from both crates, add `use ruxtui::InputEvent;`.
+
+The subscription stops when it is dropped, so keep it in the view too. The label passed to `new` is announced by screen readers, but not drawn.
+
+The field supports mouse selection, the clipboard, moving by word and input methods for accents and other scripts. There is no undo yet.
+
+## Examples
+
+### Validation
+
+Your application decides what is valid. The field shows it, and nearby text should explain it.
+
+<Example id="input/validation" title="Field with an error" />
+
+### Sizes
+
+The heights match a button of the same size.
+
+<Example id="input/sizes" title="Field sizes" />
+
+### Disabled
+
+A disabled field takes neither focus nor edits.
+
+<Example id="input/disabled" title="Disabled field" />
+
+## API
+
+Methods that start with `set_` change a field that already exists. Call them inside `update`:
+
+```rust
+let email = cx.new(|cx| Input::new("Email", cx));
+email.update(cx, |email, cx| email.set_invalid(true, cx));
+```
+
+### Input
+
+<ApiTable name="Input" />
+
+### InputEvent
+
+<ApiTable name="InputEvent" />

@@ -1,0 +1,39 @@
+---
+title: Accessibility
+description: What RuxtUI does for keyboard and screen reader users, and what it leaves to you.
+---
+
+## Keyboard
+
+| Key            | Action                                         |
+| -------------- | ---------------------------------------------- |
+| Tab            | Moves to the next control                      |
+| Shift + Tab    | Moves to the previous control                  |
+| Enter or Space | Activates the focused control                  |
+| Escape         | Closes a dialog or a list, and hides a tooltip |
+
+A focus ring appears when someone uses the keyboard, and stays hidden for mouse users. Disabled controls are skipped. [Select](/docs/components/select) also works with the arrows and the first letter of an option. An open [dialog](/docs/components/dialog) keeps Tab inside and gives focus back when it closes.
+
+## Screen readers
+
+Each control reports its role, name and state to the system. The label you pass is the name that gets announced, so an icon-only button also asks for one:
+
+```rust
+Button::icon_only("search", "Search projects", IconName::Search);
+```
+
+## Contrast
+
+Text meets the 4.5:1 ratio of WCAG AA in both built-in themes. A test in the library checks this. The outlines of fields and checkboxes are lighter, as in shadcn/ui.
+
+## What you need to do
+
+- Give every field a visible label. `Input` and `Select` announce their label, but do not draw it. Use a [Label](/docs/components/label).
+- Explain errors with text. An invalid field changes color, and color alone is not enough.
+- Do not put essential information in a tooltip, because touch users may never see it.
+- Do not rely on a badge color to give a status. Its text has to be clear by itself.
+
+## Known limits
+
+- Moving with Tab does not scroll a control into view.
+- The previews on this site are drawn on a canvas, so screen readers cannot read them. The code below each one shows the same content as text.

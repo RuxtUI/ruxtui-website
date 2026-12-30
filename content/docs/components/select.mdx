@@ -1,0 +1,63 @@
+---
+title: Select
+description: Picks one option from a list.
+---
+
+<Example id="select/basic" title="Select" tall />
+
+## Usage
+
+Your view keeps the index of the selected option. Pass it to `selected` and update it in `on_change`.
+
+```rust
+const ROLES: [&str; 3] = ["Viewer", "Editor", "Owner"];
+
+struct Member {
+    role: Option<usize>,
+}
+
+impl Render for Member {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        Select::new("role", "Role")
+            .placeholder("Choose a role")
+            .options(ROLES)
+            .selected(self.role)
+            .on_change(cx.listener(|this, index: &usize, _, cx| {
+                this.role = Some(*index);
+                cx.notify();
+            }))
+    }
+}
+```
+
+A select fills the width it is given. Screen readers announce the label passed to `new`, but it is not drawn, so add a [Label](/docs/components/label) next to it.
+
+## Keyboard
+
+| Key                       | Action                      |
+| ------------------------- | --------------------------- |
+| Up, Down, Enter or Space  | Opens the list              |
+| Up, Down, Home, End       | Moves through the open list |
+| First letter of an option | Moves to that option        |
+| Enter or Space            | Chooses the option          |
+| Escape or Tab             | Closes the list             |
+
+## Examples
+
+### Sizes
+
+The heights match a button and a text field of the same size.
+
+<Example id="select/sizes" title="Select sizes" tall />
+
+### Disabled
+
+It keeps showing its value, but takes neither focus nor clicks.
+
+<Example id="select/disabled" title="Disabled select" />
+
+## API
+
+### Select
+
+<ApiTable name="Select" />

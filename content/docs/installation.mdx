@@ -1,0 +1,69 @@
+---
+title: Installation
+description: Add RuxtUI to a GPUI application and open your first window.
+---
+
+## Requirements
+
+- Rust 1.100 or later
+- Windows: Visual Studio Build Tools with C++ and the Windows SDK
+- macOS and Linux: the system dependencies of [GPUI](https://gpui.rs/docs/)
+
+## Add the library
+
+In the folder of your project, run:
+
+```bash
+cargo add ruxtui gpui@0.3.0 gpui_platform@0.3.0
+```
+
+RuxtUI and your application must use the same version of GPUI.
+
+## Open a window
+
+Call `ruxtui::init` once, before the first window. It registers the font, the keyboard shortcuts and the theme. Then build each window from `app_root`, which sets the background, text color and font that components inherit.
+
+```rust title="src/main.rs"
+use gpui::{Context, IntoElement, ParentElement, Render, Styled, Window, WindowOptions, prelude::*};
+use ruxtui::{Button, app_root};
+
+#[derive(Default)]
+struct Counter {
+    count: usize,
+}
+
+impl Render for Counter {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        app_root(cx).flex().items_center().justify_center().child(
+            Button::new("count", format!("Clicked {} times", self.count)).on_click(cx.listener(
+                |this, _, _, cx| {
+                    this.count += 1;
+                    cx.notify();
+                },
+            )),
+        )
+    }
+}
+
+fn main() {
+    gpui_platform::application().run(|cx| {
+        ruxtui::init(cx).expect("failed to initialize RuxtUI");
+        cx.open_window(WindowOptions::default(), |_, cx| {
+            cx.new(|_| Counter::default())
+        })
+        .detach_and_log_err(cx);
+    });
+}
+```
+
+Run it with `cargo run`. The first build takes a few minutes, because it compiles GPUI.
+
+## See every component
+
+The Showcase is a desktop application with all the components and their code. Clone the repository and run it from there:
+
+```bash
+git clone https://github.com/RuxtUI/ruxtui-core
+cd ruxtui-core
+cargo run -p ruxtui-showcase
+```

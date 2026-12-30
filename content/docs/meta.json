@@ -1,0 +1,10 @@
+{
+  "pages": [
+    "index",
+    "installation",
+    "theming",
+    "accessibility",
+    "---Components---",
+    "...components"
+  ]
+}

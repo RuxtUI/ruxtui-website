@@ -1,0 +1,61 @@
+---
+title: Theming
+description: Switch between light and dark, change colors and corners, or read the theme in your own elements.
+---
+
+A `Theme` holds the mode, the font family, the corner radius and the palette. `ruxtui::init` starts with the light or dark theme, whichever the system uses at that moment. Later changes in the system are not followed.
+
+## Switch the mode
+
+`apply` makes a theme active and redraws every window.
+
+```rust
+Theme::for_mode(ThemeMode::Dark).apply(cx);
+```
+
+## Customize
+
+Start from a built-in theme, change its fields and apply it. Every other radius derives from `radius`, so one value reshapes the whole interface.
+
+```rust
+let mut theme = Theme::light();
+theme.radius = px(6.);
+theme.colors.primary = rgb(0x1D4ED8).into();
+theme.colors.primary_foreground = rgb(0xFFFFFF).into();
+theme.apply(cx);
+```
+
+If you change colors, check that text still has a contrast of at least 4.5:1 against its background.
+
+## Use the theme in your elements
+
+Import `ActiveTheme` to read the theme from any context. The `tokens` module has the spacing, type sizes and control heights that components use.
+
+```rust
+let colors = &cx.theme().colors;
+
+div()
+    .p(space::LG)
+    .bg(colors.muted)
+    .text_color(colors.muted_foreground)
+    .text_token(text::SM)
+    .child("Saved a moment ago");
+```
+
+## API
+
+### Theme
+
+<ApiTable name="Theme" />
+
+### ThemeColors
+
+The names follow the theme variables of shadcn/ui.
+
+<ApiTable name="ThemeColors" />
+
+### ControlSize
+
+Controls of the same size have the same height, so a button lines up with the field next to it.
+
+<ApiTable name="ControlSize" />

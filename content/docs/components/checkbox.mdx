@@ -1,0 +1,43 @@
+---
+title: Checkbox
+description: Turns an option on or off, with a label that is part of the target.
+---
+
+<Example id="checkbox/interaction" title="Checkbox list" />
+
+## Usage
+
+Your view keeps the value. Pass it to `checked` and update it in `on_change`.
+
+```rust
+struct Settings {
+    releases: bool,
+}
+
+impl Render for Settings {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        Checkbox::new("releases", "Releases")
+            .checked(self.releases)
+            .on_change(cx.listener(|this, checked: &bool, _, cx| {
+                this.releases = *checked;
+                cx.notify();
+            }))
+    }
+}
+```
+
+A click on the box or on the label changes the value. So do Space and Enter while the checkbox has focus.
+
+## Examples
+
+### Disabled
+
+It keeps showing its value, but takes neither focus nor clicks.
+
+<Example id="checkbox/disabled" title="Disabled checkboxes" />
+
+## API
+
+### Checkbox
+
+<ApiTable name="Checkbox" />

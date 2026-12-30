@@ -1,0 +1,31 @@
+---
+title: Tooltip
+description: Explains a control on hover or keyboard focus.
+---
+
+<Example id="tooltip/button" title="Tooltip on a button" />
+
+## Usage
+
+Wrap the control that needs the hint.
+
+```rust
+Tooltip::new("new-tip", "New branch")
+    .child(Button::icon_only("new", "New branch", IconName::GitBranch));
+```
+
+The hint appears above the control, or below when there is no room. Escape or a click hides it. Do not put essential information here, because touch users may never see it.
+
+## Examples
+
+### On icons
+
+A tooltip helps most where the control has no visible text. The button still needs its own label.
+
+<Example id="tooltip/icon" title="Tooltips on icon buttons" />
+
+## API
+
+### Tooltip
+
+<ApiTable name="Tooltip" />
