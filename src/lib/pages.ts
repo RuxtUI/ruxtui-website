@@ -1,7 +1,16 @@
 import { firstExample, isComponentPage } from './components';
 import { pageDate } from './dates';
 import { isReleased, release } from './release';
-import { appName, componentsRoute, coreUrl, docsRoute, getPageImageUrl, websiteUrl } from './site';
+import {
+  appName,
+  changelogRoute,
+  changelogUrl,
+  componentsRoute,
+  coreUrl,
+  docsRoute,
+  getPageImageUrl,
+  websiteUrl,
+} from './site';
 import type { DocsPage } from './source';
 import type { Crumb } from './structured-data';
 
@@ -28,7 +37,10 @@ export async function describePage(page: DocsPage): Promise<PageDetails> {
     crumbs: [{ name: 'Docs', url: docsRoute }],
     image: getPageImageUrl(page).url,
     modified: pageDate(page),
-    editUrl: `${websiteUrl}/blob/develop/content/docs/${page.path}`,
+    editUrl:
+      page.url === changelogRoute
+        ? changelogUrl
+        : `${websiteUrl}/blob/develop/content/docs/${page.path}`,
   };
   if (page.slugs.length > 0) details.crumbs.push({ name: title, url: page.url });
   if (!isComponentPage(page)) {

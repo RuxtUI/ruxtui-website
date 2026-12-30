@@ -1,5 +1,6 @@
 .next
 .source
+content/docs/changelog.md
 coverage
 node_modules
 pnpm-lock.yaml

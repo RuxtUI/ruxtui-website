@@ -26,7 +26,7 @@ Official website and documentation for RuxtUI. The library lives in `../ruxtui-c
 - Name files in kebab-case, in English, after what they hold: `hero-dark.png`, never `logo2.png`.
 - Images of the site go in `public/images`, icons of the web app manifest in `public/icons`.
 - Screenshots and test output never go in the repository. Save screenshots in `screenshots`, which Git ignores.
-- `public/showcase` and `src/generated` are written by `pnpm sync`. Do not edit them by hand.
+- `public/showcase`, `src/generated` and `content/docs/changelog.md` are written by `pnpm sync`. Do not edit them by hand.
 
 ## Tests
 

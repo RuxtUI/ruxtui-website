@@ -10,7 +10,7 @@ import { searchContents } from '@/lib/search';
 
 const root = 'content/docs';
 const pages = readdirSync(root, { recursive: true, encoding: 'utf8' })
-  .filter((file) => file.endsWith('.mdx'))
+  .filter((file) => /\.mdx?$/.test(file))
   .map((file) => ({ file, text: readFileSync(path.join(root, file), 'utf8') }));
 const all = pages.map(({ text }) => text).join('\n');
 const used = (pattern: RegExp) => [...all.matchAll(pattern)].map(([, value]) => value);
@@ -37,7 +37,7 @@ test('describes every row of the API', () => {
 test('has descriptions, working links and no em dashes', () => {
   const routes = new Set(
     pages.map(({ file }) =>
-      `/docs/${file.replaceAll('\\', '/').replace(/(index)?\.mdx$/, '')}`.replace(/\/$/, ''),
+      `/docs/${file.replaceAll('\\', '/').replace(/(index)?\.mdx?$/, '')}`.replace(/\/$/, ''),
     ),
   );
   for (const { file, text } of pages) {

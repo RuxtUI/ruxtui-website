@@ -1,5 +1,7 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
+import { release } from './release';
+
 export const appName = 'RuxtUI';
 export const tagline = 'Native interface components for GPUI, in the style of shadcn/ui.';
 export const summary =
@@ -7,13 +9,17 @@ export const summary =
 export const docsRoute = '/docs';
 export const componentsRoute = `${docsRoute}/components`;
 export const faqRoute = `${docsRoute}/faq`;
+export const changelogRoute = `${docsRoute}/changelog`;
+export const feedRoute = '/changelog.xml';
 export const installCommand = 'cargo add ruxtui';
+export const dependencyCommand = `${installCommand} gpui@${release.gpui} gpui_platform@${release.gpui}`;
 
 export const organizationUrl = 'https://github.com/RuxtUI';
 export const coreUrl = `${organizationUrl}/ruxtui-core`;
 export const websiteUrl = `${organizationUrl}/ruxtui-website`;
 export const crateUrl = 'https://crates.io/crates/ruxtui';
 export const apiUrl = 'https://docs.rs/ruxtui';
+export const changelogUrl = `${coreUrl}/blob/develop/CHANGELOG.md`;
 export const licenseUrl = `${coreUrl}/blob/main/LICENSE`;
 
 export const mainLinks = [

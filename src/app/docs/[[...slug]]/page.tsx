@@ -16,7 +16,7 @@ import { getMDXComponents } from '@/components/mdx';
 import { PageMeta, UnreleasedNote } from '@/components/page-notes';
 import { parseQuestions } from '@/lib/faq';
 import { describePage } from '@/lib/pages';
-import { absoluteUrl, appName, faqRoute } from '@/lib/site';
+import { absoluteUrl, appName, changelogRoute, faqRoute, feedRoute } from '@/lib/site';
 import { source } from '@/lib/source';
 import { articleGraph } from '@/lib/structured-data';
 
@@ -88,7 +88,13 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   return {
     title: fullTitle.includes(appName) ? { absolute: fullTitle } : fullTitle,
     description: fullDescription,
-    alternates: { canonical: page.url, types: { 'text/markdown': `${page.url}.md` } },
+    alternates: {
+      canonical: page.url,
+      types: {
+        'text/markdown': `${page.url}.md`,
+        ...(page.url === changelogRoute && { 'application/rss+xml': feedRoute }),
+      },
+    },
     openGraph: {
       type: 'article',
       siteName: appName,

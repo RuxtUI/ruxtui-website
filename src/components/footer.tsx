@@ -5,6 +5,7 @@ import { release } from '@/lib/release';
 import {
   apiUrl,
   appName,
+  changelogRoute,
   componentsRoute,
   coreUrl,
   crateUrl,
@@ -30,7 +31,7 @@ const GROUPS = [
     links: [
       { text: 'Questions and answers', url: faqRoute },
       { text: 'Comparison', url: `${docsRoute}/comparison` },
-      { text: 'Changelog', url: `${coreUrl}/blob/main/CHANGELOG.md` },
+      { text: 'Changelog', url: changelogRoute },
       { text: 'Contribute', url: `${coreUrl}/blob/main/CONTRIBUTING.md` },
       { text: 'MIT license', url: licenseUrl },
     ],
