@@ -1,0 +1,87 @@
+---
+title: Calendar
+description: Picks a day or a range of days in a month.
+---
+
+<Example id="calendar/interaction" title="Calendar" tall />
+
+## Usage
+
+```rust
+Calendar::new("due", "Due date")
+    .selected(Date::new(2026, 12, 29))
+    .on_change(|date, _window, _cx| println!("{date}"));
+```
+
+The caller keeps the date and updates it in `on_change`. The calendar keeps the month on screen by itself: it opens at the selection, or at the current day, and follows the selection when the caller changes it.
+
+Tab stops at the two buttons and once in the days. The arrows move by a day or a week, Home and End go to the ends of the week, Page Up and Page Down move by a month, or by a year with Shift. Enter or Space pick the day.
+
+## Dates
+
+`Date` is a day without time or time zone. `Date::new` returns `None` for a day that does not exist, and `Date::today` reads the time zone of the system, or of the browser.
+
+```rust
+let invoice = Date::new(2026, 1, 31).unwrap();
+let next = invoice.add_months(1);
+assert_eq!(next.to_string(), "2026-02-28");
+```
+
+To mark another day as the current one, for example in the time zone of a customer, use `today`.
+
+## Examples
+
+### Range
+
+The first pick starts the range and the second one ends it, in either direction. Until then, `end` is `None`.
+
+<Example id="calendar/range" title="Calendar that picks a range" tall />
+
+### Limits and disabled days
+
+Days outside the limits cannot be reached. The keyboard still goes through the days that `disabled_days` turns off, so that screen readers can announce them. A range can go over them.
+
+```rust
+let today = Date::today();
+Calendar::new("visit", "Visit")
+    .earliest(today)
+    .latest(today.add_months(3))
+    .disabled_days(|date| matches!(date.weekday(), Weekday::Saturday | Weekday::Sunday));
+```
+
+### Another language
+
+The names are in English and the week starts on Sunday by default. Replace all of them, or only some.
+
+```rust
+let names = CalendarNames {
+    short_weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(Into::into),
+    date_format: "{weekday}, {month} {day}, {year}".into(),
+    ..CalendarNames::default()
+};
+Calendar::new("due", "Due date")
+    .names(names)
+    .first_weekday(Weekday::Monday);
+```
+
+## API
+
+### Calendar
+
+<ApiTable name="Calendar" />
+
+### Date
+
+<ApiTable name="Date" />
+
+### DateRange
+
+<ApiTable name="DateRange" />
+
+### CalendarNames
+
+<ApiTable name="CalendarNames" />
+
+### Weekday
+
+<ApiTable name="Weekday" />

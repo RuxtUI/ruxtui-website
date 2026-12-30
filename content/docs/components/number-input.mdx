@@ -1,0 +1,82 @@
+---
+title: Number Input
+description: A field for a number, with buttons to lower and raise it.
+---
+
+<Example id="number_input/interaction" title="Number of seats" />
+
+## Usage
+
+Like [Input](/docs/components/input), a number input holds state. Create it once, store the `Entity` in your view and add a clone of it to the element tree.
+
+```rust
+struct Order {
+    quantity: Entity<NumberInput>,
+    _subscription: Subscription,
+}
+
+impl Order {
+    fn new(cx: &mut Context<Self>) -> Self {
+        let quantity = cx.new(|cx| {
+            NumberInput::new("Quantity", cx)
+                .range(1., 99.)
+                .default_value(1.)
+        });
+        let subscription = cx.subscribe(&quantity, |_, _, event, _| match event {
+            NumberInputChange::Change(value) => println!("changed to {value}"),
+            NumberInputChange::Submit => println!("submitted"),
+        });
+        Self {
+            quantity,
+            _subscription: subscription,
+        }
+    }
+}
+
+impl Render for Order {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        div().child(self.quantity.clone())
+    }
+}
+```
+
+The label passed to `new` is announced by screen readers, but not drawn. Use [Field](/docs/components/field) to show one.
+
+Typing is free. The text becomes the value when the field loses focus or on Enter. A number outside the range moves to the closest limit, and text that is not a number goes back to the last value. The decimal separator is a point.
+
+Up and Down move one step, Page Up and Page Down move ten. Home and End move the caret in the text. The buttons repeat while they are held down.
+
+When the exact number matters less than the effect, use [Slider](/docs/components/slider).
+
+## Examples
+
+### Decimals and disabled
+
+`step` sets how much a button or an arrow changes the value. Typed numbers do not have to match a step. A button is disabled at its limit, and a disabled field takes neither focus nor edits.
+
+<Example id="number_input/states" title="Decimal and disabled number inputs" />
+
+### A single limit
+
+Pass infinity as the limit that does not exist.
+
+```rust
+let guests = cx.new(|cx| NumberInput::new("Guests", cx).range(0., f64::INFINITY));
+```
+
+## API
+
+Methods that start with `set_` change a field that already exists. Call them inside `update`:
+
+```rust
+let guests = cx.new(|cx| NumberInput::new("Guests", cx));
+guests.update(cx, |guests, cx| guests.set_value(4., cx));
+```
+
+### NumberInput
+
+<ApiTable name="NumberInput" />
+
+### NumberInputChange
+
+<ApiTable name="NumberInputChange" />

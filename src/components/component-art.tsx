@@ -3,13 +3,16 @@ import {
   ChevronDown,
   ChevronRight,
   CircleAlert,
+  CircleCheck,
   Copy,
   Folder,
   GitBranch,
   LoaderCircle,
   Mail,
+  Minus,
   Plus,
   Search,
+  X,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -22,6 +25,12 @@ const OUTLINE = `${SURFACE} px-3 py-1.5 font-medium`;
 const DESTRUCTIVE = 'bg-red-600/10 text-red-700 dark:bg-red-400/15 dark:text-red-400';
 const LINE = 'h-2 rounded-full bg-fd-foreground/15';
 const MUTED = 'text-fd-muted-foreground';
+const CALENDAR_DAYS: Record<number, string> = {
+  10: `rounded-md ${PRIMARY}`,
+  11: 'bg-fd-muted',
+  12: 'bg-fd-muted',
+  13: `rounded-md ${PRIMARY}`,
+};
 
 function Radio({ on, label }: { on?: boolean; label: string }) {
   return (
@@ -82,6 +91,16 @@ const DRAWINGS: Record<string, ReactNode> = {
       </div>
     </div>
   ),
+  'alert-dialog': (
+    <div className={`${SURFACE} flex w-48 flex-col gap-2 p-3`}>
+      <span className="font-medium">Discard changes?</span>
+      <span className={`${LINE} w-3/4`} />
+      <div className="mt-1 flex justify-end gap-1.5">
+        <span className={`${SURFACE} px-2 py-1 font-medium`}>Keep</span>
+        <span className={`rounded-lg px-2 py-1 font-medium ${DESTRUCTIVE}`}>Discard</span>
+      </div>
+    </div>
+  ),
   avatar: (
     <div className="flex items-center gap-2 font-medium">
       <span className="grid size-8 place-items-center rounded-full bg-fd-foreground/10">AS</span>
@@ -122,6 +141,15 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className="grid place-items-center px-2">
         <ChevronDown className="size-4" />
       </span>
+    </div>
+  ),
+  calendar: (
+    <div className="grid grid-cols-7 text-center">
+      {Array.from({ length: 21 }, (_, day) => (
+        <span key={day} className={`w-7 py-1 ${CALENDAR_DAYS[day + 1] ?? ''}`}>
+          {day + 1}
+        </span>
+      ))}
     </div>
   ),
   card: (
@@ -222,6 +250,13 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className="ml-px h-4 w-px bg-fd-foreground" />
     </div>
   ),
+  'input-group': (
+    <div className={`${SURFACE} flex w-44 items-center gap-2 px-2.5 py-1.5`}>
+      <Search className={`size-3.5 ${MUTED}`} />
+      <span className={MUTED}>Search</span>
+      <span className="ml-auto rounded bg-fd-muted px-1.5 font-medium">K</span>
+    </div>
+  ),
   item: (
     <div className={`${SURFACE} flex w-52 items-center gap-3 p-2.5`}>
       <span className="rounded-md bg-fd-foreground/10 p-2">
@@ -248,6 +283,19 @@ const DRAWINGS: Record<string, ReactNode> = {
     </div>
   ),
   link: <span className="text-sm font-medium underline underline-offset-4">Read the guide</span>,
+  'live-region': (
+    <div className="flex w-44 flex-col gap-2">
+      <span className={`${SURFACE} px-2.5 py-1.5`}>ap</span>
+      <span className={MUTED}>2 fruits</span>
+    </div>
+  ),
+  'number-input': (
+    <div className={`${SURFACE} flex w-32 items-center gap-2.5 px-2.5 py-1.5`}>
+      <span className="mr-auto">5</span>
+      <Minus className="size-3.5" />
+      <Plus className="size-3.5" />
+    </div>
+  ),
   pagination: (
     <div className="flex items-center gap-1 font-medium">
       <ChevronRight className="size-4 rotate-180" />
@@ -255,6 +303,15 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className={`${SURFACE} px-2.5 py-1.5`}>2</span>
       <span className="px-2.5 py-1.5">3</span>
       <ChevronRight className="size-4" />
+    </div>
+  ),
+  popover: (
+    <div className="flex flex-col items-center gap-1.5">
+      <span className={`${SURFACE} px-2.5 py-1 font-medium`}>Dimensions</span>
+      <div className={`${SURFACE} flex w-36 flex-col gap-1.5 p-2 shadow-sm`}>
+        <span className="font-medium">Width</span>
+        <span className="rounded-md border px-2 py-0.5">100%</span>
+      </div>
     </div>
   ),
   progress: (
@@ -266,6 +323,16 @@ const DRAWINGS: Record<string, ReactNode> = {
     <div className="flex flex-col gap-2.5 font-medium">
       <Radio on label="Everyone" />
       <Radio label="Only my team" />
+    </div>
+  ),
+  'scroll-area': (
+    <div className={`${SURFACE} flex h-24 w-36 justify-between overflow-hidden p-1`}>
+      <div className="flex flex-col divide-y px-2">
+        <span className="py-1.5">Version 1.40</span>
+        <span className="py-1.5">Version 1.39</span>
+        <span className="py-1.5">Version 1.38</span>
+      </div>
+      <span className="h-8 w-1.5 rounded-full bg-fd-foreground/20" />
     </div>
   ),
   select: (
@@ -336,6 +403,19 @@ const DRAWINGS: Record<string, ReactNode> = {
       </div>
       <span className={`${LINE} w-full`} />
       <span className={`${LINE} w-2/3`} />
+    </div>
+  ),
+  textarea: (
+    <div className={`${SURFACE} flex h-16 w-44 flex-col gap-2 p-2.5`}>
+      <span>Thanks for the help!</span>
+      <span className="h-3.5 w-px bg-fd-foreground" />
+    </div>
+  ),
+  toast: (
+    <div className={`${SURFACE} flex w-48 items-center gap-2 px-3 py-2.5 shadow-sm`}>
+      <CircleCheck className="size-4" />
+      <span className="font-medium">Changes saved</span>
+      <X className={`ml-auto size-3.5 ${MUTED}`} />
     </div>
   ),
   toggle: (

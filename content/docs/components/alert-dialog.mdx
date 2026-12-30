@@ -1,0 +1,67 @@
+---
+title: Alert Dialog
+description: A question the user must answer before going on.
+---
+
+<Example id="alert_dialog/destructive" title="Alert dialog" tall />
+
+## Usage
+
+Render it always, and let your view decide when it is open. Close it in both `on_cancel` and `on_confirm`.
+
+```rust
+struct Project {
+    deleting: bool,
+}
+
+impl Project {
+    fn answer(&mut self, delete: bool, cx: &mut Context<Self>) {
+        self.deleting = false;
+        if delete {
+            println!("deleted");
+        }
+        cx.notify();
+    }
+}
+
+impl Render for Project {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let ask = cx.listener(|this, _: &ClickEvent, _, cx| {
+            this.deleting = true;
+            cx.notify();
+        });
+        let (cancel, confirm) = (cx.entity(), cx.entity());
+
+        div()
+            .child(Button::new("delete", "Delete").on_click(ask))
+            .child(
+                AlertDialog::new("delete-dialog", "Delete this project?")
+                    .description("Its deployments stop at once. This cannot be undone.")
+                    .cancel_label("Keep project")
+                    .confirm_label("Delete")
+                    .destructive(true)
+                    .open(self.deleting)
+                    .on_cancel(move |_, cx| cancel.update(cx, |this, cx| this.answer(false, cx)))
+                    .on_confirm(move |_, cx| confirm.update(cx, |this, cx| this.answer(true, cx))),
+            )
+    }
+}
+```
+
+Escape cancels, and a click outside does nothing. Focus starts on the cancel button and Tab stays on the two buttons. When it closes, focus goes back to the control that had it.
+
+Use it when the answer matters, such as before deleting something. For a form or other content, use [Dialog](/docs/components/dialog).
+
+## Examples
+
+### Confirmation
+
+Without `destructive`, the main button is primary.
+
+<Example id="alert_dialog/confirmation" title="Confirmation" tall />
+
+## API
+
+### AlertDialog
+
+<ApiTable name="AlertDialog" />

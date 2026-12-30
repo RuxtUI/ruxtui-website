@@ -1,0 +1,35 @@
+---
+title: Live Region
+description: Text that screen readers announce when it changes.
+---
+
+<Example id="live_region/results" title="Live region" />
+
+## Usage
+
+```rust
+let found = 3;
+LiveRegion::new("results", format!("{found} results"));
+```
+
+Use it for news the user did not ask for, such as the number of results of a search. The focus stays where it is.
+
+Render it always, with empty text while there is nothing to say, and keep the same `id`. A screen reader is told when the text changes, so the same text twice in a row is announced once.
+
+For a notice that appears over the page, use [Toast](/docs/components/toast). For a message that stays on the page, use [Alert](/docs/components/alert).
+
+## Examples
+
+### Urgent news
+
+A region waits for the screen reader to finish what it is saying. `assertive` interrupts it. Keep it for what cannot wait.
+
+```rust
+LiveRegion::new("status", "The connection was lost").assertive();
+```
+
+## API
+
+### LiveRegion
+
+<ApiTable name="LiveRegion" />

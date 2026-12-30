@@ -1,0 +1,44 @@
+---
+title: Scroll Area
+description: Scrolls content that does not fit.
+---
+
+<Example id="scroll_area/vertical" title="List of versions" tall />
+
+## Usage
+
+```rust
+ScrollArea::new("versions", "Versions")
+    .h(px(240.))
+    .child(div().p(px(16.)).children((1..50).map(|n| div().child(format!("1.{n}")))));
+```
+
+Give the area a size, or a largest one with `max_h`. Put padding on the content, so that it scrolls too and leaves room for the focus rings of the controls inside.
+
+The scrollbars appear when the content does not fit. Drag the thumb, or click the track to move by a page.
+
+## Keyboard
+
+While the content does not fit, the area is a stop for Tab. The arrows, Page Up, Page Down, Home and End scroll it, also from a control inside that does not use the key.
+
+When the keyboard moves focus to a RuxtUI control that is out of sight, the area scrolls just enough to show it.
+
+A focusable element of your own can ask for the same with GPUI's `window.request_autoscroll(bounds)`. Call it once in `prepaint`, when the element has just received focus.
+
+## Examples
+
+### Horizontal
+
+The content is as wide as it needs to be. Text only wraps where it has a width of its own. `ScrollAxes::Both` scrolls in the two directions.
+
+<Example id="scroll_area/horizontal" title="Row of regions" />
+
+## API
+
+### ScrollArea
+
+<ApiTable name="ScrollArea" />
+
+### ScrollAxes
+
+<ApiTable name="ScrollAxes" />
