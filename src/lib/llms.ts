@@ -11,8 +11,10 @@ import {
   componentsRoute,
   coreUrl,
   crateUrl,
+  createRoute,
   dependencyCommand,
   docsRoute,
+  examplesRoute,
   installCommand,
   licenseUrl,
   summary,
@@ -94,6 +96,16 @@ ${await componentLinks()}
 
 ${[
   link('Every page in one file', absoluteUrl('/llms-full.txt'), 'the complete documentation.'),
+  link(
+    'Complete screens',
+    absoluteUrl(examplesRoute),
+    'four parts of a desktop app, with their code.',
+  ),
+  link(
+    'Theme builder',
+    absoluteUrl(createRoute),
+    'picks colors and corners and writes the Rust code.',
+  ),
   link('Source code', coreUrl, 'the library and the Showcase application.'),
   link('crates.io', crateUrl, 'published versions.'),
   link('docs.rs', apiUrl, 'generated Rust API reference.'),

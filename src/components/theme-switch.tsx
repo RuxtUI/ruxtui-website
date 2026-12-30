@@ -1,27 +1,18 @@
 'use client';
 
 import { Moon, Sun } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
+
+import { useSiteTheme } from '@/lib/use-site-theme';
 
 const THEMES = [
   { id: 'light', Icon: Sun },
   { id: 'dark', Icon: Moon },
 ] as const;
 
-const subscribe = () => () => {};
-
 /** Follows the system until someone picks the other theme, and again once they go back. */
 export function ThemeSwitch({ className = '' }: { className?: string }) {
-  const { resolvedTheme, systemTheme, setTheme } = useTheme();
-  // The server does not know the theme, which depends on the browser.
-  const mounted = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
-  const current = mounted ? resolvedTheme : undefined;
+  const { current, systemTheme, setTheme } = useSiteTheme();
   const next = current === 'dark' ? 'light' : 'dark';
 
   function toggle() {

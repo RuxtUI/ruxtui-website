@@ -69,8 +69,11 @@ test('finds a component by the name of one of its methods', async () => {
 
 test('lists pages in the sitemap and creates social images', async () => {
   const entries = sitemap();
-  expect(entries).toHaveLength(source.getPages().length + 1);
-  expect(entries.map(({ url }) => url)).toContain('http://localhost:3000/docs/components');
+  expect(entries).toHaveLength(source.getPages().length + 3);
+  const urls = entries.map(({ url }) => url);
+  for (const route of ['/docs/components', '/examples', '/create']) {
+    expect(urls).toContain(`http://localhost:3000${route}`);
+  }
   expect((await OpenGraphImage()).headers.get('content-type')).toBe('image/png');
   const get = (path: string[]) =>
     image.GET(new Request('http://localhost'), { params: Promise.resolve({ slug: path }) });

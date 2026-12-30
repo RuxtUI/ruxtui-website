@@ -93,6 +93,8 @@ test('scrolls the page with the pointer over a preview', async ({ page }) => {
 
 for (const path of [
   '/',
+  '/examples',
+  '/create',
   '/docs/installation',
   '/docs/faq',
   '/docs/components',
@@ -109,14 +111,16 @@ for (const path of [
 
 test('runs the components of the home page', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('heading', { name: 'See it, then copy it' }).scrollIntoViewIfNeeded();
   await expect(ready(page)).toBeAttached({ timeout: 30_000 });
-  await expect(page.locator('iframe').first()).toHaveAttribute('title', 'RuxtUI components');
+  await expect(page.locator('iframe').first()).toHaveAttribute('title', 'Button preview');
 });
 
 test('loads no module on a phone until someone asks', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const run = page.getByRole('button', { name: /Run live preview.*Card with a form/ }).first();
+  await page.getByRole('heading', { name: 'See it, then copy it' }).scrollIntoViewIfNeeded();
+  const run = page.getByRole('button', { name: 'Run live preview of Button preview' });
   await expect(run).toBeVisible();
   await expect(page.locator('iframe')).toHaveCount(0);
   await run.click();
@@ -135,8 +139,15 @@ test('keeps the run button readable over a demo of the other theme', async ({ pa
 
 test('switches the example beside its code', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('tab', { name: 'Dialog' }).click();
-  await expect(page.getByRole('tabpanel', { name: 'Dialog' })).toContainText('Dialog::new');
+  await page
+    .getByRole('group', { name: 'Component', exact: true })
+    .getByRole('button', { name: 'Dialog' })
+    .click();
+  await page
+    .getByRole('group', { name: 'Example: preview or code' })
+    .getByRole('button', { name: 'Code' })
+    .click();
+  await expect(page.getByText('Dialog::new').filter({ visible: true }).first()).toBeVisible();
 });
 
 test('switches an example to its code without restarting the preview', async ({ page }) => {
@@ -189,4 +200,32 @@ test('finds an icon and copies its name', async ({ page, context }) => {
   await page.getByRole('searchbox', { name: 'Search icons' }).fill('git branch plus');
   await page.getByRole('button', { name: 'Copy IconName::GitBranchPlus' }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('IconName::GitBranchPlus');
+});
+
+test('runs a complete screen and shows its code', async ({ page }) => {
+  await page.goto('/examples#files');
+  const files = page.getByRole('region', { name: 'Files' });
+  await expect(files.getByRole('button', { name: /Use this preview/ })).toBeAttached({
+    timeout: 30_000,
+  });
+  await files.getByRole('button', { name: 'Code' }).click();
+  await expect(files.getByText('pub struct Files')).toBeVisible();
+});
+
+test('creates a theme and copies its Rust code', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/create');
+  await page.getByRole('button', { name: 'Teal' }).click();
+  await page.getByRole('button', { name: 'Rivet' }).click();
+  await page.getByRole('button', { name: 'Get code' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Your theme in Rust' });
+  await dialog.getByRole('button', { name: 'Copy' }).click();
+  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+  const code = await page.evaluate(() => navigator.clipboard.readText());
+  expect(code).toContain('theme.radius = px(4.);');
+  expect(code).toContain('theme.colors.primary = ');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Get code' })).toBeFocused();
 });
