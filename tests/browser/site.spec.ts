@@ -104,7 +104,7 @@ test('keeps the run button readable over a demo of the other theme', async ({ pa
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const run = page.getByRole('button', { name: 'Run live preview of Form preview' });
-  await run.scrollIntoViewIfNeeded();
+  await page.getByText('Theme of this component').scrollIntoViewIfNeeded();
   await expect(run).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(run).toHaveCSS('color', 'rgb(10, 10, 10)');
 });
