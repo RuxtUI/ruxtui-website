@@ -3,6 +3,8 @@ import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { lockedVersion } from './sync-core.mjs';
+
 const PRELUDE = `use gpui::{prelude::*, *};
 use ruxtui::{tokens::{text, weight, space, ControlSize, TextToken as _}, *};
 `;
@@ -34,6 +36,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const library = path.join(core, 'crates', 'ruxtui').replaceAll('\\', '/');
   await mkdir(sources, { recursive: true });
   await copyFile(path.join(core, 'rust-toolchain.toml'), path.join(project, 'rust-toolchain.toml'));
+  const gpui = lockedVersion(await readFile(path.join(core, 'Cargo.lock'), 'utf8'), 'gpui');
   await writeFile(
     path.join(project, 'Cargo.toml'),
     `[package]
@@ -44,8 +47,8 @@ edition = "2024"
 [workspace]
 
 [dependencies]
-gpui = "0.3.0"
-gpui_platform = "0.3.0"
+gpui = "${gpui}"
+gpui_platform = "${gpui}"
 ruxtui = { path = "${library}" }
 `,
   );
