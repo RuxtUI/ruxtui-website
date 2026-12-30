@@ -164,7 +164,7 @@ test('switches an example to its code without restarting the preview', async ({ 
   await expect(ready(page)).toBeAttached({ timeout: 100 });
 });
 
-test('animates the logo only while it is on screen and nobody paused it', async ({ page }) => {
+test('animates the logo only while it is on screen', async ({ page }) => {
   await page.goto('/');
   const wave = () =>
     page.evaluate(() => document.querySelector('[data-paused]')!.getAnimations()[0]?.playState);
@@ -173,8 +173,6 @@ test('animates the logo only while it is on screen and nobody paused it', async 
   await expect.poll(wave).toBe('paused');
   await page.evaluate(() => scrollTo(0, 0));
   await expect.poll(wave).toBe('running');
-  await page.getByRole('button', { name: 'Pause the logo animation' }).click();
-  await expect.poll(wave).toBe('paused');
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(wave).toBeUndefined();

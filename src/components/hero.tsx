@@ -1,6 +1,5 @@
 'use client';
 
-import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 
 import { LogoRings } from './logo-rings';
@@ -16,7 +15,6 @@ interface HeroProps {
 export function Hero({ logo, below, children }: HeroProps) {
   const stage = useRef<HTMLDivElement>(null);
   const glow = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -35,8 +33,6 @@ export function Hero({ logo, below, children }: HeroProps) {
     moveGlow(`${event.clientX - left}px`, `${event.clientY - top}px`);
   }
 
-  const Icon = paused ? Play : Pause;
-
   return (
     <div
       onPointerMove={follow}
@@ -48,7 +44,7 @@ export function Hero({ logo, below, children }: HeroProps) {
         className="page-width flex w-full flex-col items-center gap-10 lg:flex-row-reverse lg:justify-between lg:gap-16 lg:pt-6 lg:pb-10"
       >
         <div className="relative mt-2 w-52 shrink-0 lg:mt-0 lg:w-[clamp(20rem,28vw,30rem)]">
-          <LogoRings glow={glow} paused={paused || !visible} />
+          <LogoRings glow={glow} paused={!visible} />
           {logo}
         </div>
         <div className="flex max-w-3xl min-w-0 flex-col items-center text-center lg:flex-1 lg:items-start lg:text-left">
@@ -56,14 +52,6 @@ export function Hero({ logo, below, children }: HeroProps) {
         </div>
       </div>
       {below}
-      <button
-        type="button"
-        onClick={() => setPaused(!paused)}
-        aria-label={paused ? 'Play the logo animation' : 'Pause the logo animation'}
-        className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-md text-fd-muted-foreground transition-colors hover:bg-fd-muted hover:text-fd-foreground focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:hidden pointer-coarse:size-11"
-      >
-        <Icon aria-hidden className="size-3.5" />
-      </button>
     </div>
   );
 }

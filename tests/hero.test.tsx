@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { Hero } from '@/components/hero';
@@ -45,16 +45,11 @@ test('lights the rings near the pointer until it leaves', () => {
   expect(glow.style.getPropertyValue('--pointer-x')).toBe('-50%');
 });
 
-test('stops the wave out of view and when someone pauses it', () => {
+test('stops the wave out of view', () => {
   const { glow } = renderHero();
   expect(glow.dataset.paused).toBe('false');
   scrollTo(false);
   expect(glow.dataset.paused).toBe('true');
   scrollTo(true);
-  expect(glow.dataset.paused).toBe('false');
-
-  fireEvent.click(screen.getByRole('button', { name: 'Pause the logo animation' }));
-  expect(glow.dataset.paused).toBe('true');
-  fireEvent.click(screen.getByRole('button', { name: 'Play the logo animation' }));
   expect(glow.dataset.paused).toBe('false');
 });
