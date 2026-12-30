@@ -129,3 +129,26 @@ export function parseIcons(source) {
     ([, constant, name, shapes]) => ({ constant, name, shapes }),
   );
 }
+
+/** A color of `theme.rs` written as CSS: `hex(0xFFFFFF)` or `white().opacity(0.10)`. */
+function cssColor(value) {
+  const hex = value.match(/^hex\(0x([0-9a-f]{6})\)$/i);
+  if (hex) return `#${hex[1].toLowerCase()}`;
+  const white = value.match(/^white\(\)\.opacity\(([\d.]+)\)$/);
+  if (white) return `rgb(255 255 255 / ${Math.round(Number(white[1]) * 100)}%)`;
+  throw new Error(`Unknown color in theme.rs: ${value}`);
+}
+
+/** The palettes of `Theme::light` and `Theme::dark`, as CSS colors. */
+export function parseThemeColors(source) {
+  const text = source.replace(/\r\n/g, '\n');
+  const palette = (mode) => {
+    const start = text.indexOf(`pub fn ${mode}() -> Self {`);
+    if (start === -1) throw new Error(`theme.rs has no Theme::${mode}.`);
+    const body = text.slice(start, text.indexOf('\n    }\n', start));
+    return Object.fromEntries(
+      [...body.matchAll(/^ {16}(\w+): (.+),$/gm)].map(([, name, value]) => [name, cssColor(value)]),
+    );
+  };
+  return { light: palette('light'), dark: palette('dark') };
+}

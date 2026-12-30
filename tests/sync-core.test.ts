@@ -31,7 +31,25 @@ beforeEach(async () => {
   await write(path.join(core, 'Cargo.toml'), '');
   await write(path.join(core, 'CHANGELOG.md'), '# Changelog\n\n## 0.1.0 - 2026-12-29\n');
   await write(path.join(core, 'Cargo.lock'), 'name = "wasm-bindgen"\nversion = "0.2.1"\n');
-  await write(path.join(library, 'theme.rs'), '/// Theme.\npub struct Theme {\n}\n');
+  await write(
+    path.join(library, 'theme.rs'),
+    [
+      '/// Theme.',
+      'pub struct Theme {',
+      '}',
+      '',
+      'impl Theme {',
+      '    pub fn light() -> Self {',
+      '                background: hex(0xFFFFFF),',
+      '    }',
+      '',
+      '    pub fn dark() -> Self {',
+      '                border: white().opacity(0.10),',
+      '    }',
+      '}',
+      '',
+    ].join('\n'),
+  );
   await write(path.join(library, 'tokens.rs'), '');
   await write(
     path.join(library, 'components/icon/lucide.rs'),
@@ -66,6 +84,10 @@ test('writes examples without tests, the API and a version', async () => {
     { constant: 'Check', name: 'check', shapes: '<path />' },
   ]);
   expect(Object.keys((await generated('api.json')).items)).toEqual(['Date', 'Theme']);
+  expect(await generated('theme.json')).toEqual({
+    light: { background: '#ffffff' },
+    dark: { border: 'rgb(255 255 255 / 10%)' },
+  });
   const { version } = await generated('showcase.json');
   expect(version).toMatch(/^[0-9a-f]{12}$/);
 
@@ -127,6 +149,7 @@ test('keeps the paths of this computer out of the published previews', async () 
   await buildShowcase(core, 'out', { execute, env });
 
   const cargo = execute.mock.calls.find(([command]) => command === 'cargo');
+  expect(cargo?.[1].slice(0, 3)).toEqual(['build', '--profile', 'wasm']);
   const flags = cargo?.[1].at(-1);
   expect(flags).toContain('--remap-path-prefix=/home/someone/.cargo=/cargo');
   expect(flags).toContain('--remap-path-prefix=/home/someone/.rustup=/rustup');

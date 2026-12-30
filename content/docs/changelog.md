@@ -4,6 +4,12 @@ seoTitle: RuxtUI changelog
 description: What each version of RuxtUI adds, changes and fixes, and what comes in the next one.
 ---
 
+## Next version
+
+### Fixed
+
+- Input and Textarea take the shortcuts of the user's system at run time, so in the browser on a Mac they use Command instead of Ctrl.
+
 ## 0.2.0 - 2026-12-30
 
 ### Added
