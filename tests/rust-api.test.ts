@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { cleanDocs, parseIcons, parseRustApi } from '../scripts/lib/rust-api.mjs';
+import { cleanDocs, parseIcons, parseRustApi, parseThemeColors } from '../scripts/lib/rust-api.mjs';
 
 const SOURCE = `use gpui::App;
 
@@ -89,4 +89,28 @@ test('cleans rustdoc and reads the icon table', () => {
   expect(parseIcons('lucide! {\n    ArrowUp "arrow-up" r#"<path d="m5 12" />"#;\n}')).toEqual([
     { constant: 'ArrowUp', name: 'arrow-up', shapes: '<path d="m5 12" />' },
   ]);
+});
+
+test('reads both palettes of the theme as CSS colors', () => {
+  const source = [
+    '    pub fn light() -> Self {',
+    '                foreground: hex(0x0A0A0A),',
+    '                // A reason.',
+    '                destructive: hex(0xD4000A),',
+    '    }',
+    '',
+    '    pub fn dark() -> Self {',
+    '                input: white().opacity(0.15),',
+    '    }',
+  ].join('\r\n');
+  expect(parseThemeColors(source)).toEqual({
+    light: { foreground: '#0a0a0a', destructive: '#d4000a' },
+    dark: { input: 'rgb(255 255 255 / 15%)' },
+  });
+  expect(() => parseThemeColors('pub fn light() -> Self {\n    }\n')).toThrow('Theme::dark');
+  expect(() =>
+    parseThemeColors(
+      '    pub fn light() -> Self {\n                ring: black(),\n    }\n    pub fn dark() -> Self {\n    }\n',
+    ),
+  ).toThrow('Unknown color');
 });

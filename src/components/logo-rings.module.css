@@ -1,0 +1,56 @@
+@property --ring-reach {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 42%;
+}
+
+@property --pointer-x {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: -50%;
+}
+
+@property --pointer-y {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: -50%;
+}
+
+.rings {
+  mask-image: radial-gradient(circle closest-side, #000 25%, transparent 98%);
+}
+
+/*
+ * Shows the orange rings where the wave is and around the pointer. The gradients are not in
+ * variables, because the drawing would inherit them and recompute its style on every frame.
+ */
+.glow {
+  mask-image:
+    radial-gradient(
+      circle closest-side,
+      transparent calc(var(--ring-reach) - 16%),
+      #000 var(--ring-reach),
+      transparent calc(var(--ring-reach) + 3%)
+    ),
+    radial-gradient(circle 15rem at var(--pointer-x) var(--pointer-y), #000, transparent);
+  animation: wave 7s cubic-bezier(0.25, 0.5, 0.5, 1) infinite;
+}
+
+.glow[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@keyframes wave {
+  from {
+    --ring-reach: 8%;
+  }
+  to {
+    --ring-reach: 116%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
+  }
+}

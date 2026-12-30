@@ -4,8 +4,11 @@ import path from 'node:path';
 import { expect, test } from 'vitest';
 
 import api from '@/generated/api.json';
+import theme from '@/generated/theme.json';
+import release from '@/data/release.json';
 import { apiRows, exampleIds, getApi, getExample } from '@/lib/core';
 import { expandComponents } from '@/lib/markdown';
+import { SCREENS } from '@/lib/screens';
 import { searchContents } from '@/lib/search';
 
 const root = 'content/docs';
@@ -16,7 +19,8 @@ const all = pages.map(({ text }) => text).join('\n');
 const used = (pattern: RegExp) => [...all.matchAll(pattern)].map(([, value]) => value);
 
 test('shows every example exactly once', () => {
-  expect(used(/<Example id="([^"]+)"/g).sort()).toEqual([...exampleIds].sort());
+  const screens = SCREENS.map(({ example }) => example);
+  expect([...used(/<Example id="([^"]+)"/g), ...screens].sort()).toEqual([...exampleIds].sort());
 });
 
 test('documents every component of the library', () => {
@@ -50,17 +54,57 @@ test('has descriptions, working links and no em dashes', () => {
 });
 
 test('uses the colors of the library theme', () => {
-  const css = readFileSync('src/app/global.css', 'utf8');
+  const css = readFileSync('src/app/global.css', 'utf8').replace(/\r\n/g, '\n');
   expect(css).toContain('--radius-lg: 10px');
   const themeColors = getApi('ThemeColors').members.map(({ name }) => name);
   const names = [...css.matchAll(/--color-fd-([a-z-]+):/g)].map(([, name]) =>
     name.replaceAll('-', '_'),
   );
   // Names that only the site framework has.
-  const extra = ['popover', 'popover_foreground', 'accent', 'accent_foreground'];
+  const extra = ['accent', 'accent_foreground'];
   names
     .filter((name) => !extra.includes(name))
     .forEach((name) => expect(themeColors).toContain(name));
+
+  const block = (opening: string) => {
+    const start = css.indexOf(opening);
+    const body = css.slice(start, css.indexOf('\n}', start));
+    return Object.fromEntries(
+      [...body.matchAll(/--color-fd-([a-z-]+): ([^;]+);/g)].map(([, name, value]) => [
+        name.replaceAll('-', '_'),
+        value.toLowerCase(),
+      ]),
+    );
+  };
+  for (const [mode, opening] of [
+    ['light', '@theme {'],
+    ['dark', '.dark {'],
+  ] as const) {
+    const site = block(opening);
+    for (const [name, value] of Object.entries(theme[mode])) {
+      if (name in site) expect(site[name], `${mode} ${name}`).toBe(value);
+    }
+  }
+});
+
+test('names the versions of the latest release', () => {
+  const guides = pages.filter(({ file }) => !file.endsWith('changelog.md'));
+  const found = (pattern: RegExp) =>
+    guides.flatMap(({ text }) => [...text.matchAll(pattern)].map(([, value]) => value));
+  const gpui = [
+    ...found(/gpui(?:_platform)?@([\d.]+)/g),
+    ...found(/gpui(?:_platform)? = "([\d.]+)"/g),
+    ...found(/GPUI (\d+\.\d+\.\d+)/g),
+  ];
+  expect(gpui.length).toBeGreaterThan(0);
+  gpui.forEach((version) => expect(version).toBe(release.gpui));
+  found(/Rust (\d+\.\d+)/g).forEach((version) => expect(version).toBe(release.rust));
+  const library = [
+    ...found(/RuxtUI (\d+\.\d+(?:\.\d+)?)/g),
+    ...found(/at version (\d+\.\d+(?:\.\d+)?)/g),
+  ];
+  expect(library.length).toBeGreaterThan(0);
+  library.forEach((version) => expect(`${release.version}.`).toMatch(new RegExp(`^${version}\\.`)));
 });
 
 test('names the site in the manifest and has its icons', () => {

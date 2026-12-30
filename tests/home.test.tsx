@@ -20,12 +20,15 @@ test('says what RuxtUI is and shows its components', async () => {
   expect(html).toContain('cargo add ruxtui');
   const count = (await listComponents()).length;
   expect(html).toContain(`${count} components, one look`);
+  expect(html).toContain('href="/docs/changelog"');
   expect(html).toContain('href="/docs/components/dialog"');
   expect(html).toContain('"@type":"SoftwareSourceCode"');
+  expect(html).toContain('"@type":"Person"');
+  expect(html).toContain('<details');
   expect(html).toContain('What is RuxtUI?');
   expect(html).not.toContain('\u2014');
 }, 20_000);
 
 test('uses examples that exist', () => {
-  TAB_EXAMPLES.forEach(({ example }) => expect(() => getExample(example)).not.toThrow());
+  TAB_EXAMPLES.forEach(({ id }) => expect(() => getExample(id)).not.toThrow());
 });

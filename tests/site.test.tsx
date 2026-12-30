@@ -45,8 +45,8 @@ test('shows the logo in both themes and describes the artwork', () => {
 
 test('gives each example its preview and its source', () => {
   const { props } = Example({ id: 'button/sizes', title: 'Sizes', tall: true });
-  const [frame, code, full] = props.children;
-  expect(frame.props.children.props).toMatchObject({
+  const [code, full] = props.code.props.children;
+  expect(props.preview.props.children.props).toMatchObject({
     example: 'button/sizes',
     title: 'Sizes preview',
   });
@@ -57,9 +57,8 @@ test('gives each example its preview and its source', () => {
 
 test('leaves room for a popup below the component', () => {
   const { props } = Example({ id: 'date_picker/interaction', title: 'Date Picker', tall: 'popup' });
-  const [frame] = props.children;
-  expect(frame.props.className).toContain('overflow-hidden');
-  expect(frame.props.children.props.className).toContain('-mt-64');
+  expect(props.preview.props.className).toContain('overflow-hidden');
+  expect(props.preview.props.children.props.className).toContain('-mt-64');
 });
 
 test('finds a component by the name of one of its methods', async () => {
@@ -70,8 +69,11 @@ test('finds a component by the name of one of its methods', async () => {
 
 test('lists pages in the sitemap and creates social images', async () => {
   const entries = sitemap();
-  expect(entries).toHaveLength(source.getPages().length + 1);
-  expect(entries.map(({ url }) => url)).toContain('http://localhost:3000/docs/components');
+  expect(entries).toHaveLength(source.getPages().length + 3);
+  const urls = entries.map(({ url }) => url);
+  for (const route of ['/docs/components', '/examples', '/create']) {
+    expect(urls).toContain(`http://localhost:3000${route}`);
+  }
   expect((await OpenGraphImage()).headers.get('content-type')).toBe('image/png');
   const get = (path: string[]) =>
     image.GET(new Request('http://localhost'), { params: Promise.resolve({ slug: path }) });
@@ -113,6 +115,8 @@ test('links to the project from every home page footer', () => {
     'LICENSE',
     '/docs/components',
     '/llms.txt',
+    'Apache License 2.0',
+    'Developed by Nathan Nogueira',
   ]) {
     expect(footer).toContain(place);
   }

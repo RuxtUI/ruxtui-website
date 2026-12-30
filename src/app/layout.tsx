@@ -6,7 +6,7 @@ import { GeistSans } from 'geist/font/sans';
 import type { Metadata, Viewport } from 'next';
 
 import { searchLinks } from '@/lib/layout';
-import { appName, siteUrl, summary } from '@/lib/site';
+import { appName, developer, siteUrl, summary } from '@/lib/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   },
   description: summary,
   applicationName: appName,
+  authors: [{ name: developer }],
+  creator: developer,
   openGraph: { siteName: appName, type: 'website' },
   twitter: { card: 'summary_large_image' },
 };

@@ -20,19 +20,21 @@ export function CopyCommand({ command }: { command: string }) {
   }
 
   return (
-    <div className="flex h-10 items-center gap-1 rounded-lg border bg-fd-muted/50 pr-1 pl-3.5">
-      <code className="font-mono text-[0.8125rem]">{command}</code>
+    <div className="inline-flex">
       <button
         type="button"
         onClick={copy}
         aria-label={`Copy ${command}`}
-        className="ml-2 grid size-8 place-items-center rounded-md text-fd-muted-foreground transition-colors hover:bg-fd-muted hover:text-fd-foreground focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none"
+        className="group flex h-10 cursor-pointer items-center gap-3 rounded-lg border bg-fd-muted/50 pr-2.5 pl-3.5 text-fd-foreground transition-colors hover:bg-fd-muted focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none"
       >
-        {notice === 'Copied' ? (
-          <Check aria-hidden className="size-4" />
-        ) : (
-          <Copy aria-hidden className="size-4" />
-        )}
+        <code className="font-mono text-[0.8125rem]">{command}</code>
+        <span className="grid size-6 place-items-center text-fd-muted-foreground transition-colors group-hover:text-fd-foreground motion-reduce:transition-none">
+          {notice === 'Copied' ? (
+            <Check aria-hidden className="size-4" />
+          ) : (
+            <Copy aria-hidden className="size-4" />
+          )}
+        </span>
       </button>
       <span role="status" className="sr-only">
         {notice}

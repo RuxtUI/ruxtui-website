@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { ComponentArt } from './component-art';
+import { ComponentFilter } from './component-filter';
 import { listComponents, type ComponentEntry } from '@/lib/components';
 
 export function ComponentCard({
@@ -12,7 +13,7 @@ export function ComponentCard({
   released,
 }: ComponentEntry) {
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-xl border bg-fd-card transition-colors focus-within:ring-2 focus-within:ring-fd-ring hover:border-fd-foreground/25">
+    <li className="group relative flex flex-col overflow-hidden rounded-xl border bg-fd-card transition-colors focus-within:ring-2 focus-within:ring-fd-ring hover:border-fd-foreground/25 motion-reduce:transition-none">
       <div className="h-36 border-b bg-fd-muted/60 dark:bg-fd-background">
         <ComponentArt slug={slug} title={title} example={example} />
       </div>
@@ -39,11 +40,11 @@ export function ComponentCard({
 /** Every component that has a page. A new page appears here by itself. */
 export async function ComponentGallery() {
   const components = await listComponents();
-  return (
-    <ul className="not-prose my-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {components.map((component) => (
-        <ComponentCard key={component.slug} {...component} />
-      ))}
-    </ul>
-  );
+  const items = components.map((component) => ({
+    slug: component.slug,
+    category: component.category,
+    text: `${component.title} ${component.description}`,
+    card: <ComponentCard key={component.slug} {...component} />,
+  }));
+  return <ComponentFilter items={items} />;
 }

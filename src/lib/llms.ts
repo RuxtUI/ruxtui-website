@@ -11,9 +11,13 @@ import {
   componentsRoute,
   coreUrl,
   crateUrl,
+  createRoute,
   dependencyCommand,
   docsRoute,
+  examplesRoute,
   installCommand,
+  developer,
+  licenseName,
   licenseUrl,
   summary,
 } from './site';
@@ -77,7 +81,8 @@ export async function llmsIndex(): Promise<string> {
 - Tested on Windows and in the browser through WebAssembly. Not yet checked by hand on macOS and Linux.
 - Crate: ${crateUrl}
 - Everything below in one file: ${absoluteUrl('/llms-full.txt')}
-- License: MIT
+- License: ${licenseName}
+- Developer: ${developer}
 - Independent project. It is not part of shadcn/ui, GPUI or Zed.
 
 ${await usageRules()}
@@ -94,10 +99,20 @@ ${await componentLinks()}
 
 ${[
   link('Every page in one file', absoluteUrl('/llms-full.txt'), 'the complete documentation.'),
+  link(
+    'Complete screens',
+    absoluteUrl(examplesRoute),
+    'four parts of a desktop app, with their code.',
+  ),
+  link(
+    'Theme builder',
+    absoluteUrl(createRoute),
+    'picks colors and corners and writes the Rust code.',
+  ),
   link('Source code', coreUrl, 'the library and the Showcase application.'),
   link('crates.io', crateUrl, 'published versions.'),
   link('docs.rs', apiUrl, 'generated Rust API reference.'),
-  link('License', licenseUrl, 'the MIT license.'),
+  link('License', licenseUrl, `the ${licenseName}.`),
 ].join('\n')}
 `;
 }

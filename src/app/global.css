@@ -60,8 +60,35 @@
   }
 }
 
+@utility page-gutter {
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* The gutter grows on wide screens, so the content stops at 87.5rem and backgrounds do not. */
+@utility page-width {
+  padding-inline: max(clamp(1rem, 2vw, 1.5rem), calc((100% - 87.5rem) / 2));
+}
+
+/* The home header lines up with the sections below it. */
+#nd-nav nav > div:first-child {
+  @apply page-gutter;
+}
+
+/* Pages use the whole width, but long lines are hard to read. */
+#nd-page p,
+#nd-page .prose > :is(ul, ol) {
+  max-width: 52rem;
+}
+
+@media (min-width: 120rem) {
+  #nd-page {
+    padding-inline: max(2rem, calc((100% - 87.5rem) / 2));
+  }
+}
+
 html {
   scrollbar-gutter: stable;
+  scroll-padding-top: 5rem;
 }
 
 html > body[data-scroll-locked] {

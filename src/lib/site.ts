@@ -10,6 +10,8 @@ export const docsRoute = '/docs';
 export const componentsRoute = `${docsRoute}/components`;
 export const faqRoute = `${docsRoute}/faq`;
 export const changelogRoute = `${docsRoute}/changelog`;
+export const examplesRoute = '/examples';
+export const createRoute = '/create';
 export const feedRoute = '/changelog.xml';
 export const installCommand = 'cargo add ruxtui';
 export const dependencyCommand = `${installCommand} gpui@${release.gpui} gpui_platform@${release.gpui}`;
@@ -20,12 +22,15 @@ export const websiteUrl = `${organizationUrl}/ruxtui-website`;
 export const crateUrl = 'https://crates.io/crates/ruxtui';
 export const apiUrl = 'https://docs.rs/ruxtui';
 export const changelogUrl = `${coreUrl}/blob/develop/CHANGELOG.md`;
+export const developer = 'Nathan Nogueira';
+export const licenseName = 'Apache License 2.0';
 export const licenseUrl = `${coreUrl}/blob/main/LICENSE`;
 
 export const mainLinks = [
   { text: 'Docs', url: docsRoute },
   { text: 'Components', url: componentsRoute },
-  { text: 'Theming', url: `${docsRoute}/theming` },
+  { text: 'Examples', url: examplesRoute },
+  { text: 'Create', url: createRoute },
   { text: 'FAQ', url: faqRoute },
 ];
 

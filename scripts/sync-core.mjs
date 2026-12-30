@@ -8,10 +8,12 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import { readExamples } from './lib/examples.mjs';
-import { parseIcons, parseRustApi } from './lib/rust-api.mjs';
+import { parseIcons, parseRustApi, parseThemeColors } from './lib/rust-api.mjs';
 
 const TARGET = 'wasm32-unknown-unknown';
 const MODULE = 'ruxtui_showcase';
+/** Cargo profile of ruxtui-core that trades build time for a smaller module. */
+const PROFILE = 'wasm';
 
 export class SyncError extends Error {}
 
@@ -66,13 +68,22 @@ export async function buildShowcase(core, output, { execute = run, env = process
     `${path.resolve(core)}=/ruxtui-core`,
   ];
   const flags = JSON.stringify(remap.map((paths) => `--remap-path-prefix=${paths}`));
-  const cargo = ['build', '--release', '--lib', '-p', 'ruxtui-showcase', '--target', TARGET];
+  const cargo = [
+    'build',
+    '--profile',
+    PROFILE,
+    '--lib',
+    '-p',
+    'ruxtui-showcase',
+    '--target',
+    TARGET,
+  ];
   cargo.push('--config', `target.${TARGET}.rustflags=${flags}`);
   if (!execute('cargo', cargo, { cwd: core, stdio: 'inherit' }).ok) {
     throw new SyncError('cargo could not build the Showcase. See its output above.');
   }
 
-  const wasm = path.join(core, 'target', TARGET, 'release', `${MODULE}.wasm`);
+  const wasm = path.join(core, 'target', TARGET, PROFILE, `${MODULE}.wasm`);
   const bindings = ['--target', 'web', '--no-typescript', '--out-dir', output, wasm];
   if (!execute(bindgen, bindings, { stdio: 'inherit' }).ok) {
     throw new SyncError('wasm-bindgen could not generate the browser bindings.');
@@ -96,6 +107,11 @@ export async function readApi(core) {
 async function readIcons(core) {
   const file = path.join('crates', 'ruxtui', 'src', 'components', 'icon', 'lucide.rs');
   return parseIcons(await readFile(path.join(core, file), 'utf8'));
+}
+
+async function readTheme(core) {
+  const file = path.join(core, 'crates', 'ruxtui', 'src', 'theme.rs');
+  return parseThemeColors(await readFile(file, 'utf8'));
 }
 
 /** The changelog of the library as a page of the docs. */
@@ -140,6 +156,7 @@ export async function sync({ core, site, skipBuild = false, build = buildShowcas
     examples: await readExamples(path.join(core, 'apps', 'showcase', 'src', 'examples')),
     api: await readApi(core),
     icons: await readIcons(core),
+    theme: await readTheme(core),
     showcase: { version: await showcaseVersion(showcase) },
   };
   for (const [name, value] of Object.entries(data)) {

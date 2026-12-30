@@ -142,7 +142,7 @@ export function Preview({
           src={source}
           title={title}
           tabIndex={-1}
-          className={`absolute inset-0 size-full transition-opacity duration-200 ${
+          className={`absolute inset-0 size-full transition-opacity duration-200 motion-reduce:transition-none ${
             ready ? 'opacity-100' : 'pointer-events-none opacity-0'
           }`}
         />
@@ -168,7 +168,7 @@ export function Preview({
               type="button"
               onClick={run}
               aria-label={`Run live preview of ${title}`}
-              className="flex h-10 items-center gap-2 rounded-lg border bg-fd-background px-4 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-muted focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none"
+              className="flex h-10 items-center gap-2 rounded-lg border bg-fd-background px-4 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-muted focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none"
             >
               <Play aria-hidden className="size-3.5" />
               Run live preview

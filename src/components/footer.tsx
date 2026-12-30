@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
 import { Logo } from './logo';
@@ -11,6 +12,8 @@ import {
   crateUrl,
   docsRoute,
   faqRoute,
+  developer,
+  licenseName,
   licenseUrl,
   websiteUrl,
 } from '@/lib/site';
@@ -32,7 +35,7 @@ const GROUPS = [
       { text: 'Questions and answers', url: faqRoute },
       { text: 'Changelog', url: changelogRoute },
       { text: 'Contribute', url: `${coreUrl}/blob/main/CONTRIBUTING.md` },
-      { text: 'MIT license', url: licenseUrl },
+      { text: licenseName, url: licenseUrl },
     ],
   },
   {
@@ -50,31 +53,37 @@ const GROUPS = [
 export function Footer() {
   return (
     <footer className="border-t">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 text-sm sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div className="page-width grid w-full gap-10 py-14 text-sm sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="flex max-w-72 flex-col gap-3 sm:col-span-3 lg:col-span-1">
           <p className="flex items-center gap-2.5 text-lg font-semibold">
             <Logo />
             {appName}
           </p>
           <p className="leading-6 text-fd-muted-foreground">
-            Native interface components for GPUI. Version {release.version}, open source under the
-            MIT license.
+            Native interface components for GPUI, open source under the {licenseName}.
+          </p>
+          <p className="leading-6 text-fd-muted-foreground">
+            Developed by {developer}. Latest version: {release.version}.
           </p>
         </div>
         {GROUPS.map(({ title, links }) => (
           <nav key={title} aria-label={title}>
             <h2 className="mb-3 font-medium">{title}</h2>
             <ul className="flex flex-col gap-1">
-              {links.map(({ text, url }) => (
-                <li key={url}>
-                  <Link
-                    href={url}
-                    className="inline-block py-1 text-fd-muted-foreground transition-colors hover:text-fd-foreground"
-                  >
-                    {text}
-                  </Link>
-                </li>
-              ))}
+              {links.map(({ text, url }) => {
+                const external = url.startsWith('http');
+                return (
+                  <li key={url}>
+                    <Link
+                      href={url}
+                      className="inline-flex items-center gap-1 rounded-sm py-1 text-fd-muted-foreground transition-colors hover:text-fd-foreground focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none"
+                    >
+                      {text}
+                      {external && <ArrowUpRight aria-hidden className="size-3 opacity-70" />}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         ))}
