@@ -77,9 +77,9 @@ const FITS = [
 ];
 
 const MISFITS = [
-  'You need tables with thousands of rows, charts or a code editor: [GPUI Kit](https://gpui-kit.com) has them',
+  'You need tables with thousands of rows, charts or a code editor',
   'You are building a website: use [shadcn/ui](https://ui.shadcn.com) with React',
-  'You need an API that never changes: RuxtUI is still at version 0.1',
+  `You need an API that never changes: RuxtUI is still at version ${release.version}`,
 ];
 
 const HOME_QUESTIONS = 6;
@@ -290,10 +290,6 @@ export default async function HomePage() {
             </ul>
           </div>
         </div>
-        <Link href={`${docsRoute}/comparison`} className={`${TEXT_LINK} mt-6`}>
-          Compare RuxtUI with GPUI Kit, shadcn/ui and Rust/UI
-          <ArrowRight aria-hidden className="size-4" />
-        </Link>
       </HomeSection>
 
       <HomeSection

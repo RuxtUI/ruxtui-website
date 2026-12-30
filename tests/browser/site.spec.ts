@@ -70,7 +70,7 @@ test('scrolls the page with the pointer over a preview', async ({ page }) => {
 for (const path of [
   '/',
   '/docs/installation',
-  '/docs/comparison',
+  '/docs/faq',
   '/docs/components',
   '/docs/components/icon',
   button,

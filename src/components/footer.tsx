@@ -30,7 +30,6 @@ const GROUPS = [
     title: 'Project',
     links: [
       { text: 'Questions and answers', url: faqRoute },
-      { text: 'Comparison', url: `${docsRoute}/comparison` },
       { text: 'Changelog', url: changelogRoute },
       { text: 'Contribute', url: `${coreUrl}/blob/main/CONTRIBUTING.md` },
       { text: 'MIT license', url: licenseUrl },
