@@ -115,6 +115,20 @@ test('switches the example beside its code', async ({ page }) => {
   await expect(page.getByRole('tabpanel', { name: 'Dialog' })).toContainText('Dialog::new');
 });
 
+test('switches an example to its code without restarting the preview', async ({ page }) => {
+  await page.goto(button);
+  await expect(ready(page)).toBeAttached({ timeout: 30_000 });
+  const views = page.getByRole('group', { name: 'Button variants: preview or code' });
+  const code = page.getByText('ButtonVariant::Secondary').first();
+  await expect(code).toBeHidden();
+  await views.getByRole('button', { name: 'Code' }).click();
+  await expect(code).toBeVisible();
+  await expect(page.locator('iframe').first()).toBeHidden();
+  await views.getByRole('button', { name: 'Preview' }).click();
+  await expect(page.locator('iframe').first()).toBeVisible();
+  await expect(ready(page)).toBeAttached({ timeout: 100 });
+});
+
 test('scrolls the sidebar to the open page', async ({ page }) => {
   await page.goto('/docs/components/tooltip');
   const active = page.locator('#nd-sidebar a[data-active="true"]');

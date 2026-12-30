@@ -45,8 +45,8 @@ test('shows the logo in both themes and describes the artwork', () => {
 
 test('gives each example its preview and its source', () => {
   const { props } = Example({ id: 'button/sizes', title: 'Sizes', tall: true });
-  const [frame, code, full] = props.children;
-  expect(frame.props.children.props).toMatchObject({
+  const [code, full] = props.code.props.children;
+  expect(props.preview.props.children.props).toMatchObject({
     example: 'button/sizes',
     title: 'Sizes preview',
   });
@@ -57,9 +57,8 @@ test('gives each example its preview and its source', () => {
 
 test('leaves room for a popup below the component', () => {
   const { props } = Example({ id: 'date_picker/interaction', title: 'Date Picker', tall: 'popup' });
-  const [frame] = props.children;
-  expect(frame.props.className).toContain('overflow-hidden');
-  expect(frame.props.children.props.className).toContain('-mt-64');
+  expect(props.preview.props.className).toContain('overflow-hidden');
+  expect(props.preview.props.children.props.className).toContain('-mt-64');
 });
 
 test('finds a component by the name of one of its methods', async () => {
