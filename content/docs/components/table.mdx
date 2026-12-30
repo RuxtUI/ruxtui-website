@@ -1,0 +1,34 @@
+---
+title: Table
+description: Rows of data under named columns.
+---
+
+<Example id="table/invoices" title="Invoices" />
+
+## Usage
+
+```rust
+Table::new("invoices", "Invoices")
+    .column("Client")
+    .column(TableColumn::new("Amount").width(px(100.)).align_end())
+    .row(["Acme", "$250.00"])
+    .row(["Globex", "$120.00"]);
+```
+
+Columns without a width share the free space. A string makes a text cell, which is cut when it does not fit, and `TableCell::element` takes any element.
+
+The table draws every row, so it suits short lists. For longer ones, add [Pagination](/docs/components/pagination).
+
+## API
+
+### Table
+
+<ApiTable name="Table" />
+
+### TableColumn
+
+<ApiTable name="TableColumn" />
+
+### TableCell
+
+<ApiTable name="TableCell" />

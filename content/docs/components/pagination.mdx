@@ -1,0 +1,23 @@
+---
+title: Pagination
+description: Moves through the pages of a list.
+---
+
+<Example id="pagination/pages" title="Pages of invoices" />
+
+## Usage
+
+```rust
+Pagination::new("pages", "Invoices")
+    .page(3)
+    .count(12)
+    .on_change(|page, _window, _cx| println!("{page}"));
+```
+
+Pages start at 1. The caller keeps the current page and updates it in `on_change`. Up to seven pages, every number shows. After that, the ones far from the current page are hidden.
+
+## API
+
+### Pagination
+
+<ApiTable name="Pagination" />

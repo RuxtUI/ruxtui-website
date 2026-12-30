@@ -1,0 +1,26 @@
+---
+title: Tabs
+description: Panels that share the same place.
+---
+
+<Example id="tabs/panels" title="Settings in tabs" />
+
+## Usage
+
+```rust
+Tabs::new("settings", "Settings")
+    .tabs(["Account", "Password"])
+    .selected(0)
+    .on_change(|index, _window, _cx| println!("{index}"))
+    .child("The open panel goes here.");
+```
+
+The caller keeps the index of the open tab, updates it in `on_change` and adds only the open panel as a child.
+
+Tab stops once in the list. The arrows, Home and End move through the tabs and open them.
+
+## API
+
+### Tabs
+
+<ApiTable name="Tabs" />

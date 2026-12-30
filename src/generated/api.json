@@ -1,5 +1,33 @@
 {
   "items": {
+    "Accordion": {
+      "docs": "Column of `Collapsible` sections with a line between them.\n\nEach section keeps its own value, so the caller decides whether one or many can be open.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty accordion. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = Collapsible>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the sections. Their `id`s only need to be unique in the accordion."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "AlertVariant": {
       "docs": "Appearance of an `Alert`.",
       "methods": [],
@@ -160,6 +188,43 @@
           "returns": "Self",
           "associated": false,
           "docs": "Sets the appearance."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Breadcrumb": {
+      "docs": "Path to the current page.\n\nThe last item is the current page, which is not a link.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty path. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = impl Into<SharedString>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the pages, from the first level to the current one."
+        },
+        {
+          "name": "on_open",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the page to open."
         }
       ],
       "members": [],
@@ -482,6 +547,99 @@
       "children": false,
       "kind": "struct"
     },
+    "Collapsible": {
+      "docs": "Section that opens and closes under its title.\n\nIt is controlled: the caller keeps the value, passes it to `open` and updates it in `on_change`. Children show only while it is open. Several in a column make an `Accordion`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a closed section. The `id` must be unique in the window."
+        },
+        {
+          "name": "open",
+          "params": [
+            "open: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether the content shows."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&bool, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new value when the user opens or closes it."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "CopyButton": {
+      "docs": "Button that copies a text and shows a check mark for a moment.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a button that copies `text`. The `id` must be unique in the window."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "DescriptionList": {
+      "docs": "Names and values, such as the details of an order.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty list. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = (Name, Value)>"
+          ],
+          "returns": "Self where Name: Into<SharedString>, Value: Into<SharedString>,",
+          "associated": false,
+          "docs": "Sets the pairs of name and value."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Dialog": {
       "docs": "Window over the content that asks for attention or input.\n\nIt is controlled: render it always, set `open`, and close it in `on_close`, which runs on Escape, on the close button and on a click outside. While open, Tab stays inside. Closing gives focus back to the control that had it.\n\n`Styled` methods adjust the panel, for example `.max_w(px(560.))`.",
       "methods": [
@@ -621,6 +779,25 @@
           "returns": "Self",
           "associated": false,
           "docs": "Dims the label and ignores clicks on it, to match a disabled control."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "GroupBox": {
+      "docs": "Outlined box with a title above it, for related settings.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty box. The `id` must be unique in the window."
         }
       ],
       "members": [],
@@ -800,6 +977,94 @@
       "children": false,
       "kind": "struct"
     },
+    "ItemVariant": {
+      "docs": "Appearance of an `Item`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Default",
+          "type": null,
+          "docs": "No outline and no background."
+        },
+        {
+          "name": "Outline",
+          "type": null,
+          "docs": "With an outline."
+        },
+        {
+          "name": "Muted",
+          "type": null,
+          "docs": "With a subtle background."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Item": {
+      "docs": "Row with a title, a description and actions, for lists and settings.\n\nChildren go at the end of the row, for example a `Button` or a `Switch`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an item. The `id` must be unique in the window."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds text under the title."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the text."
+        },
+        {
+          "name": "media",
+          "params": [
+            "media: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows any element before the text, for example an `Avatar`. It replaces the icon."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: ItemVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the appearance."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Makes the whole row a button. Do not add other controls to it."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
     "Kbd": {
       "docs": "Keyboard key or shortcut.\n\nIt only shows the keys. The application binds the action.",
       "methods": [
@@ -856,6 +1121,89 @@
           "returns": "Self",
           "associated": false,
           "docs": "Dims the label and ignores clicks, to match a disabled control."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Link": {
+      "docs": "Text that opens an address or a screen.\n\nFor an action, use `Button`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a link. The `id` must be unique in the window."
+        },
+        {
+          "name": "href",
+          "params": [
+            "url: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Opens this address in the browser."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called on click, or on Enter while focused. Use it to open a screen of the application. It replaces `href`."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Pagination": {
+      "docs": "Buttons that move through the pages of a list.\n\nIt is controlled: the caller keeps the page, which starts at 1, and updates it in `on_change`. Long lists hide the pages far from the current one.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a pagination with one page. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "page",
+          "params": [
+            "page: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the current page, starting at 1."
+        },
+        {
+          "name": "count",
+          "params": [
+            "count: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how many pages there are."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the page the user chose."
         }
       ],
       "members": [],
@@ -1206,6 +1554,141 @@
       "members": [],
       "styled": false,
       "children": false,
+      "kind": "struct"
+    },
+    "TableColumn": {
+      "docs": "Column of a `Table`. A string makes one that shares the free width.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a column."
+        },
+        {
+          "name": "width",
+          "params": [
+            "width: impl Into<Length>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets a fixed width. The other columns share what is left."
+        },
+        {
+          "name": "align_end",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Aligns the content to the right, for numbers."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "TableCell": {
+      "docs": "Cell of a `Table`. A string makes a text cell.",
+      "methods": [
+        {
+          "name": "element",
+          "params": [
+            "content: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a cell with any element, for example a `Badge`."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Table": {
+      "docs": "Rows of data under named columns.\n\nIt draws every row, so it suits short lists.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty table. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "column",
+          "params": [
+            "column: impl Into<TableColumn>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a column."
+        },
+        {
+          "name": "row",
+          "params": [
+            "cells: impl IntoIterator<Item = impl Into<TableCell>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a row, with one cell for each column. Cells after the last column do not show."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Tabs": {
+      "docs": "Names of panels that share the same place, with the open panel under them.\n\nIt is controlled: the caller keeps the index of the selected tab, updates it in `on_change` and adds only the open panel as a child.\n\nTab stops once in the list. The arrows, Home and End move through the tabs and open them.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty list of tabs. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "tabs",
+          "params": [
+            "tabs: impl IntoIterator<Item = impl Into<SharedString>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the names, from left to right."
+        },
+        {
+          "name": "selected",
+          "params": [
+            "index: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the index of the open tab."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the tab the user opened."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
       "kind": "struct"
     },
     "ToggleVariant": {

@@ -1,0 +1,38 @@
+---
+title: Item
+description: A row with a title, a description and actions.
+---
+
+<Example id="item/actions" title="Team member" />
+
+## Usage
+
+```rust
+Item::new("backup", "Backup")
+    .description("Last one yesterday")
+    .icon(IconName::Cloud)
+    .variant(ItemVariant::Outline)
+    .child(Button::new("run", "Run now"));
+```
+
+Children go at the end of the row. `media` shows any element before the text, such as an [Avatar](/docs/components/avatar).
+
+`on_click` makes the whole row a button. In that case, do not add other controls to it.
+
+## Examples
+
+### Variants
+
+Use one variant for the whole list.
+
+<Example id="item/variants" title="Item variants" />
+
+## API
+
+### Item
+
+<ApiTable name="Item" />
+
+### ItemVariant
+
+<ApiTable name="ItemVariant" />
