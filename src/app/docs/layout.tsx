@@ -10,6 +10,7 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
       nav={{ ...baseOptions.nav, mode: 'top' }}
       sidebar={{ collapsible: false }}
       tree={source.getPageTree()}
+      containerProps={{ className: '[--fd-layout-width:100%]' }}
     >
       {children}
     </DocsLayout>

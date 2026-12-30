@@ -35,7 +35,12 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
     page.url === faqRoute ? parseQuestions(await page.data.getText('processed')) : undefined;
 
   return (
-    <DocsPage toc={toc} full={page.data.full} breadcrumb={{ enabled: false }}>
+    <DocsPage
+      toc={toc}
+      full={page.data.full}
+      breadcrumb={{ enabled: false }}
+      className="*:max-w-none"
+    >
       <JsonLd
         data={articleGraph({
           ...details,

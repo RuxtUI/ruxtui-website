@@ -60,6 +60,12 @@
   }
 }
 
+/* Pages use the whole width, but long lines are hard to read. */
+#nd-page p,
+#nd-page .prose > :is(ul, ol) {
+  max-width: 52rem;
+}
+
 html {
   scrollbar-gutter: stable;
   scroll-padding-top: 5rem;
