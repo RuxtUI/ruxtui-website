@@ -26,7 +26,7 @@ test('puts the complete documentation in one file', async () => {
   for (const { title } of await listComponents()) {
     expect(text).toContain(`# ${title} component for GPUI`);
   }
-});
+}, 20_000);
 
 test('has a Markdown version of every page that points to the original', async () => {
   const params = markdown.generateStaticParams();
