@@ -1,8 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { Logo } from './logo';
-import { release } from '@/lib/release';
 import {
   apiUrl,
   appName,
@@ -13,6 +13,7 @@ import {
   docsRoute,
   faqRoute,
   developer,
+  developerLinks,
   licenseName,
   licenseUrl,
   websiteUrl,
@@ -50,6 +51,9 @@ const GROUPS = [
   },
 ];
 
+const LINK =
+  'rounded-sm transition-colors hover:text-fd-foreground focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none';
+
 export function Footer() {
   return (
     <footer className="border-t">
@@ -62,9 +66,6 @@ export function Footer() {
           <p className="leading-6 text-fd-muted-foreground">
             Native interface components for GPUI, open source under the {licenseName}.
           </p>
-          <p className="leading-6 text-fd-muted-foreground">
-            Developed by {developer}. Latest version: {release.version}.
-          </p>
         </div>
         {GROUPS.map(({ title, links }) => (
           <nav key={title} aria-label={title}>
@@ -76,7 +77,7 @@ export function Footer() {
                   <li key={url}>
                     <Link
                       href={url}
-                      className="inline-flex items-center gap-1 rounded-sm py-1 text-fd-muted-foreground transition-colors hover:text-fd-foreground focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none"
+                      className={`inline-flex items-center gap-1 py-1 text-fd-muted-foreground ${LINK}`}
                     >
                       {text}
                       {external && <ArrowUpRight aria-hidden className="size-3 opacity-70" />}
@@ -87,6 +88,35 @@ export function Footer() {
             </ul>
           </nav>
         ))}
+      </div>
+      <div className="border-t">
+        <div className="page-width flex w-full flex-wrap items-center justify-between gap-x-8 gap-y-6 py-7 text-sm text-fd-muted-foreground">
+          <div>
+            <div
+              role="img"
+              aria-label={`Signature of ${developer}`}
+              className="aspect-[788/198] w-50 bg-fd-foreground mask-[url(/images/signature.svg)] mask-contain mask-no-repeat forced-colors:bg-[CanvasText]"
+            />
+            <p className="mt-3">
+              © 2026 {developer}. {licenseName}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <nav aria-label={developer} className="flex flex-wrap gap-x-5 gap-y-1">
+              {developerLinks.map(({ text, url }) => (
+                <a key={url} href={url} className={`py-1.5 ${LINK}`}>
+                  {text}
+                </a>
+              ))}
+            </nav>
+            <p className="inline-flex items-center gap-[0.45rem] rounded-full border px-4 py-2 font-medium text-fd-foreground">
+              Made in Brazil
+              <Image src="/images/flag-of-brazil.png" alt="" width={20} height={15} />
+              for Rust
+              <Image src="/images/ferris.png" alt="" width={26} height={17} />
+            </p>
+          </div>
+        </div>
       </div>
     </footer>
   );

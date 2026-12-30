@@ -23,6 +23,10 @@ export const crateUrl = 'https://crates.io/crates/ruxtui';
 export const apiUrl = 'https://docs.rs/ruxtui';
 export const changelogUrl = `${coreUrl}/blob/develop/CHANGELOG.md`;
 export const developer = 'Nathan Nogueira';
+export const developerLinks = [
+  { text: 'GitHub', url: 'https://github.com/nathannogueira' },
+  { text: 'LinkedIn', url: 'https://www.linkedin.com/in/nathannogueirar/' },
+];
 export const licenseName = 'Apache License 2.0';
 export const licenseUrl = `${coreUrl}/blob/main/LICENSE`;
 
