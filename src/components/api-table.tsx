@@ -1,37 +1,40 @@
-import { Fragment } from 'react';
+import { InlineMarkdown } from './inline-markdown';
+import { apiHeading, apiRows } from '@/lib/core';
 
-import { apiRows } from '@/lib/core';
-
-function InlineCode({ text }: { text: string }) {
-  return text
-    .split('`')
-    .map((part, index) =>
-      index % 2 ? <code key={index}>{part}</code> : <Fragment key={index}>{part}</Fragment>,
-    );
+/** The name stands out from its arguments, so a reader can scan the first column. */
+function Signature({ code }: { code: string }) {
+  const [, name, rest] = code.match(/^([^(]*?[\w.:]+)((?:[(:,\s].*)?)$/) ?? [, code, ''];
+  return (
+    <code className="border-0! bg-transparent! p-0! text-[0.8125rem] break-words">
+      <span className="font-medium text-fd-foreground">{name}</span>
+      <span className="text-fd-muted-foreground">{rest}</span>
+    </code>
+  );
 }
 
 /** Public API of a library item, read from its source code. */
 export function ApiTable({ name }: { name: string }) {
   return (
-    <div
-      className="my-4 overflow-x-auto rounded-lg border"
-      tabIndex={0}
-      role="region"
-      aria-label={`${name} API`}
-    >
-      <table className="my-0! w-full min-w-140 border-0! text-sm">
-        <thead>
+    <div className="not-prose my-4 overflow-hidden rounded-xl border">
+      <table className="w-full text-left text-sm max-sm:block" aria-label={`${name} API`}>
+        <thead className="border-b bg-fd-muted/50 text-fd-muted-foreground max-sm:sr-only">
           <tr>
-            <th scope="col">Item</th>
-            <th scope="col">Description</th>
+            <th scope="col" className="w-1/2 px-4 py-2.5 font-medium">
+              {apiHeading(name)}
+            </th>
+            <th scope="col" className="px-4 py-2.5 font-medium">
+              Description
+            </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y max-sm:block">
           {apiRows(name).map(({ code, docs }) => (
-            <tr key={code}>
-              <td className="w-1/2 align-top font-mono text-[0.8125rem] break-words">{code}</td>
-              <td className="align-top">
-                <InlineCode text={docs} />
+            <tr key={code} className="max-sm:block max-sm:py-3">
+              <td className="px-4 py-3 align-top max-sm:block max-sm:py-0.5">
+                <Signature code={code} />
+              </td>
+              <td className="px-4 py-3 align-top leading-6 text-fd-muted-foreground max-sm:block max-sm:py-0.5">
+                <InlineMarkdown text={docs} />
               </td>
             </tr>
           ))}
