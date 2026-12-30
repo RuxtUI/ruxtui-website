@@ -1,0 +1,8 @@
+.next
+.source
+coverage
+node_modules
+pnpm-lock.yaml
+public/showcase
+src/generated
+.samples

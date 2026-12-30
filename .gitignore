@@ -1,0 +1,29 @@
+# Dependencies
+/node_modules/
+
+# Builds and tools
+/.next/
+/.source/
+/.samples/
+/.vercel/
+next-env.d.ts
+*.tsbuildinfo
+
+# Tests
+/coverage/
+/test-results/
+/playwright-report/
+/.playwright-mcp/
+
+# Environment
+.env*
+!.env.example
+
+# Logs
+*.log
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

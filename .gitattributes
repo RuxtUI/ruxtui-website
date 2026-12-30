@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.ico binary
+*.png binary
+*.wasm binary
+
+# Written by `pnpm sync`.
+public/showcase/** linguist-generated
+src/generated/** linguist-generated
