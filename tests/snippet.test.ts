@@ -46,6 +46,22 @@ test('shows how to create a component that the view keeps', () => {
   );
 });
 
+test('leaves out a text about the state', () => {
+  const body = `        div()
+            .child(Badge::new("One"))
+            .children(self.last.map(|name| format!("Last action: {name}")))`;
+  expect(snippet(view(body))).toBe('Badge::new("One")');
+});
+
+test('shows components that are in a variable', () => {
+  const body = `        let icon = IconName::Check;
+        let badges = ["One", "Two"].map(|name| Badge::new(name).icon(icon));
+        let last = "None";
+        div().children(badges).child(format!("Last: {last}"))`;
+  expect(snippet(view(body))).toBe(`let icon = IconName::Check;
+let badges = ["One", "Two"].map(|name| Badge::new(name).icon(icon));`);
+});
+
 test('keeps a file without a view as it is', () => {
   expect(snippet('fn main() {}\n')).toBe('fn main() {}');
 });
