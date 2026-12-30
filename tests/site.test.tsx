@@ -106,7 +106,7 @@ test('finds the public address of the site', () => {
   );
 });
 
-test('links to the project from every home page footer', () => {
+test('links to the project from every footer', () => {
   const footer = renderToStaticMarkup(<Footer />);
   for (const place of [
     'crates.io/crates/ruxtui',
@@ -114,14 +114,15 @@ test('links to the project from every home page footer', () => {
     'CONTRIBUTING.md',
     'LICENSE',
     '/docs/components',
-    '/examples',
-    '/create',
+    '/docs/theming',
+    '/llms.txt',
     '/docs/changelog',
     'Apache License 2.0',
     'Signature of Nathan Nogueira',
     'https://github.com/nathannogueira',
     'linkedin.com/in/nathannogueirar',
-    'alt="Brazil"',
+    'Nathan Nogueira on GitHub',
+    'aria-label="Brazil"',
     'aria-label="Rust"',
   ]) {
     expect(footer).toContain(place);
