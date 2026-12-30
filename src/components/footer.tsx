@@ -73,19 +73,20 @@ function FlagOfBrazil() {
 export function Footer() {
   return (
     <footer className="border-t">
-      <div className="page-width grid w-full grid-cols-2 gap-x-8 gap-y-10 pt-14 pb-12 text-sm/5.5 text-fd-muted-foreground min-[56.25rem]:grid-cols-[2fr_1fr_1fr_1fr] min-[56.25rem]:pb-19">
-        <div className="col-span-full flex flex-col gap-3 min-[56.25rem]:col-span-1">
-          <p className="flex items-center gap-2.5 text-fd-foreground">
+      <div className="page-width grid w-full grid-cols-[repeat(2,minmax(0,max-content))] justify-center gap-x-[clamp(1.25rem,12vw_-_0.8rem,5rem)] gap-y-9 pt-14 pb-12 text-sm/5.5 text-fd-muted-foreground min-[56.25rem]:grid-cols-[2fr_1fr_1fr_1fr] min-[56.25rem]:justify-normal min-[56.25rem]:gap-x-8 min-[56.25rem]:gap-y-10 min-[56.25rem]:pb-19">
+        {/* In two columns its parts are cells of the grid, so that the badge goes below the links. */}
+        <div className="contents min-[56.25rem]:flex min-[56.25rem]:flex-col min-[56.25rem]:gap-3">
+          <p className="col-span-full flex items-center justify-center gap-2.5 text-fd-foreground min-[56.25rem]:justify-start">
             <Brand />
           </p>
-          <p>
+          <p className="col-span-full -mt-6 text-center min-[56.25rem]:mt-0 min-[56.25rem]:text-left">
             Native interface components for GPUI, open source.
             <br />
             <Link href={licenseUrl} className={`underline underline-offset-4 ${LINK}`}>
               {licenseName}
             </Link>
           </p>
-          <p className="mt-auto pt-6">
+          <p className="order-2 col-span-full pt-6 text-center min-[56.25rem]:mt-auto min-[56.25rem]:text-left">
             <span className="inline-flex items-center gap-[0.45rem] rounded-full border px-4 py-2 font-medium text-fd-foreground">
               Made in
               <FlagOfBrazil />
@@ -95,7 +96,7 @@ export function Footer() {
           </p>
         </div>
         {GROUPS.map(({ title, links }) => (
-          <nav key={title} aria-label={title}>
+          <nav key={title} aria-label={title} className="order-1 min-[56.25rem]:order-none">
             <h2 className="mb-2.5 font-medium text-fd-foreground">{title}</h2>
             <ul className="flex flex-col gap-0.5">
               {links.map(({ text, url }) => (
@@ -115,7 +116,7 @@ export function Footer() {
           </nav>
         ))}
         {/* The icons go below the last line of links, so the signature lines up with the badge. */}
-        <div className="col-span-full flex flex-col gap-2 min-[56.25rem]:col-span-1 min-[56.25rem]:-mb-10 min-[56.25rem]:items-end min-[56.25rem]:justify-end">
+        <div className="order-3 col-span-full -mt-3 flex flex-col items-center gap-2 min-[56.25rem]:order-none min-[56.25rem]:col-span-1 min-[56.25rem]:mt-0 min-[56.25rem]:-mb-10 min-[56.25rem]:items-end min-[56.25rem]:justify-end">
           <Drawing
             name="signature"
             label={`Signature of ${developer}`}
