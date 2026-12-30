@@ -1,5 +1,5 @@
 import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -18,6 +18,7 @@ import { listComponents } from '@/lib/components';
 import { parseQuestions } from '@/lib/faq';
 import { release } from '@/lib/release';
 import {
+  changelogRoute,
   componentsRoute,
   coreUrl,
   crateUrl,
@@ -102,6 +103,17 @@ export default async function HomePage() {
 
       <div className="mx-auto flex w-full max-w-6xl flex-col px-4 pt-14 pb-16 sm:pt-20 sm:pb-24">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <Link
+            href={changelogRoute}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border bg-fd-muted/50 px-3 py-1 text-xs font-medium text-fd-muted-foreground transition-colors hover:text-fd-foreground focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none"
+          >
+            <span>v{release.version}</span>
+            <span aria-hidden className="text-fd-border">
+              /
+            </span>
+            <span>GPUI {release.gpui}</span>
+            <ArrowRight aria-hidden className="size-3" />
+          </Link>
           <h1 className="text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.5rem]">
             Native UI components for Rust and GPUI
           </h1>
@@ -109,17 +121,35 @@ export default async function HomePage() {
             Buttons, fields, dialogs and more for desktop apps, with the design of shadcn/ui.
             Keyboard ready, light and dark, open source.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-2.5">
-            <LinkButton href={`${docsRoute}/installation`}>Get started</LinkButton>
-            <LinkButton href={componentsRoute} variant="outline">
-              View components
-            </LinkButton>
+          <div className="mt-7 flex flex-col items-center gap-3">
+            <div className="flex flex-wrap justify-center gap-2.5">
+              <LinkButton href={`${docsRoute}/installation`}>Get started</LinkButton>
+              <LinkButton href={componentsRoute} variant="outline">
+                View components
+              </LinkButton>
+            </div>
             <CopyCommand command={installCommand} />
           </div>
         </div>
 
         <figure className="mx-auto mt-12 w-full max-w-5xl lg:mt-14">
           <div className="overflow-hidden rounded-xl border">
+            <div className="flex items-center justify-between gap-4 border-b bg-fd-muted/50 px-4 py-2.5 text-xs text-fd-muted-foreground">
+              <div className="flex min-w-0 items-center gap-2">
+                <span aria-hidden className="size-2 shrink-0 rounded-full bg-fd-foreground/30" />
+                <span className="truncate font-mono">
+                  <span className="hidden md:inline">overview.rs</span>
+                  <span className="md:hidden">card/composition.rs</span>
+                </span>
+              </div>
+              <a
+                href={`${coreUrl}/blob/develop/apps/showcase/src/examples/overview.rs`}
+                className="inline-flex shrink-0 items-center gap-1 font-medium underline-offset-4 hover:text-fd-foreground hover:underline focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none"
+              >
+                See its code
+                <ArrowUpRight aria-hidden className="size-3.5" />
+              </a>
+            </div>
             <Preview
               example="overview"
               title="RuxtUI components"
@@ -134,18 +164,8 @@ export default async function HomePage() {
               className="h-[28rem] md:hidden"
             />
           </div>
-          <figcaption className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 px-1 text-sm text-fd-muted-foreground">
-            <span>
-              The live preview is the Rust library itself, compiled to WebAssembly and drawn by
-              GPUI.
-            </span>
-            <a
-              href={`${coreUrl}/blob/develop/apps/showcase/src/examples/overview.rs`}
-              className="inline-flex items-center gap-1 underline-offset-4 hover:text-fd-foreground hover:underline"
-            >
-              See its code
-              <ArrowUpRight aria-hidden className="size-3.5" />
-            </a>
+          <figcaption className="mt-3 px-1 text-sm text-fd-muted-foreground">
+            The live preview is the Rust library itself, compiled to WebAssembly and drawn by GPUI.
           </figcaption>
         </figure>
       </div>
@@ -303,16 +323,22 @@ export default async function HomePage() {
           </Link>
         }
       >
-        <dl className="divide-y border-y">
+        <div className="divide-y border-y">
           {questions.map(({ question, answer }) => (
-            <div key={question} className="py-5">
-              <dt className="font-medium">{question}</dt>
-              <dd className="mt-2 text-sm leading-6 text-fd-muted-foreground">
+            <details key={question} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md font-medium transition-colors hover:text-fd-foreground/80 focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
+                <span>{question}</span>
+                <ChevronRight
+                  aria-hidden
+                  className="size-4 shrink-0 text-fd-muted-foreground transition-transform group-open:rotate-90 motion-reduce:transition-none"
+                />
+              </summary>
+              <p className="mt-3 pr-8 text-sm leading-6 text-fd-muted-foreground">
                 <InlineMarkdown text={answer} />
-              </dd>
-            </div>
+              </p>
+            </details>
           ))}
-        </dl>
+        </div>
       </HomeSection>
 
       <section aria-labelledby="start" className="border-t">

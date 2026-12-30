@@ -35,13 +35,7 @@ export function ShowcaseTabs() {
       {TAB_EXAMPLES.map(({ label, example, page }) => (
         <TabsContent key={example} value={example} className="rounded-none bg-transparent p-0">
           <div className="grid lg:grid-cols-2">
-            <Preview
-              example={example}
-              title={`${label} preview`}
-              start="desktop"
-              className="h-72 lg:order-2 lg:h-[27rem]"
-            />
-            <div className="flex min-w-0 flex-col border-t bg-fd-muted/50 lg:h-[27rem] lg:border-t-0 lg:border-r">
+            <div className="flex min-w-0 flex-col bg-fd-muted/50 lg:h-[27rem] lg:border-r">
               <ServerCodeBlock
                 lang="rust"
                 code={getExample(example).snippet}
@@ -52,12 +46,18 @@ export function ShowcaseTabs() {
               />
               <Link
                 href={`${componentsRoute}/${page}`}
-                className="flex items-center gap-1.5 border-t px-4 py-3 text-sm font-medium hover:underline"
+                className="flex items-center gap-1.5 border-t px-4 py-3 text-sm font-medium hover:underline focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none focus-visible:ring-inset"
               >
                 {label} documentation
                 <ArrowRight aria-hidden className="size-4" />
               </Link>
             </div>
+            <Preview
+              example={example}
+              title={`${label} preview`}
+              start="desktop"
+              className="h-56 border-t lg:h-[27rem] lg:border-t-0"
+            />
           </div>
         </TabsContent>
       ))}
