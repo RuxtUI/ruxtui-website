@@ -31,7 +31,7 @@ export function ThemeDemo() {
               type="button"
               aria-pressed={theme === mode}
               onClick={() => setTheme(mode)}
-              className="flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-fd-muted-foreground transition-colors focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none aria-pressed:bg-fd-secondary aria-pressed:text-fd-foreground"
+              className="flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium text-fd-muted-foreground transition-colors focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none aria-pressed:bg-fd-secondary aria-pressed:text-fd-foreground motion-reduce:transition-none"
             >
               <Icon aria-hidden className="size-3.5" />
               {label}

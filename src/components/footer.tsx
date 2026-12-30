@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
 import { Logo } from './logo';
@@ -65,16 +66,20 @@ export function Footer() {
           <nav key={title} aria-label={title}>
             <h2 className="mb-3 font-medium">{title}</h2>
             <ul className="flex flex-col gap-1">
-              {links.map(({ text, url }) => (
-                <li key={url}>
-                  <Link
-                    href={url}
-                    className="inline-block py-1 text-fd-muted-foreground transition-colors hover:text-fd-foreground"
-                  >
-                    {text}
-                  </Link>
-                </li>
-              ))}
+              {links.map(({ text, url }) => {
+                const external = url.startsWith('http');
+                return (
+                  <li key={url}>
+                    <Link
+                      href={url}
+                      className="inline-flex items-center gap-1 rounded-sm py-1 text-fd-muted-foreground transition-colors hover:text-fd-foreground focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none"
+                    >
+                      {text}
+                      {external && <ArrowUpRight aria-hidden className="size-3 opacity-70" />}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         ))}
