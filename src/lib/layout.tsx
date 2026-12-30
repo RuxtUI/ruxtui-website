@@ -1,9 +1,10 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 
-import { appName, coreUrl, docsRoute } from './site';
+import { appName, componentsRoute, coreUrl, docsRoute, faqRoute, mainLinks } from './site';
 import { Logo } from '@/components/logo';
+import { SiteLinks } from '@/components/site-links';
 
-export const baseOptions: BaseLayoutProps = {
+export const baseOptions = {
   githubUrl: coreUrl,
   nav: {
     title: (
@@ -12,10 +13,20 @@ export const baseOptions: BaseLayoutProps = {
         <span className="text-lg font-semibold">{appName}</span>
       </>
     ),
+    children: <SiteLinks />,
   },
-};
+} satisfies BaseLayoutProps;
 
-export const homeLinks: BaseLayoutProps['links'] = [
-  { text: 'Docs', url: docsRoute },
-  { text: 'Components', url: `${docsRoute}/components/button` },
+/** The header shows the links itself, so these are only for the menu of small screens. */
+export const menuLinks: BaseLayoutProps['links'] = mainLinks.map((link) => ({
+  ...link,
+  on: 'menu',
+}));
+
+/** Shown in the search dialog before the first letter. */
+export const searchLinks: [string, string][] = [
+  ['Install RuxtUI', `${docsRoute}/installation`],
+  ['Browse the components', componentsRoute],
+  ['Change the theme', `${docsRoute}/theming`],
+  ['Questions and answers', faqRoute],
 ];

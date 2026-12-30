@@ -3,16 +3,28 @@ import './global.css';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { GeistMono } from 'geist/font/mono';
 import { GeistSans } from 'geist/font/sans';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
-import { appName, siteUrl, tagline } from '@/lib/site';
+import { searchLinks } from '@/lib/layout';
+import { appName, siteUrl, summary } from '@/lib/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${appName}: native components for GPUI`, template: `%s | ${appName}` },
-  description: tagline,
+  title: {
+    default: `${appName}: native UI components for Rust and GPUI`,
+    template: `%s | ${appName}`,
+  },
+  description: summary,
   applicationName: appName,
   openGraph: { siteName: appName, type: 'website' },
+  twitter: { card: 'summary_large_image' },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {
@@ -23,7 +35,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col">
-        <RootProvider>{children}</RootProvider>
+        <RootProvider search={{ links: searchLinks }}>{children}</RootProvider>
       </body>
     </html>
   );
