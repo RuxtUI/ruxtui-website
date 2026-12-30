@@ -1,5 +1,5 @@
 import { ArrowUpRight, Info } from 'lucide-react';
-import Link from 'next/link';
+import Link from 'fumadocs-core/link';
 
 import { formatDate } from '@/lib/dates';
 import { unreleasedNote, type PageDetails } from '@/lib/pages';
@@ -44,14 +44,14 @@ export function PageMeta({ modified, editUrl, released = true }: PageMetaProps) 
           </>
         )}
         {modified ? 'for' : 'For'} {released ? '' : 'the version after '}
-        <a href={crateUrl} className="underline underline-offset-4 hover:text-fd-foreground">
+        <Link href={crateUrl} className="underline underline-offset-4 hover:text-fd-foreground">
           ruxtui {release.version}
-        </a>
+        </Link>
       </p>
-      <a href={editUrl} className={LINK}>
+      <Link href={editUrl} className={LINK}>
         Edit this page
         <ArrowUpRight aria-hidden className="size-3.5" />
-      </a>
+      </Link>
     </div>
   );
 }

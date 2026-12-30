@@ -1,7 +1,7 @@
 import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
 import { ArrowRight, Check, ChevronRight } from 'lucide-react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from 'fumadocs-core/link';
 
 import { ComponentCard } from '@/components/component-gallery';
 import { CopyCommand } from '@/components/copy-command';
@@ -320,13 +320,16 @@ export default async function HomePage() {
             </LinkButton>
           </div>
           <p className="mt-6 text-sm text-fd-muted-foreground">
-            <a href={crateUrl} className="underline underline-offset-4 hover:text-fd-foreground">
+            <Link href={crateUrl} className="underline underline-offset-4 hover:text-fd-foreground">
               ruxtui {release.version} on crates.io
-            </a>
+            </Link>
             {', '}
-            <a href={licenseUrl} className="underline underline-offset-4 hover:text-fd-foreground">
+            <Link
+              href={licenseUrl}
+              className="underline underline-offset-4 hover:text-fd-foreground"
+            >
               {licenseName}
-            </a>
+            </Link>
           </p>
         </div>
       </section>

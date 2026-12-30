@@ -187,6 +187,27 @@ test('scrolls the sidebar to the open page', async ({ page }) => {
   await expect(active).toBeInViewport();
 });
 
+test('keeps the header over the sidebar at the end of a page', async ({ page }) => {
+  await page.goto('/docs/components/button');
+  await page.locator('footer').getByRole('link', { name: 'llms.txt' }).scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const logo = page.locator('#nd-subnav').getByRole('link', { name: 'RuxtUI' });
+  await logo.click({ trial: true });
+  await expect(page.locator('footer')).toBeInViewport();
+});
+
+for (const path of ['/', '/create', '/docs/faq', '/docs/components/button']) {
+  test(`opens other sites in a new tab: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const external = page.locator('a[href^="http"]');
+    await expect(external).not.toHaveCount(0);
+    for (const link of await external.all()) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+    }
+  });
+}
+
 test('answers unknown pages with a way back', async ({ page }) => {
   const response = await page.goto('/docs/missing');
   expect(response?.status()).toBe(404);
