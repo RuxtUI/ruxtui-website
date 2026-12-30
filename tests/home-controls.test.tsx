@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
+import { ComponentFilter } from '@/components/component-filter';
 import { CopyCommand } from '@/components/copy-command';
 import { activeLink, SiteLinks } from '@/components/site-links';
 import { ThemeDemo } from '@/components/theme-demo';
@@ -60,4 +61,22 @@ test('marks only the closest link of the header', () => {
   expect(screen.getByRole('link', { current: true }).textContent).toBe('Components');
   expect(activeLink('/docs/installation')).toBe('/docs');
   expect(activeLink('/')).toBeUndefined();
+});
+
+test('filters components by category', () => {
+  render(
+    <ComponentFilter
+      items={[
+        { slug: 'button', category: 'forms', card: <li>Button</li> },
+        { slug: 'dialog', category: 'overlays', card: <li>Dialog</li> },
+      ]}
+    />,
+  );
+  expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  const overlays = screen.getByRole('button', { name: /Overlays/ });
+  fireEvent.click(overlays);
+  expect(overlays.getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Dialog']);
+  fireEvent.click(screen.getByRole('button', { name: /All/ }));
+  expect(screen.getAllByRole('listitem')).toHaveLength(2);
 });

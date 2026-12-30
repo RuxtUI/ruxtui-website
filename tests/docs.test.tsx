@@ -10,7 +10,7 @@ import { ComponentGallery } from '@/components/component-gallery';
 import { InlineMarkdown } from '@/components/inline-markdown';
 import { JsonLd } from '@/components/json-ld';
 import { PageMeta, UnreleasedNote } from '@/components/page-notes';
-import { listComponents } from '@/lib/components';
+import { CATEGORY_BY_SLUG, componentCategory, listComponents } from '@/lib/components';
 import { formatDate, pageDate } from '@/lib/dates';
 import { describePage } from '@/lib/pages';
 import { release } from '@/lib/release';
@@ -49,6 +49,10 @@ test('gives every component a card, with a drawing or its code', async () => {
   const components = await listComponents();
   expect(components.map(({ slug }) => slug)).toContain('slider');
   expect(components.map(({ slug }) => slug)).not.toContain('index');
+  for (const { slug } of components) {
+    expect(slug in CATEGORY_BY_SLUG, slug).toBe(true);
+  }
+  expect(componentCategory('unknown-component')).toBe('display');
   const html = renderToStaticMarkup(await ComponentGallery());
   for (const { url, title, example, slug } of components) {
     expect(html).toContain(`href="${url}"`);
