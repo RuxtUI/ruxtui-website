@@ -5,7 +5,7 @@ import { baseOptions, menuLinks } from '@/lib/layout';
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
-    <HomeLayout {...baseOptions} links={menuLinks}>
+    <HomeLayout {...baseOptions} links={menuLinks} className="[--fd-layout-width:100%]">
       {children}
       <Footer />
     </HomeLayout>

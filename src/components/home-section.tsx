@@ -14,7 +14,7 @@ export function HomeSection({ id, title, text, children, split = false }: HomeSe
   const words = split ? 'max-w-xl' : 'grid gap-3 lg:grid-cols-2 lg:gap-16';
   return (
     <section aria-labelledby={id} className="border-t">
-      <div className={`mx-auto w-full max-w-6xl px-4 py-16 sm:py-20 ${layout}`}>
+      <div className={`page-gutter w-full py-16 sm:py-20 ${layout}`}>
         <div className={words}>
           <h2
             id={id}

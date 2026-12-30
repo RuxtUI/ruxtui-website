@@ -51,7 +51,7 @@ const GROUPS = [
 export function Footer() {
   return (
     <footer className="border-t">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 text-sm sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div className="page-gutter grid w-full gap-10 py-14 text-sm sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="flex max-w-72 flex-col gap-3 sm:col-span-3 lg:col-span-1">
           <p className="flex items-center gap-2.5 text-lg font-semibold">
             <Logo />

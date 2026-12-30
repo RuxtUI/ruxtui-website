@@ -60,6 +60,15 @@
   }
 }
 
+@utility page-gutter {
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* The home header lines up with the sections below it. */
+#nd-nav nav > div:first-child {
+  @apply page-gutter;
+}
+
 /* Pages use the whole width, but long lines are hard to read. */
 #nd-page p,
 #nd-page .prose > :is(ul, ol) {

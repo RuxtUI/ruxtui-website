@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import { ComponentCard } from '@/components/component-gallery';
 import { CopyCommand } from '@/components/copy-command';
+import { Hero } from '@/components/hero';
 import { HomeSection } from '@/components/home-section';
 import { InlineMarkdown } from '@/components/inline-markdown';
 import { JsonLd } from '@/components/json-ld';
@@ -92,6 +93,47 @@ async function readQuestions() {
   return parseQuestions(await page.data.getText('processed')).slice(0, HOME_QUESTIONS);
 }
 
+function OverviewPreview() {
+  return (
+    <figure className="mt-12 w-full lg:mt-14">
+      <div className="overflow-hidden rounded-xl border bg-fd-background">
+        <div className="flex items-center justify-between gap-4 border-b bg-fd-muted/50 px-4 py-2.5 text-xs text-fd-muted-foreground">
+          <div className="flex min-w-0 items-center gap-2">
+            <span aria-hidden className="size-2 shrink-0 rounded-full bg-fd-foreground/30" />
+            <span className="truncate font-mono">
+              <span className="hidden md:inline">overview.rs</span>
+              <span className="md:hidden">card/composition.rs</span>
+            </span>
+          </div>
+          <a
+            href={`${coreUrl}/blob/develop/apps/showcase/src/examples/overview.rs`}
+            className="inline-flex shrink-0 items-center gap-1 font-medium underline-offset-4 hover:text-fd-foreground hover:underline focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none"
+          >
+            See its code
+            <ArrowUpRight aria-hidden className="size-3.5" />
+          </a>
+        </div>
+        <Preview
+          example="overview"
+          title="RuxtUI components"
+          placeholder={<WallPlaceholder />}
+          className="hidden h-[clamp(40rem,52vw,56rem)] md:block"
+        />
+        <Preview
+          example="card/composition"
+          title="Card with a form"
+          placeholder={<CardPlaceholder />}
+          start="desktop"
+          className="h-[28rem] md:hidden"
+        />
+      </div>
+      <figcaption className="mt-3 px-1 text-sm text-fd-muted-foreground">
+        The live preview is the Rust library itself, compiled to WebAssembly and drawn by GPUI.
+      </figcaption>
+    </figure>
+  );
+}
+
 export default async function HomePage() {
   const components = await listComponents();
   const questions = await readQuestions();
@@ -101,74 +143,35 @@ export default async function HomePage() {
     <div className="flex flex-1 flex-col">
       <JsonLd data={siteGraph()} />
 
-      <div className="mx-auto flex w-full max-w-6xl flex-col px-4 pt-14 pb-16 sm:pt-20 sm:pb-24">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <Link
-            href={changelogRoute}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border bg-fd-muted/50 px-3 py-1 text-xs font-medium text-fd-muted-foreground transition-colors hover:text-fd-foreground focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none"
-          >
-            <span>v{release.version}</span>
-            <span aria-hidden className="text-fd-border">
-              /
-            </span>
-            <span>GPUI {release.gpui}</span>
-            <ArrowRight aria-hidden className="size-3" />
-          </Link>
-          <h1 className="text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.5rem]">
-            Native UI components for Rust and GPUI
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-pretty text-fd-muted-foreground sm:text-lg">
-            Buttons, fields, dialogs and more for desktop apps, with the design of shadcn/ui.
-            Keyboard ready, light and dark, open source.
-          </p>
-          <div className="mt-7 flex flex-col items-center gap-3">
-            <div className="flex flex-wrap justify-center gap-2.5">
-              <LinkButton href={`${docsRoute}/installation`}>Get started</LinkButton>
-              <LinkButton href={componentsRoute} variant="outline">
-                View components
-              </LinkButton>
-            </div>
-            <CopyCommand command={installCommand} />
+      <Hero logo={<Mascot />} below={<OverviewPreview />}>
+        <Link
+          href={changelogRoute}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border bg-fd-muted/50 px-3 py-1 text-xs font-medium text-fd-muted-foreground transition-colors hover:text-fd-foreground focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none motion-reduce:transition-none"
+        >
+          <span>v{release.version}</span>
+          <span aria-hidden className="text-fd-border">
+            /
+          </span>
+          <span>GPUI {release.gpui}</span>
+          <ArrowRight aria-hidden className="size-3" />
+        </Link>
+        <h1 className="text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[clamp(3.5rem,5vw,5rem)]">
+          Native UI components for Rust and GPUI
+        </h1>
+        <p className="mt-5 max-w-xl text-base leading-7 text-pretty text-fd-muted-foreground sm:text-lg">
+          Buttons, fields, dialogs and more for desktop apps, with the design of shadcn/ui. Keyboard
+          ready, light and dark, open source.
+        </p>
+        <div className="mt-7 flex flex-col items-center gap-3 lg:items-start">
+          <div className="flex flex-wrap justify-center gap-2.5">
+            <LinkButton href={`${docsRoute}/installation`}>Get started</LinkButton>
+            <LinkButton href={componentsRoute} variant="outline">
+              View components
+            </LinkButton>
           </div>
+          <CopyCommand command={installCommand} />
         </div>
-
-        <figure className="mx-auto mt-12 w-full max-w-5xl lg:mt-14">
-          <div className="overflow-hidden rounded-xl border">
-            <div className="flex items-center justify-between gap-4 border-b bg-fd-muted/50 px-4 py-2.5 text-xs text-fd-muted-foreground">
-              <div className="flex min-w-0 items-center gap-2">
-                <span aria-hidden className="size-2 shrink-0 rounded-full bg-fd-foreground/30" />
-                <span className="truncate font-mono">
-                  <span className="hidden md:inline">overview.rs</span>
-                  <span className="md:hidden">card/composition.rs</span>
-                </span>
-              </div>
-              <a
-                href={`${coreUrl}/blob/develop/apps/showcase/src/examples/overview.rs`}
-                className="inline-flex shrink-0 items-center gap-1 font-medium underline-offset-4 hover:text-fd-foreground hover:underline focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outline-none"
-              >
-                See its code
-                <ArrowUpRight aria-hidden className="size-3.5" />
-              </a>
-            </div>
-            <Preview
-              example="overview"
-              title="RuxtUI components"
-              placeholder={<WallPlaceholder />}
-              className="hidden h-[40rem] md:block"
-            />
-            <Preview
-              example="card/composition"
-              title="Card with a form"
-              placeholder={<CardPlaceholder />}
-              start="desktop"
-              className="h-[28rem] md:hidden"
-            />
-          </div>
-          <figcaption className="mt-3 px-1 text-sm text-fd-muted-foreground">
-            The live preview is the Rust library itself, compiled to WebAssembly and drawn by GPUI.
-          </figcaption>
-        </figure>
-      </div>
+      </Hero>
 
       <HomeSection
         id="code"
@@ -342,9 +345,8 @@ export default async function HomePage() {
       </HomeSection>
 
       <section aria-labelledby="start" className="border-t">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-20 text-center">
-          <Mascot />
-          <h2 id="start" className="mt-8 text-2xl font-semibold tracking-tight sm:text-3xl">
+        <div className="page-gutter flex w-full flex-col items-center py-20 text-center">
+          <h2 id="start" className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Open your first window
           </h2>
           <p className="mt-3 max-w-md leading-7 text-fd-muted-foreground">
