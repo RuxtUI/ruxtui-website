@@ -1,0 +1,77 @@
+---
+title: Resizable
+description: Panels with handles that change their sizes.
+---
+
+<Example id="resizable/sidebar" title="Resizable sidebar" tall />
+
+## Usage
+
+```rust
+Resizable::new("layout", "Layout")
+    .panels([
+        ResizablePanel::new("Files").min(20.).max(40.).child("Files"),
+        ResizablePanel::new("Editor").child("Editor"),
+    ])
+    .sizes([25., 75.])
+    .on_change(|sizes, _window, _cx| println!("{sizes:?}"));
+```
+
+The group fills its container, which needs a height. Sizes are percentages, so the panels keep their proportions when the window changes.
+
+The caller keeps the sizes and updates them in `on_change`, which also runs while dragging. Save them to open the application with the same layout. Sizes that do not fit the limits are adjusted, and without one size for each panel all start equal.
+
+When the panel next to a handle reaches its limit, the handle goes on with the panels behind it.
+
+## Keyboard
+
+Each handle is a stop for Tab, between the panels it separates.
+
+- The arrows move the handle by 5%: left and right between panels side by side, up and down between stacked panels.
+- Home and End give the panel before the handle its smallest and its largest size.
+- Enter collapses a `collapsible` panel next to the handle, or opens it again.
+
+Screen readers announce the handle with the name and the size of the panel before it.
+
+## Examples
+
+### Collapsible panel
+
+A collapsible panel closes when the handle goes well past its smallest size. Its size is then 0, so the application can also close it.
+
+```rust
+Resizable::new("layout", "Layout")
+    .panels([
+        ResizablePanel::new("Files").min(20.).collapsible(true).child("Files"),
+        ResizablePanel::new("Editor").child("Editor"),
+    ])
+    .sizes([0., 100.]);
+```
+
+The content of a closed panel leaves the window. State that the application does not keep, such as a scroll position, starts again when the panel opens.
+
+### Nested groups
+
+Use a group as the content of a panel. `Axis::Vertical` stacks the panels.
+
+<Example id="resizable/nested" title="Nested groups" tall />
+
+### Grips
+
+`grips` shows a grip on each handle, which makes it easier to notice.
+
+```rust
+Resizable::new("layout", "Layout")
+    .grips(true)
+    .panels([ResizablePanel::new("Files"), ResizablePanel::new("Editor")]);
+```
+
+## API
+
+### Resizable
+
+<ApiTable name="Resizable" />
+
+### ResizablePanel
+
+<ApiTable name="ResizablePanel" />

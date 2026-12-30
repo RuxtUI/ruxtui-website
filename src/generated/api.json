@@ -984,6 +984,340 @@
       "children": true,
       "kind": "struct"
     },
+    "Combobox": {
+      "docs": "`Select` with a search, for long lists. It picks one option or several.\n\nIt is controlled: the caller keeps the index of the selected option, passes it to `selected` and updates it in `on_change`. To pick several, use `selected_many` and `on_change_many` instead. It fills the width of its container.\n\nUp, Down, Enter and Space open the list, and so does typing, which already searches. While it is open the focus stays in the search: Up, Down, Home and End move through the options, Enter picks, and Escape or Tab close it. Picking one option closes the list. With several, it stays open and another pick removes the option.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a combobox without options. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "placeholder",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Text shown while nothing is selected."
+        },
+        {
+          "name": "search_placeholder",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Text shown while the search is empty. By default it is \"Search...\"."
+        },
+        {
+          "name": "empty_message",
+          "params": [
+            "message: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Text shown when no option matches the search. By default it is \"No results\"."
+        },
+        {
+          "name": "options",
+          "params": [
+            "options: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the options, in the order they appear."
+        },
+        {
+          "name": "disabled_options",
+          "params": [
+            "filter: impl Fn(&usize) -> bool + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Disables the options for whose index `filter` returns `true`."
+        },
+        {
+          "name": "selected",
+          "params": [
+            "index: Option<usize>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the index of the selected option."
+        },
+        {
+          "name": "selected_many",
+          "params": [
+            "indexes: impl IntoIterator<Item = usize>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Makes it pick several options, and sets the indexes of the selected ones."
+        },
+        {
+          "name": "clearable",
+          "params": [
+            "clearable: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a button that empties the selection. Backspace and Delete do it too while the list is closed."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "invalid",
+          "params": [
+            "invalid: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks the selection as invalid."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&Option<usize>, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the option the user picked, or `None` when the user cleared it."
+        },
+        {
+          "name": "on_change_many",
+          "params": [
+            "handler: impl Fn(&[usize], &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the indexes of every selected option, in the order of the options, after the user adds, removes or clears."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "CommandItem": {
+      "docs": "One action of a `CommandPalette`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an item. The search looks for its label."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the label."
+        },
+        {
+          "name": "shortcut",
+          "params": [
+            "binding: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a shortcut, written as in `Kbd::shortcut`. The application binds the keys."
+        },
+        {
+          "name": "keywords",
+          "params": [
+            "keywords: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets other words that find the item. They are not shown."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes no clicks and the keyboard skips it."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called on click, or on Enter while it is highlighted. In a `CommandDialog`, the dialog has already been asked to close, and focus is back where it was."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "CommandPalette": {
+      "docs": "Search field over a list of actions.\n\nIt keeps the text and the highlighted item by itself. An item matches when its label and keywords contain every word typed, in any order. The first match is highlighted.\n\nFocus stays in the field: the arrows, Home and End move the highlight and Enter runs the item. To open it over the page, put it in a `CommandDialog`.\n\n`Styled` methods adjust the box, for example `.max_w(px(384.))`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty palette. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "placeholder",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the text shown while the field is empty."
+        },
+        {
+          "name": "empty",
+          "params": [
+            "message: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Replaces the message shown when nothing matches, \"No results found.\""
+        },
+        {
+          "name": "item",
+          "params": [
+            "item: CommandItem"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds an item."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = CommandItem>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds several items. An `Option` adds one or none."
+        },
+        {
+          "name": "group",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Starts a group with a heading. It goes on until the next group or separator, and is hidden while none of its items match."
+        },
+        {
+          "name": "separator",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a line between items. It is hidden during a search."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "CommandDialog": {
+      "docs": "`CommandPalette` in a window over the page.\n\nIt is controlled, like `Dialog`: render it always, set `open`, and close it in `on_close`, which runs on Escape, on a click outside and before the action of an item. Closing gives focus back to the control that had it, and the next time the field starts empty.\n\nThe application binds the shortcut that opens it.\n\n`Styled` methods adjust the panel, for example `.max_w(px(560.))`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "palette: CommandPalette"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a closed dialog, with the `id` and the label of the palette."
+        },
+        {
+          "name": "open",
+          "params": [
+            "open: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether it is open."
+        },
+        {
+          "name": "on_close",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user asks to close the dialog or chooses an item."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "ContextMenu": {
+      "docs": "Menu of actions that opens with a right click on its content.\n\nThe content can be anything, and the area takes styles like any element. The menu opens at the pointer and keeps by itself whether it is open. Screen readers announce `label` as its name.\n\nShift+F10 and the Menu key open it next to the focused control inside the area. An area without controls has no keyboard focus, so offer its actions somewhere else too. In the menu, the keys are those of `DropdownMenu`. Focus goes back to where it was when the menu closes.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an area with an empty menu, which does not open. Screen readers announce `label` when the menu opens. The `id` must be unique in the window."
+        },
+        {
+          "name": "menu",
+          "params": [
+            "menu: MenuList"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the items."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
     "CopyButton": {
       "docs": "Button that copies a text and shows a check mark for a moment.",
       "methods": [
@@ -1247,6 +1581,43 @@
       "members": [],
       "styled": true,
       "children": true,
+      "kind": "struct"
+    },
+    "DropdownButton": {
+      "docs": "Button for the main action, joined to a second one that opens a menu of related actions.\n\nGive it the main button. The second one takes its variant, its size, and its disabled and loading states. When no action stands out, use `DropdownMenu`.\n\nTab stops at both buttons. On the second one, Enter, Space, Down and Up open the menu, which then works like the one of `DropdownMenu`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "button: Button"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates it with an empty menu. `button` is the main action. The `id` must be unique in the window."
+        },
+        {
+          "name": "menu",
+          "params": [
+            "menu: MenuList"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the related actions."
+        },
+        {
+          "name": "menu_label",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Name that screen readers give to the second button and to its menu. The default is \"More options\"."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
       "kind": "struct"
     },
     "DropdownMenu": {
@@ -2445,6 +2816,115 @@
       "members": [],
       "styled": false,
       "children": false,
+      "kind": "struct"
+    },
+    "Resizable": {
+      "docs": "Panels side by side or stacked, with handles between them that change their sizes.\n\nSizes are percentages of the group, so the panels keep their proportions when the window changes. The group is controlled: the caller keeps the sizes, passes them to `sizes` and updates them in `on_change`. Save them to open the application with the same layout.\n\nIt fills its container, which needs a height. Another group can be the content of a panel. The `Styled` methods adjust the group, for example `.border_1()`.\n\nEach handle is a stop for Tab. The arrows move it, Home and End give the panel before it its smallest and its largest size, and Enter collapses or opens a panel next to it that is `collapsible`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a group without panels, which go side by side. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "axis",
+          "params": [
+            "axis: Axis"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the direction of the panels: `Axis::Vertical` stacks them."
+        },
+        {
+          "name": "panels",
+          "params": [
+            "panels: impl IntoIterator<Item = ResizablePanel>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the panels."
+        },
+        {
+          "name": "sizes",
+          "params": [
+            "sizes: impl Into<Vec<f32>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size of each panel, as percentages. A collapsed panel has 0.\n\nSizes outside the limits of the panels are adjusted. Without one size for each panel, all start equal."
+        },
+        {
+          "name": "grips",
+          "params": [
+            "grips: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a grip on each handle, which makes it easier to notice."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&[f32], &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new size of every panel while the user moves a handle."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "ResizablePanel": {
+      "docs": "One panel of a `Resizable`.\n\nContent that does not fit is cut off. Put it in a `ScrollArea` to reach the rest.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a panel of at least 10%. Screen readers announce `label` for the panel and for the handle after it."
+        },
+        {
+          "name": "min",
+          "params": [
+            "min: f32"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the smallest size, as a percentage of the group."
+        },
+        {
+          "name": "max",
+          "params": [
+            "max: f32"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the largest size, as a percentage of the group. It wins over a larger `min`."
+        },
+        {
+          "name": "collapsible",
+          "params": [
+            "collapsible: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the panel close to a size of 0 when a handle goes well past its smallest size. Its content is not in the window while it is closed."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
       "kind": "struct"
     },
     "ScrollAxes": {

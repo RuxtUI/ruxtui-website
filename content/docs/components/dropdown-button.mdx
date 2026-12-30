@@ -1,0 +1,64 @@
+---
+title: Dropdown Button
+description: A main action joined to a menu of related ones.
+---
+
+<Example id="dropdown_button/actions" title="Merge button with other ways to merge" tall />
+
+## Usage
+
+Give it the main [button](/docs/components/button) and a menu with the related actions.
+
+```rust
+DropdownButton::new(
+    "merge",
+    Button::new("merge-now", "Merge").on_click(|_, _window, _cx| println!("merged")),
+)
+.menu_label("More ways to merge")
+.menu(
+    MenuList::new().item(
+        MenuEntry::new("Squash and merge")
+            .on_click(|_, _window, _cx| println!("squashed")),
+    ),
+);
+```
+
+The main button keeps its own `on_click`. The second button opens the menu, which keeps by itself whether it is open. The menu ends where the second button ends, and goes above when it does not fit below.
+
+`menu_label` is the name that screen readers give to the second button and to its menu. The default is "More options". Set it when the page has several of these buttons, or when the application is in another language.
+
+### Dropdown Button or Dropdown Menu
+
+- Use Dropdown Button when one action is the usual choice and the others are variations of it, such as "Save" with "Save as" and "Save a copy". The usual choice takes one click.
+- Use [Dropdown Menu](/docs/components/dropdown-menu) when no action stands out, or when the actions only share a subject, such as "Rename", "Move" and "Delete" on a file. The whole button opens the menu.
+
+The items are the same `MenuList` and `MenuEntry` in both, with icons, shortcuts, groups and submenus.
+
+## Keyboard
+
+- Tab stops at the main button and then at the second one.
+- Enter and Space on the main button run its action.
+- Enter, Space and Down on the second button open the menu on its first item, and Up on its last one.
+- In the menu, the keys are the ones of [Dropdown Menu](/docs/components/dropdown-menu). Escape closes it, and focus goes back to the second button.
+
+## Examples
+
+### Variants, sizes and states
+
+The second button takes the variant, the size, and the disabled and loading states of the main one. While loading, neither of them responds, and only the main one shows the spinner.
+
+<Example id="dropdown_button/states" title="Variants, sizes and states" tall />
+
+## API
+
+### DropdownButton
+
+<ApiTable name="DropdownButton" />
+
+### MenuList
+
+<ApiTable name="MenuList" />
+
+### MenuEntry
+
+<ApiTable name="MenuEntry" />

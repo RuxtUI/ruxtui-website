@@ -52,6 +52,11 @@ description: What each version of RuxtUI adds, changes and fixes, and what comes
 - Stepper, the steps of a process, in a row or a column.
 - HoverCard, a preview that opens when the pointer rests on a link or the link gets keyboard focus.
 - DropdownMenu, a menu of actions that opens from a button, with `MenuList` and `MenuEntry` for its items: icons, shortcuts, checkboxes, radio items, groups and submenus.
+- DropdownButton, a main action joined to a second button that opens a menu of related actions.
+- ContextMenu, a menu of actions that opens with a right click on any content, or with Shift+F10 or the Menu key from a control in it.
+- Resizable, panels side by side or stacked whose sizes change by dragging or with the keyboard.
+- Combobox, a select with a search, for one option or several.
+- CommandPalette, a search field over a list of actions, with `CommandItem` for each one, and CommandDialog, which opens it over the page.
 
 ### Changed
 
@@ -61,6 +66,7 @@ description: What each version of RuxtUI adds, changes and fixes, and what comes
 ### Fixed
 
 - Screen readers announce the description of a Dialog.
+- Screen readers announce the highlighted option of an open Select.
 
 ## 0.1.0 - 2026-12-29
 

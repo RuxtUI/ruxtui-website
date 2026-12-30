@@ -11,6 +11,7 @@ import {
   LoaderCircle,
   Mail,
   Minus,
+  MousePointer2,
   Plus,
   Search,
   Star,
@@ -182,6 +183,51 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className={`${SURFACE} px-2.5 py-1.5`}>Timeout</span>
     </div>
   ),
+  combobox: (
+    <div className="flex w-40 flex-col gap-1">
+      <span className={`${SURFACE} flex items-center px-2.5 py-1.5`}>
+        Rust
+        <ChevronDown className={`ml-auto size-3 ${MUTED}`} />
+      </span>
+      <div className={`${SURFACE} flex flex-col shadow-sm`}>
+        <span className={`flex items-center gap-2 border-b px-2.5 py-1 ${MUTED}`}>
+          <Search className="size-3" />
+          ru
+        </span>
+        <span className="m-1 flex items-center rounded bg-fd-muted px-2 py-0.5">
+          Rust
+          <Check className="ml-auto size-3" />
+        </span>
+      </div>
+    </div>
+  ),
+  command: (
+    <div className={`${SURFACE} flex w-44 flex-col shadow-sm`}>
+      <span className={`flex items-center gap-2 border-b px-2.5 py-1.5 ${MUTED}`}>
+        <Search className="size-3" />
+        Type a command
+      </span>
+      <div className="flex flex-col p-1">
+        <span className="flex items-center gap-2 rounded bg-fd-muted px-2 py-0.5">
+          <CalendarDays className="size-3" />
+          Calendar
+        </span>
+        <span className="flex items-center gap-2 px-2 py-0.5">
+          <Mail className="size-3" />
+          Messages
+        </span>
+      </div>
+    </div>
+  ),
+  'context-menu': (
+    <div className="relative h-24 w-44 rounded-lg border border-dashed">
+      <div className={`${SURFACE} absolute top-6 left-12 flex w-28 flex-col p-1 shadow-sm`}>
+        <span className="rounded bg-fd-muted px-2 py-0.5">Rename</span>
+        <span className="px-2 py-0.5">Copy path</span>
+      </div>
+      <MousePointer2 className="absolute top-3 left-9 size-4 fill-current" />
+    </div>
+  ),
   'copy-button': (
     <div className={`${SURFACE} flex w-48 items-center justify-between py-1 pr-1 pl-2.5 font-mono`}>
       cargo add
@@ -216,6 +262,14 @@ const DRAWINGS: Record<string, ReactNode> = {
           <span className={`${DESTRUCTIVE} rounded-md px-2 py-1`}>Delete</span>
         </div>
       </div>
+    </div>
+  ),
+  'dropdown-button': (
+    <div className="flex gap-px">
+      <span className={`rounded-l-lg px-3 py-1.5 font-medium ${PRIMARY}`}>Merge</span>
+      <span className={`flex items-center rounded-r-lg px-2 ${PRIMARY}`}>
+        <ChevronDown className="size-3" />
+      </span>
     </div>
   ),
   'dropdown-menu': (
@@ -362,6 +416,21 @@ const DRAWINGS: Record<string, ReactNode> = {
       {[1, 2, 3, 4, 5].map((star) => (
         <Star key={star} className={`size-5 ${star < 5 ? 'fill-current' : MUTED}`} />
       ))}
+    </div>
+  ),
+  resizable: (
+    <div className={`${SURFACE} flex h-24 w-44`}>
+      <div className="flex w-14 flex-col gap-2 p-3">
+        <span className={LINE} />
+        <span className={LINE} />
+      </div>
+      <span className="relative w-px bg-fd-border">
+        <span className="absolute top-1/2 -left-1 h-5 w-2 -translate-y-1/2 rounded-sm border bg-fd-muted" />
+      </span>
+      <div className="flex flex-1 flex-col gap-2 p-3">
+        <span className={LINE} />
+        <span className={`${LINE} w-2/3`} />
+      </div>
     </div>
   ),
   'scroll-area': (

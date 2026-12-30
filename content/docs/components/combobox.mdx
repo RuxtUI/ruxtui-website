@@ -1,0 +1,112 @@
+---
+title: Combobox
+description: Picks one option or several from a list with a search.
+---
+
+<Example id="combobox/single" title="Combobox" tall="popup" />
+
+## Usage
+
+Your view keeps the index of the selected option. Pass it to `selected` and update it in `on_change`, which receives `None` when the user clears the choice.
+
+```rust
+const LANGUAGES: [&str; 4] = ["Go", "Python", "Rust", "TypeScript"];
+
+struct Project {
+    language: Option<usize>,
+}
+
+impl Render for Project {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        Combobox::new("language", "Language")
+            .placeholder("Choose a language")
+            .options(LANGUAGES)
+            .selected(self.language)
+            .on_change(cx.listener(|this, index: &Option<usize>, _, cx| {
+                this.language = *index;
+                cx.notify();
+            }))
+    }
+}
+```
+
+Use a combobox when the list is long. For a few options, a [Select](/docs/components/select) is simpler.
+
+A combobox fills the width it is given. Screen readers announce the label passed to `new`, but it is not drawn, so put it in a [Field](/docs/components/field).
+
+The search shows the options that contain every typed word, in the order you gave them. Case and the accents of Latin letters do not count: "sao" finds "São Paulo".
+
+## Keyboard
+
+| Key                      | Action                                        |
+| ------------------------ | --------------------------------------------- |
+| Up, Down, Enter or Space | Opens the list                                |
+| Any other character      | Opens the list and searches for it            |
+| Backspace or Delete      | Clears the closed field, when it is clearable |
+| Up, Down, Home, End      | Moves through the open list                   |
+| Enter                    | Picks the option                              |
+| Escape                   | Closes the list                               |
+| Tab                      | Closes the list and goes to the next control  |
+
+While the list is open, the focus stays in the search.
+
+## Examples
+
+### Several options
+
+Use `selected_many` and `on_change_many`. The list stays open, and picking an option again removes it. The field shows the names separated by commas and cuts them when they do not fit.
+
+<Example id="combobox/multiple" title="Combobox with several options" tall="popup" />
+
+### Disabled options
+
+They stay in the list, but the keyboard skips them and they cannot be picked.
+
+```rust
+Combobox::new("plan", "Plan")
+    .options(["Free", "Team", "Enterprise"])
+    .disabled_options(|index| *index == 2);
+```
+
+### Texts
+
+The search says "Search..." and an empty result says "No results". Change them to match the content or the language of your application.
+
+```rust
+Combobox::new("city", "City")
+    .search_placeholder("Search cities")
+    .empty_message("No city with that name")
+    .options(["Lisbon", "London", "São Paulo"]);
+```
+
+### Invalid
+
+`invalid` changes the outline. The message goes in the field.
+
+```rust
+Field::new("country-field", "Country")
+    .error(Some("Choose a country"))
+    .child(
+        Combobox::new("country", "Country")
+            .options(["Brazil", "Portugal"])
+            .invalid(true),
+    );
+```
+
+### Sizes and disabled
+
+The heights match a select, a button and a text field of the same size. A disabled combobox keeps showing its value, but takes neither focus nor clicks.
+
+```rust
+Combobox::new("region", "Region")
+    .options(["Europe", "South America"])
+    .selected(Some(0))
+    .size(tokens::ControlSize::Sm)
+    .disabled(true);
+```
+
+## API
+
+### Combobox
+
+<ApiTable name="Combobox" />

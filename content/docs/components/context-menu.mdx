@@ -1,0 +1,73 @@
+---
+title: Context Menu
+description: Menu of actions that opens with a right click.
+---
+
+<Example id="context_menu/files" title="Context menu" tall />
+
+## Usage
+
+Give the menu a name for screen readers, its items and the content that it belongs to.
+
+```rust
+ContextMenu::new("file-menu", "File actions")
+    .menu(
+        MenuList::new()
+            .item(
+                MenuEntry::new("Rename")
+                    .icon(IconName::Pencil)
+                    .on_click(|_, _window, _cx| println!("renamed")),
+            )
+            .separator()
+            .item(MenuEntry::new("Delete").destructive(true)),
+    )
+    .child(Item::new("file", "report.pdf").on_click(|_, _window, _cx| println!("opened")));
+```
+
+The menu keeps by itself whether it is open. A second right click on the content moves it, and a click anywhere else closes it. Near the edges of the window it moves to stay inside. Without items, it does not open.
+
+`MenuList` and `MenuEntry` are the same as in [Dropdown Menu](/docs/components/dropdown-menu), with icons, shortcuts, checkboxes, radio items, groups and submenus.
+
+## Keyboard
+
+- Shift+F10 and the Menu key open the menu under the focused control, on its first item.
+- In the menu, the keys are the same as in [Dropdown Menu](/docs/components/dropdown-menu#keyboard).
+- When the menu closes, focus goes back to where it was.
+
+The keys need a control with focus inside the content. If the content has none, or if an action matters, offer it somewhere else too: a context menu is easy to miss.
+
+## Examples
+
+### Area
+
+The content takes styles like any element, so the menu can cover a whole panel.
+
+<Example id="context_menu/area" title="Area with a context menu" tall />
+
+### One inside another
+
+The innermost menu under the pointer opens.
+
+```rust
+ContextMenu::new("folder", "Folder actions")
+    .menu(MenuList::new().item(MenuEntry::new("New file")))
+    .child(
+        ContextMenu::new("file", "File actions")
+            .menu(MenuList::new().item(MenuEntry::new("Rename")))
+            .child("report.pdf"),
+    );
+```
+
+## API
+
+### ContextMenu
+
+<ApiTable name="ContextMenu" />
+
+### MenuList
+
+<ApiTable name="MenuList" />
+
+### MenuEntry
+
+<ApiTable name="MenuEntry" />

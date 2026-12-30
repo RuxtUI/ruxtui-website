@@ -1,0 +1,84 @@
+---
+title: Command
+description: Search field over a list of actions.
+---
+
+<Example id="command/dialog" title="Command palette in a dialog" tall />
+
+## Usage
+
+Give the palette its items. It keeps the text and the highlighted item by itself.
+
+```rust
+CommandPalette::new("commands", "Commands")
+    .placeholder("Type a command or search...")
+    .group("Suggestions")
+    .item(CommandItem::new("Calendar").icon(IconName::Calendar))
+    .separator()
+    .group("Settings")
+    .item(
+        CommandItem::new("Billing")
+            .shortcut("secondary-b")
+            .keywords(["invoice", "payment"])
+            .on_click(|_, _window, _cx| println!("billing")),
+    );
+```
+
+An item matches when its label and `keywords` contain every word typed, in any order. Case and the accents of Latin letters do not count: "sao" finds "São Paulo". Matches keep the order in which you add them.
+
+`shortcut` only shows the keys, with the names of the user's system. The application binds the action.
+
+### In a dialog
+
+`CommandDialog` opens the palette over the page. Render it always, and let your view decide when it is open.
+
+```rust
+let palette = CommandPalette::new("commands", "Commands").item(CommandItem::new("New file"));
+CommandDialog::new(palette)
+    .open(true)
+    .on_close(|_window, _cx| { /* ... */ });
+```
+
+`on_close` runs on Escape, on a click outside and when the user chooses an item. The `on_click` of the item runs after it, with focus back where it was. The next time the dialog opens, the field is empty.
+
+Bind the shortcut to an action of your application, and handle it with `App::on_action` so that it works wherever the focus is. The code of the first example shows it.
+
+## Keyboard
+
+- Focus stays in the field while you type and move.
+- Down and Up move the highlight and go around. Disabled items are skipped.
+- Home and End go to the first and the last item.
+- Enter runs the highlighted item.
+- Escape closes the dialog.
+
+## Examples
+
+### Inline
+
+Without the dialog, the palette fills the width it gets.
+
+<Example id="command/inline" title="Inline command palette" tall />
+
+### Empty message
+
+`empty` replaces the message shown when nothing matches.
+
+```rust
+CommandPalette::new("files", "Files")
+    .empty("No files with this name.")
+    .items(["README.md", "Cargo.toml"].map(CommandItem::new));
+```
+
+## API
+
+### CommandPalette
+
+<ApiTable name="CommandPalette" />
+
+### CommandItem
+
+<ApiTable name="CommandItem" />
+
+### CommandDialog
+
+<ApiTable name="CommandDialog" />
