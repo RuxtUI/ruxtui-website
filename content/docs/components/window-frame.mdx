@@ -1,0 +1,41 @@
+---
+title: Window Frame
+description: The border, shadow and resize edges of a window on Linux.
+---
+
+<Example id="window_frame/window" title="Window with its own title bar" />
+
+In the browser the button is disabled, because a page cannot open a native window. It works in the Showcase.
+
+## Usage
+
+```rust
+WindowFrame::new(
+    app_root(cx).child(TitleBar::new("title-bar").title("Acme")),
+);
+```
+
+Use it with [Title Bar](/docs/components/title-bar), as the outermost element of the window. On Linux, a window that draws its own title bar has no border, no shadow and no edges to resize it from. The frame adds them, and leaves them out on the sides where the window is maximized or tiled.
+
+On Windows and macOS the system draws the frame, so this one only shows its content. The same code works everywhere.
+
+The frame gives the root element its size, corners, border and shadow. Open the window with `TitleBar::window_options`, which makes the space around the corners see-through.
+
+## Round corners
+
+GPUI does not cut the content at round corners. An element with a background that reaches a corner of the window has to round it too:
+
+```rust
+let radii = WindowFrame::corner_radii(window, cx);
+div()
+    .bg(cx.theme().colors.muted)
+    .rounded_bl(radii.bottom_left);
+```
+
+The radius is 0 on the corners that are square.
+
+## API
+
+### WindowFrame
+
+<ApiTable name="WindowFrame" />

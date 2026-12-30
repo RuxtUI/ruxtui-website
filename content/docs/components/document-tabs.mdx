@@ -1,0 +1,81 @@
+---
+title: Document Tabs
+description: The open documents of an editor or a browser.
+---
+
+<Example id="document_tabs/editor" title="Tabs of an editor" />
+
+## Usage
+
+```rust
+DocumentTabs::new("files", "Open files")
+    .tabs([
+        DocumentTab::new("src/main.rs", "main.rs")
+            .icon(IconName::FileCode)
+            .unsaved(true),
+        DocumentTab::new("src/lib.rs", "lib.rs"),
+    ])
+    .selected(Some(0))
+    .on_change(|index, _window, _cx| println!("open {index}"))
+    .on_close(|index, _window, _cx| println!("close {index}"))
+    .on_reorder(|change, _window, _cx| println!("{} to {}", change.from, change.to))
+    .child("The active document goes here.");
+```
+
+The caller keeps the list, its order and the active tab, and changes them in the callbacks. Without `on_close`, tabs have no close button. Without `on_reorder`, they stay in place.
+
+For a fixed set of panels, such as the pages of a settings screen, use [Tabs](/docs/components/tabs).
+
+### Close
+
+A tab closes with its button, a middle click or the keyboard. Each of them calls `on_close`, and the tab stays until the caller removes it from the list. This leaves room to ask about changes that are not saved, or to refuse. When the focused tab closes, focus goes to the active one.
+
+### Move
+
+`on_reorder` gets the old and the new index. Remove the document from one and insert it at the other:
+
+```rust
+let mut documents = vec!["main.rs", "lib.rs"];
+let change = DocumentTabMove { from: 0, to: 1 };
+let document = documents.remove(change.from);
+documents.insert(change.to, document);
+```
+
+Keep the id of the active document instead of its index, so that it stays right after a move.
+
+A pinned tab is always before the others, has no close button and only moves among the pinned ones.
+
+### Keyboard
+
+Tab stops once in the row, at the active tab.
+
+| Key                                      | Action                 |
+| ---------------------------------------- | ---------------------- |
+| Left, Right, Home, End                   | Opens another tab      |
+| Delete, Ctrl+W (Cmd+W on macOS)          | Closes the focused tab |
+| Ctrl+Shift+Page Up, Ctrl+Shift+Page Down | Moves the focused tab  |
+| Escape                                   | Cancels a drag         |
+
+Screen readers announce "unsaved changes" and "pinned" after the title.
+
+## Examples
+
+### Many documents
+
+When the tabs do not fit, the row scrolls with the wheel, and also when a tab is dragged to one of its ends. The active tab comes into sight when it changes.
+
+<Example id="document_tabs/overflow" title="Row of tabs that scrolls" />
+
+## API
+
+### DocumentTabs
+
+<ApiTable name="DocumentTabs" />
+
+### DocumentTab
+
+<ApiTable name="DocumentTab" />
+
+### DocumentTabMove
+
+<ApiTable name="DocumentTabMove" />

@@ -1,0 +1,99 @@
+---
+title: Sidebar
+description: The navigation column of an application.
+---
+
+<Example id="sidebar/navigation" title="Sidebar" tall />
+
+## Usage
+
+```rust
+Sidebar::new("navigation", "Main").groups([SidebarGroup::new("Workspace").items([
+    SidebarItem::new("inbox", "Inbox")
+        .icon(IconName::Inbox)
+        .active(true)
+        .on_click(|_, _window, _cx| println!("inbox")),
+    SidebarItem::new("projects", "Projects").icon(IconName::Folder),
+])]);
+```
+
+The sidebar fills the height of its container, so put it in a row next to the content of the window. The groups scroll between the `header` and the `footer`, which stay in place.
+
+The caller marks the current page with `active`.
+
+### Collapse to icons
+
+The caller keeps whether the sidebar is collapsed and gives the same value to the sidebar and to its trigger, which can be anywhere in the window.
+
+```rust
+let collapsed = false;
+let sidebar = Sidebar::new("navigation", "Main").collapsed(collapsed);
+let trigger = SidebarTrigger::new("toggle", "Toggle sidebar")
+    .collapsed(collapsed)
+    .on_change(|collapsed, _window, _cx| println!("{collapsed}"));
+```
+
+A collapsed sidebar is 48px wide and shows each label in a tooltip. An item without an icon shows the first letter of its label. The header and the footer stay, so give them content that fits in 32px.
+
+The width does not animate when the system asks for reduced motion.
+
+### Nested items
+
+An item with `items` opens and closes them instead of calling its `on_click`. The caller keeps the value of `open`.
+
+```rust
+SidebarItem::new("settings", "Settings")
+    .icon(IconName::Settings)
+    .open(true)
+    .on_change(|open, _window, _cx| println!("{open}"))
+    .items([
+        SidebarItem::new("general", "General"),
+        SidebarItem::new("members", "Members").active(true),
+    ]);
+```
+
+In a collapsed sidebar, the item opens a menu with them. While the active item is hidden, the item that contains it is highlighted.
+
+### Badges
+
+```rust
+SidebarItem::new("inbox", "Inbox")
+    .icon(IconName::Inbox)
+    .badge(Badge::new("12").variant(BadgeVariant::Outline));
+```
+
+A collapsed sidebar hides the badge. Screen readers still announce it.
+
+## Keyboard
+
+- Tab and Shift+Tab move through the items. The sidebar scrolls to show them.
+- Enter or Space opens the page, or opens and closes the nested items.
+- In the menu of a collapsed sidebar, the arrows move, Enter chooses and Escape closes.
+
+Screen readers announce the sidebar as a navigation landmark, with a list for each group, and the active item as the current page.
+
+## Examples
+
+### On the right
+
+`right_side` puts the border, the tooltips and the menus on the left of the sidebar. Place the sidebar after the content.
+
+<Example id="sidebar/right" title="Sidebar on the right" tall />
+
+## API
+
+### Sidebar
+
+<ApiTable name="Sidebar" />
+
+### SidebarGroup
+
+<ApiTable name="SidebarGroup" />
+
+### SidebarItem
+
+<ApiTable name="SidebarItem" />
+
+### SidebarTrigger
+
+<ApiTable name="SidebarTrigger" />

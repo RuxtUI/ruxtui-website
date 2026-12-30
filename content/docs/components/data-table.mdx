@@ -1,0 +1,86 @@
+---
+title: Data Table
+description: A table for large lists, with sorting, selection and columns that resize.
+---
+
+<Example id="data_table/people" title="Data table with sorting, selection and a filter" tall />
+
+## Usage
+
+```rust
+DataTable::new("files", "Files", 10_000, |row, column, _window, _cx| match column {
+    0 => format!("File {row}"),
+    _ => format!("{row} KB"),
+})
+.column(DataTableColumn::new("Name").min_width(px(160.)))
+.column(DataTableColumn::new("Size").width(px(120.)).align_end())
+.h(px(320.));
+```
+
+The table takes the number of rows and a function that builds one cell. It only calls it for the rows on screen. Give the table a height, with `h` or `flex_1`: without one it draws every row. A string makes a text cell. `TableCell::element` holds any element, and `label` names it for screen readers.
+
+A column with a `width` keeps it. The others share the free width, down to their `min_width`. When the columns do not fit, the table scrolls sideways and the header moves with the rows.
+
+## Sorting and filtering
+
+The table does not sort or filter. Mark a column with `sortable`, keep the column and direction, pass them to `sort` and give the rows in that order.
+
+```rust
+DataTable::new("names", "Names", 3, |row, _column, _window, _cx| ["Ana", "Bo", "Cy"][row])
+    .column(DataTableColumn::new("Name").sortable())
+    .sort(Some((0, SortDirection::Ascending)))
+    .on_sort(|(column, direction), _window, _cx| println!("{column} {direction:?}"));
+```
+
+To filter, keep the text of an [Input](/docs/components/input), pass the number of matching rows and build the cells from the matches, as in the example above.
+
+## Selection
+
+With `on_selection_change` the rows are selectable, one at a time. With `multiple(true)` a column of checkboxes selects several, and the one in the header selects all of them.
+
+The selection holds positions of rows. When you sort or filter, keep the selection by the id of your data and map it to positions, as the first example does.
+
+## Keyboard
+
+| Keys                       | Action                                      |
+| -------------------------- | ------------------------------------------- |
+| Arrows                     | Move from cell to cell, the header included |
+| Home, End                  | First or last cell of the row               |
+| Page Up, Page Down         | Move by a page of rows                      |
+| Ctrl or Cmd with Home, End | First or last row                           |
+| Space                      | Select or clear the row                     |
+| Ctrl or Cmd with A         | Select or clear all rows, with `multiple`   |
+| Enter                      | Activate the row, or sort from the header   |
+| Shift with Left, Right     | On the header, resize the column            |
+
+The table is one stop for Tab.
+
+## Limits
+
+- All rows have the same height, and a cell shows one line.
+- There are no pinned columns, column reordering or cell editing.
+- There is no range selection with Shift.
+- A control inside a cell is not reached with the keys of the table.
+- With no rows the table does not scroll sideways.
+
+## Examples
+
+### Ten thousand rows
+
+Click a row to select it, press Enter or double click to open it, and drag the edge of a column to resize it. The caller keeps the widths.
+
+<Example id="data_table/large" title="Data table with ten thousand rows" tall />
+
+## API
+
+### DataTable
+
+<ApiTable name="DataTable" />
+
+### DataTableColumn
+
+<ApiTable name="DataTableColumn" />
+
+### SortDirection
+
+<ApiTable name="SortDirection" />

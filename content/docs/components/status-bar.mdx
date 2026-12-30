@@ -1,0 +1,59 @@
+---
+title: Status Bar
+description: A thin bar at the bottom of a window with the state of the application.
+---
+
+<Example id="status_bar/editor" title="Status bar of a code editor" tall />
+
+## Usage
+
+```rust
+StatusBar::new("status", "Editor status")
+    .item(StatusBarItem::new("branch", "main").icon(IconName::GitBranch))
+    .end()
+    .item(StatusBarItem::new("position", "Ln 12, Col 4"))
+    .item(StatusBarItem::new("encoding", "UTF-8"));
+```
+
+What is added after `end` goes to the far end of the bar. When the window is narrow, the text at the start is cut with an ellipsis and what is at the end keeps its size, so keep the end short.
+
+### Clickable items
+
+An item with `on_click` is a button that Tab reaches and that Enter and Space activate. An item without it is plain text, which Tab skips. A tooltip on plain text only shows on hover, so do not put essential information there.
+
+```rust
+StatusBarItem::new("branch", "main")
+    .icon(IconName::GitBranch)
+    .tooltip("Switch branch")
+    .on_click(|_, _window, _cx| println!("open the branch picker"));
+```
+
+### Other elements
+
+`content` takes any element, such as a [Spinner](/docs/components/spinner) or a [Progress](/docs/components/progress). Give a Progress a width.
+
+```rust
+StatusBar::new("status", "Editor status")
+    .content(Spinner::new("syncing", "Syncing"))
+    .end()
+    .content(Progress::new("indexing", "Indexing").value(60.).w(px(64.)));
+```
+
+## Accessibility
+
+The bar is not a live region, so values that change as you work, such as the cursor position, are not read aloud each time; for news that must be read, such as a failed build, add a [LiveRegion](/docs/components/live-region) with `content`.
+
+```rust
+StatusBar::new("status", "Editor status")
+    .content(LiveRegion::new("build", "Build failed"));
+```
+
+## API
+
+### StatusBar
+
+<ApiTable name="StatusBar" />
+
+### StatusBarItem
+
+<ApiTable name="StatusBarItem" />

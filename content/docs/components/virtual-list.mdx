@@ -1,0 +1,57 @@
+---
+title: Virtual List
+description: A list that only draws the rows on screen.
+---
+
+<Example id="virtual_list/selection" title="Virtual list" tall />
+
+## Usage
+
+```rust
+VirtualList::new("invoices", "Invoices", 10_000, |index, _window, _cx| {
+    format!("Invoice {}", index + 1)
+})
+.row_label(|index, _cx| format!("Invoice {}", index + 1))
+.selected(Some(0))
+.on_change(|index, _window, _cx| println!("{index}"))
+.on_activate(|index, _window, _cx| println!("open {index}"))
+.h(px(280.));
+```
+
+The list asks for a row only when it is on screen, plus the first one, which it measures. Every row is as tall as the first, so use it for rows of the same height.
+
+Give the list a height, with `h`, `max_h` or `flex_1`. Without one it is as tall as all its rows and draws all of them.
+
+The caller keeps the index of the selected row and updates it in `on_change`. Without `on_change` it is a plain list that only scrolls.
+
+Screen readers do not get text from the content of a row, so name each one with `row_label`.
+
+With a selection the list is one Tab stop. Up, Down, Home, End, Page Up and Page Down select a row and scroll to it. Enter or a double click call `on_activate`. A plain list is a Tab stop while its rows do not fit, and the same keys scroll it.
+
+## Examples
+
+### Scroll to a row
+
+Keep a `VirtualListHandle` in your view, pass it to `scroll_handle` and call `scroll_to`.
+
+```rust
+let handle = VirtualListHandle::new();
+VirtualList::new("log", "Build log", 5_000, |index, _window, _cx| {
+    format!("Line {}", index + 1)
+})
+.scroll_handle(&handle)
+.h(px(200.));
+handle.scroll_to(4_999, window);
+```
+
+<Example id="virtual_list/jump" title="Scroll to a row" tall />
+
+## API
+
+### VirtualList
+
+<ApiTable name="VirtualList" />
+
+### VirtualListHandle
+
+<ApiTable name="VirtualListHandle" />

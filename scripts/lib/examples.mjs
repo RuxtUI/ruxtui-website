@@ -9,11 +9,18 @@ export function displaySource(source) {
   return `${code.trim()}\n`;
 }
 
-/** Reads `<component>/<name>.rs` files into `{ "<component>/<name>": { snippet, source } }`. */
+/**
+ * Reads `<component>/<name>.rs` files into `{ "<component>/<name>": { snippet, source } }`.
+ * A folder beside a file of the same name holds parts of that file, not examples.
+ */
 export async function readExamples(directory) {
   const examples = {};
-  const components = await readdir(directory, { withFileTypes: true });
-  for (const component of components.filter((entry) => entry.isDirectory())) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const names = entries.map((entry) => entry.name);
+  const components = entries.filter(
+    (entry) => entry.isDirectory() && !names.includes(`${entry.name}.rs`),
+  );
+  for (const component of components) {
     const files = await readdir(path.join(directory, component.name));
     for (const file of files) {
       if (!file.endsWith('.rs') || file === 'mod.rs') continue;

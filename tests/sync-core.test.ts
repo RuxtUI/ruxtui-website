@@ -60,6 +60,8 @@ beforeEach(async () => {
     '/// Day.\npub struct Date(civil::Date);\n',
   );
   await write(path.join(examples, 'mod.rs'), '');
+  await write(path.join(examples, 'overview.rs'), 'mod cards;\n');
+  await write(path.join(examples, 'overview/cards.rs'), 'fn cards() {}\n');
   await write(
     path.join(examples, 'button/sizes.rs'),
     'use ruxtui::Button;\r\n\r\n#[cfg(test)]\r\nmod tests {}\r\n',

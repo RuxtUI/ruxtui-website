@@ -236,6 +236,24 @@ const DRAWINGS: Record<string, ReactNode> = {
       </span>
     </div>
   ),
+  'data-table': (
+    <div className={`${SURFACE} flex w-48 flex-col divide-y overflow-hidden`}>
+      <span className={`flex justify-between px-2.5 py-1.5 font-medium ${MUTED}`}>
+        <span className="flex items-center gap-1">
+          Name <ChevronDown className="size-3" />
+        </span>
+        <span>Size</span>
+      </span>
+      <span className="flex justify-between bg-fd-foreground/10 px-2.5 py-1.5">
+        <span>main.rs</span>
+        <span>4 KB</span>
+      </span>
+      <span className="flex justify-between px-2.5 py-1.5">
+        <span>theme.rs</span>
+        <span>9 KB</span>
+      </span>
+    </div>
+  ),
   'date-picker': (
     <div className={`${SURFACE} flex w-40 items-center gap-2 px-2.5 py-1.5`}>
       <CalendarDays className={`size-3.5 ${MUTED}`} />
@@ -261,6 +279,22 @@ const DRAWINGS: Record<string, ReactNode> = {
           <span className="rounded-md border px-2 py-1">Cancel</span>
           <span className={`${DESTRUCTIVE} rounded-md px-2 py-1`}>Delete</span>
         </div>
+      </div>
+    </div>
+  ),
+  'document-tabs': (
+    <div className={`${SURFACE} w-52 overflow-hidden`}>
+      <div className="flex border-b bg-fd-muted">
+        <span className="flex items-center gap-2 border-r bg-fd-background px-2.5 py-1.5 font-medium">
+          main.rs <X className="size-3" />
+        </span>
+        <span className={`flex items-center gap-2 border-r px-2.5 py-1.5 ${MUTED}`}>
+          theme.rs <X className="size-3" />
+        </span>
+      </div>
+      <div className="flex flex-col gap-2 p-3">
+        <span className={`${LINE} w-3/4`} />
+        <span className={`${LINE} w-1/2`} />
       </div>
     </div>
   ),
@@ -369,10 +403,31 @@ const DRAWINGS: Record<string, ReactNode> = {
     </div>
   ),
   link: <span className="text-sm font-medium underline underline-offset-4">Read the guide</span>,
+  'list-box': (
+    <div className={`${SURFACE} flex w-40 flex-col p-1`}>
+      <span className={`px-2 py-1 ${MUTED}`}>Folders</span>
+      <span className="rounded-md bg-fd-foreground/10 px-2 py-1 font-medium">Inbox</span>
+      <span className="px-2 py-1">Drafts</span>
+      <span className="px-2 py-1">Sent</span>
+    </div>
+  ),
   'live-region': (
     <div className="flex w-44 flex-col gap-2">
       <span className={`${SURFACE} px-2.5 py-1.5`}>ap</span>
       <span className={MUTED}>2 fruits</span>
+    </div>
+  ),
+  menubar: (
+    <div className="flex w-44 flex-col gap-1">
+      <div className={`${SURFACE} flex p-0.5 font-medium`}>
+        <span className="rounded-md bg-fd-foreground/10 px-2.5 py-1">File</span>
+        <span className="px-2.5 py-1">Edit</span>
+        <span className="px-2.5 py-1">View</span>
+      </div>
+      <div className={`${SURFACE} flex w-32 flex-col p-1 shadow-sm`}>
+        <span className="px-2 py-1">New file</span>
+        <span className="px-2 py-1">Save</span>
+      </div>
     </div>
   ),
   'number-input': (
@@ -474,6 +529,35 @@ const DRAWINGS: Record<string, ReactNode> = {
       </div>
     </div>
   ),
+  'shortcut-input': (
+    <div className={`${SURFACE} flex w-44 items-center gap-1 px-2.5 py-1.5`}>
+      {['Ctrl', 'Shift', 'P'].map((key) => (
+        <span key={key} className="rounded-md border bg-fd-muted px-1.5 py-0.5 font-medium">
+          {key}
+        </span>
+      ))}
+      <X className={`ml-auto size-3.5 ${MUTED}`} />
+    </div>
+  ),
+  sidebar: (
+    <div className={`${SURFACE} flex h-28 w-48 overflow-hidden`}>
+      <div className="flex w-22 flex-col gap-0.5 border-r bg-fd-muted p-1.5">
+        <span className="flex items-center gap-1.5 rounded-md bg-fd-foreground/10 px-1.5 py-1 font-medium">
+          <Mail className="size-3" /> Inbox
+        </span>
+        <span className="flex items-center gap-1.5 px-1.5 py-1">
+          <Star className="size-3" /> Starred
+        </span>
+        <span className="flex items-center gap-1.5 px-1.5 py-1">
+          <Folder className="size-3" /> Archive
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-3">
+        <span className={LINE} />
+        <span className={`${LINE} w-2/3`} />
+      </div>
+    </div>
+  ),
   skeleton: (
     <div className="flex w-44 items-center gap-3">
       <span className="size-10 rounded-full bg-fd-foreground/10" />
@@ -490,6 +574,18 @@ const DRAWINGS: Record<string, ReactNode> = {
     </div>
   ),
   spinner: <LoaderCircle className="size-7" />,
+  'status-bar': (
+    <div className={`${SURFACE} flex h-24 w-52 flex-col overflow-hidden`}>
+      <div className="flex flex-1 flex-col gap-2 p-3">
+        <span className={`${LINE} w-3/4`} />
+        <span className={`${LINE} w-1/2`} />
+      </div>
+      <div className={`flex items-center gap-1.5 border-t bg-fd-muted px-2 py-1 ${MUTED}`}>
+        <GitBranch className="size-3" /> main
+        <span className="ml-auto">Ln 12, Col 4</span>
+      </div>
+    </div>
+  ),
   stepper: (
     <div className="flex items-center gap-1.5 font-medium">
       <span className={`grid size-6 place-items-center rounded-full ${PRIMARY}`}>
@@ -539,6 +635,22 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className="h-3.5 w-px bg-fd-foreground" />
     </div>
   ),
+  'title-bar': (
+    <div className={`${SURFACE} w-52 overflow-hidden`}>
+      <div className="flex items-center gap-2 border-b px-2.5 py-1.5 font-medium">
+        Acme
+        <span className={`ml-auto flex items-center gap-2 ${MUTED}`}>
+          <Minus className="size-3" />
+          <span className="size-2.5 border border-current" />
+          <X className="size-3" />
+        </span>
+      </div>
+      <div className="flex flex-col gap-2 p-3">
+        <span className={`${LINE} w-3/4`} />
+        <span className={`${LINE} w-1/2`} />
+      </div>
+    </div>
+  ),
   toast: (
     <div className={`${SURFACE} flex w-48 items-center gap-2 px-3 py-2.5 shadow-sm`}>
       <CircleCheck className="size-4" />
@@ -563,12 +675,63 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className={`px-2.5 py-1 ${MUTED}`}>Month</span>
     </div>
   ),
+  toolbar: (
+    <div className={`${SURFACE} flex items-center gap-1 p-1`}>
+      <span className="rounded-md p-1.5">
+        <Plus className="size-3.5" />
+      </span>
+      <span className="rounded-md bg-fd-foreground/10 p-1.5">
+        <Folder className="size-3.5" />
+      </span>
+      <span className="rounded-md p-1.5">
+        <Copy className="size-3.5" />
+      </span>
+      <span className="mx-1 h-4 w-px bg-fd-border" />
+      <span className="rounded-md p-1.5">
+        <Search className="size-3.5" />
+      </span>
+    </div>
+  ),
   tooltip: (
     <div className="flex flex-col items-center gap-2">
       <span className={`${PRIMARY} rounded-md px-2.5 py-1`}>New branch</span>
       <span className={`${SURFACE} p-2`}>
         <Plus className="size-4" />
       </span>
+    </div>
+  ),
+  tree: (
+    <div className="flex w-36 flex-col gap-0.5">
+      <span className="flex items-center gap-1.5 px-1.5 py-1 font-medium">
+        <ChevronDown className="size-3.5" /> src
+      </span>
+      <span className="rounded-md bg-fd-foreground/10 py-1 pl-6.5">main.rs</span>
+      <span className="py-1 pl-6.5">theme.rs</span>
+      <span className="flex items-center gap-1.5 px-1.5 py-1 font-medium">
+        <ChevronRight className="size-3.5" /> tests
+      </span>
+    </div>
+  ),
+  'virtual-list': (
+    <div className={`${SURFACE} flex h-24 w-40 justify-between overflow-hidden p-1`}>
+      <div className="flex flex-1 flex-col">
+        <span className="px-2 py-1">Row 4,997</span>
+        <span className="rounded-md bg-fd-foreground/10 px-2 py-1 font-medium">Row 4,998</span>
+        <span className="px-2 py-1">Row 4,999</span>
+        <span className="px-2 py-1">Row 5,000</span>
+      </div>
+      <span className="mt-9 ml-1 h-5 w-1.5 rounded-full bg-fd-foreground/20" />
+    </div>
+  ),
+  'window-frame': (
+    <div className="rounded-xl border bg-fd-background shadow-lg">
+      <div className="flex h-22 w-44 flex-col gap-2 p-3">
+        <span className="flex items-center justify-between font-medium">
+          Window <X className={`size-3 ${MUTED}`} />
+        </span>
+        <span className={`${LINE} w-3/4`} />
+        <span className={`${LINE} w-1/2`} />
+      </div>
     </div>
   ),
 };
