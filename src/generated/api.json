@@ -1,0 +1,1051 @@
+{
+  "items": {
+    "BadgeVariant": {
+      "docs": "Appearance of a `Badge`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Primary",
+          "type": null,
+          "docs": "Strongest emphasis."
+        },
+        {
+          "name": "Secondary",
+          "type": null,
+          "docs": "Neutral information."
+        },
+        {
+          "name": "Outline",
+          "type": null,
+          "docs": "Outline only, for secondary data."
+        },
+        {
+          "name": "Destructive",
+          "type": null,
+          "docs": "Error or warning."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Badge": {
+      "docs": "Short status or category label. Not interactive.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a primary badge."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the label."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: BadgeVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the appearance."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "ButtonVariant": {
+      "docs": "Appearance of a `Button`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Primary",
+          "type": null,
+          "docs": "The main action on the screen."
+        },
+        {
+          "name": "Secondary",
+          "type": null,
+          "docs": "Supporting action."
+        },
+        {
+          "name": "Outline",
+          "type": null,
+          "docs": "Supporting action with an outline."
+        },
+        {
+          "name": "Ghost",
+          "type": null,
+          "docs": "Quiet action, with no background at rest."
+        },
+        {
+          "name": "Destructive",
+          "type": null,
+          "docs": "Action that deletes or cannot be undone."
+        },
+        {
+          "name": "Link",
+          "type": null,
+          "docs": "Action that reads as a text link."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Button": {
+      "docs": "Button activated by click, Enter or Space.\n\nThe label is both the accessible name and the visible content. Children added with `.child(...)` replace the label on screen.\n\n`Styled` methods adjust the button, for example `.w_full()`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a medium primary button. The `id` must be unique in the window."
+        },
+        {
+          "name": "icon_only",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>",
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a square button that shows only an icon. Screen readers announce `label`."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the label."
+        },
+        {
+          "name": "trailing_icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon after the label."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: ButtonVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the appearance."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called on click, or on Enter or Space while focused."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
+    "Card": {
+      "docs": "Surface that groups related content.\n\nCompose it with `CardHeader`, `CardContent` and `CardFooter`; every part is optional. `Styled` methods adjust the card, for example `.w(px(360.))`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty card."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
+    "CardHeader": {
+      "docs": "Top of the card: usually `CardTitle` and `CardDescription`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty header."
+        },
+        {
+          "name": "action",
+          "params": [
+            "action: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Places an element at the top right corner."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "CardTitle": {
+      "docs": "Card title.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a title."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "CardDescription": {
+      "docs": "Supporting text below the title.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a description."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "CardContent": {
+      "docs": "Card body.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty body."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "CardFooter": {
+      "docs": "Card footer, with the actions in a row.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty footer."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
+    "Checkbox": {
+      "docs": "Checkbox with a label.\n\nIt is controlled: the caller keeps the value, passes it to `checked` and updates it in `on_change`. Both box and label are clickable, and Space or Enter toggle it while focused.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an unchecked box. The `id` must be unique in the window."
+        },
+        {
+          "name": "checked",
+          "params": [
+            "checked: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether it is checked."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&bool, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new value when the user toggles the box."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Dialog": {
+      "docs": "Window over the content that asks for attention or input.\n\nIt is controlled: render it always, set `open`, and close it in `on_close`, which runs on Escape, on the close button and on a click outside. While open, Tab stays inside. Closing gives focus back to the control that had it.\n\n`Styled` methods adjust the panel, for example `.max_w(px(560.))`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a closed dialog. The `id` must be unique in the window."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Supporting text below the title."
+        },
+        {
+          "name": "open",
+          "params": [
+            "open: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether it is open."
+        },
+        {
+          "name": "action",
+          "params": [
+            "action: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a control to the footer. Call it once for each, the main action last."
+        },
+        {
+          "name": "on_close",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user asks to close the dialog."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
+    "Icon": {
+      "docs": "Vector icon. Takes the surrounding text color unless one is set.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "name: IconName"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a 16px icon."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: Rems"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the width and height."
+        },
+        {
+          "name": "color",
+          "params": [
+            "color: Hsla"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the color."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "InputEvent": {
+      "docs": "Events emitted by an `Input`. Listen with `cx.subscribe`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Change",
+          "type": "SharedString",
+          "docs": "The user changed the text. Carries the new value."
+        },
+        {
+          "name": "Submit",
+          "type": null,
+          "docs": "Enter was pressed."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Input": {
+      "docs": "Single-line text field.\n\nUnlike the other components it holds state (text, caret, selection), so it is a view: create it once with `cx.new` and keep the `Entity`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty field. `label` is the name announced by screen readers; showing a visible label is up to the caller."
+        },
+        {
+          "name": "placeholder",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the text shown while the field is empty."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "default_value",
+          "params": [
+            "value: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the initial text."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor edits."
+        },
+        {
+          "name": "invalid",
+          "params": [
+            "invalid: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks the content as invalid."
+        },
+        {
+          "name": "value",
+          "params": [],
+          "returns": "&SharedString",
+          "associated": false,
+          "docs": "Current text."
+        },
+        {
+          "name": "set_value",
+          "params": [
+            "value: impl Into<SharedString>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Replaces the text from code. Does not emit `InputEvent::Change`."
+        },
+        {
+          "name": "set_disabled",
+          "params": [
+            "disabled: bool",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Enables or disables an existing field."
+        },
+        {
+          "name": "set_invalid",
+          "params": [
+            "invalid: bool",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Marks an existing field as invalid or valid."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Label": {
+      "docs": "Name of a form control.\n\nGive it the control's focus handle and a click on the text moves focus there. `Checkbox` and `Switch` already include their label.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a label."
+        },
+        {
+          "name": "target",
+          "params": [
+            "target: FocusHandle"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the control that receives focus when the label is clicked."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Dims the label and ignores clicks, to match a disabled control."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Select": {
+      "docs": "Field that picks one option from a list.\n\nIt is controlled: the caller keeps the index of the selected option and updates it in `on_change`. It fills the width of its container.\n\nUp, Down, Enter and Space open the list. While it is open, the arrows, Home, End and the first letter of an option move through it, Enter or Space choose, and Escape or Tab close it.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty select. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "placeholder",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Text shown while nothing is selected."
+        },
+        {
+          "name": "options",
+          "params": [
+            "options: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the options, in the order they appear."
+        },
+        {
+          "name": "selected",
+          "params": [
+            "selected: Option<usize>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the index of the selected option."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the option the user chose."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Separator": {
+      "docs": "Thin line between groups of content.\n\nIt is decorative, so screen readers skip it. `Styled` methods adjust it, for example `.my_4()`.",
+      "methods": [
+        {
+          "name": "horizontal",
+          "params": [],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Line that fills the width of its container."
+        },
+        {
+          "name": "vertical",
+          "params": [],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Line that fills the height of the row it is in."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "Switch": {
+      "docs": "Switch with a label, for a setting that takes effect at once.\n\nIt is controlled, like `Checkbox`: the caller keeps the value and updates it in `on_change`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a switch that is off. The `id` must be unique in the window."
+        },
+        {
+          "name": "checked",
+          "params": [
+            "checked: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether it is on."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&bool, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new value when the user flips the switch."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Tooltip": {
+      "docs": "Short hint for a control, shown on hover and on keyboard focus.\n\nWraps the control it describes. It appears above it, or below when there is no room, and Escape or a click hides it. Do not put essential information here: touch users may never see it.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a tooltip. The `id` must be unique in the window."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "ThemeMode": {
+      "docs": "Light or dark.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Light",
+          "type": null,
+          "docs": "Light background."
+        },
+        {
+          "name": "Dark",
+          "type": null,
+          "docs": "Dark background."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "ThemeColors": {
+      "docs": "Semantic palette, named after the shadcn/ui theme variables.",
+      "methods": [],
+      "members": [
+        {
+          "name": "background",
+          "type": "Hsla",
+          "docs": "Window background."
+        },
+        {
+          "name": "foreground",
+          "type": "Hsla",
+          "docs": "Main text."
+        },
+        {
+          "name": "card",
+          "type": "Hsla",
+          "docs": "Card background."
+        },
+        {
+          "name": "card_foreground",
+          "type": "Hsla",
+          "docs": "Text on cards."
+        },
+        {
+          "name": "popover",
+          "type": "Hsla",
+          "docs": "Background of floating surfaces: dialogs and select lists."
+        },
+        {
+          "name": "popover_foreground",
+          "type": "Hsla",
+          "docs": "Text on floating surfaces."
+        },
+        {
+          "name": "primary",
+          "type": "Hsla",
+          "docs": "Main action and selection."
+        },
+        {
+          "name": "primary_foreground",
+          "type": "Hsla",
+          "docs": "Content on `primary`."
+        },
+        {
+          "name": "secondary",
+          "type": "Hsla",
+          "docs": "Supporting action."
+        },
+        {
+          "name": "secondary_foreground",
+          "type": "Hsla",
+          "docs": "Content on `secondary`."
+        },
+        {
+          "name": "muted",
+          "type": "Hsla",
+          "docs": "Subtle fill: hover, footers, code."
+        },
+        {
+          "name": "muted_foreground",
+          "type": "Hsla",
+          "docs": "Supporting text."
+        },
+        {
+          "name": "destructive",
+          "type": "Hsla",
+          "docs": "Destructive action and error."
+        },
+        {
+          "name": "border",
+          "type": "Hsla",
+          "docs": "Dividers and surface outlines."
+        },
+        {
+          "name": "input",
+          "type": "Hsla",
+          "docs": "Control outlines."
+        },
+        {
+          "name": "ring",
+          "type": "Hsla",
+          "docs": "Focus ring."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Theme": {
+      "docs": "Application theme. The fields are public: start from `Theme::light` or `Theme::dark`, change what you need and call `Theme::apply`.",
+      "methods": [
+        {
+          "name": "light",
+          "params": [],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Light theme."
+        },
+        {
+          "name": "dark",
+          "params": [],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Dark theme."
+        },
+        {
+          "name": "for_mode",
+          "params": [
+            "mode: ThemeMode"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Default theme for a mode."
+        },
+        {
+          "name": "apply",
+          "params": [
+            "cx: &mut App"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Makes this the active theme and redraws every window."
+        },
+        {
+          "name": "radius_sm",
+          "params": [],
+          "returns": "Pixels",
+          "associated": false,
+          "docs": "Radius of small controls."
+        },
+        {
+          "name": "radius_xl",
+          "params": [],
+          "returns": "Pixels",
+          "associated": false,
+          "docs": "Radius of cards and other surfaces."
+        }
+      ],
+      "members": [
+        {
+          "name": "mode",
+          "type": "ThemeMode",
+          "docs": "Light or dark."
+        },
+        {
+          "name": "font_family",
+          "type": "SharedString",
+          "docs": "Interface font family."
+        },
+        {
+          "name": "radius",
+          "type": "Pixels",
+          "docs": "Corner radius of controls. Every other radius derives from it."
+        },
+        {
+          "name": "colors",
+          "type": "ThemeColors",
+          "docs": "Palette."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "TextSize": {
+      "docs": "Text size paired with its line height.",
+      "methods": [],
+      "members": [
+        {
+          "name": "size",
+          "type": "Rems",
+          "docs": "Font size."
+        },
+        {
+          "name": "line_height",
+          "type": "Rems",
+          "docs": "Line height."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "ControlSize": {
+      "docs": "Size of a control. A button and a text field of the same size line up.",
+      "methods": [
+        {
+          "name": "height",
+          "params": [],
+          "returns": "Rems",
+          "associated": false,
+          "docs": "Control height."
+        },
+        {
+          "name": "text",
+          "params": [],
+          "returns": "TextSize",
+          "associated": false,
+          "docs": "Control text."
+        }
+      ],
+      "members": [
+        {
+          "name": "Sm",
+          "type": null,
+          "docs": "28px tall."
+        },
+        {
+          "name": "Md",
+          "type": null,
+          "docs": "32px tall."
+        },
+        {
+          "name": "Lg",
+          "type": null,
+          "docs": "36px tall."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    }
+  },
+  "icons": [
+    {
+      "name": "ArrowRight",
+      "file": "arrow-right"
+    },
+    {
+      "name": "ArrowUp",
+      "file": "arrow-up"
+    },
+    {
+      "name": "Check",
+      "file": "check"
+    },
+    {
+      "name": "ChevronDown",
+      "file": "chevron-down"
+    },
+    {
+      "name": "CircleCheck",
+      "file": "circle-check"
+    },
+    {
+      "name": "GitBranch",
+      "file": "git-branch"
+    },
+    {
+      "name": "Mail",
+      "file": "mail"
+    },
+    {
+      "name": "Moon",
+      "file": "moon"
+    },
+    {
+      "name": "Plus",
+      "file": "plus"
+    },
+    {
+      "name": "Search",
+      "file": "search"
+    },
+    {
+      "name": "Sun",
+      "file": "sun"
+    },
+    {
+      "name": "Trash",
+      "file": "trash"
+    },
+    {
+      "name": "X",
+      "file": "x"
+    }
+  ]
+}
