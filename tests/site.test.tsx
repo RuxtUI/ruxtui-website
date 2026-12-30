@@ -50,9 +50,11 @@ test('shows the logo in both themes and describes the artwork', () => {
 
 test('gives each example its preview and its source', () => {
   const { props } = Example({ id: 'button/sizes', title: 'Sizes', tall: true });
-  const [preview, code] = props.children;
+  const [preview, code, full] = props.children;
   expect(preview.props).toMatchObject({ example: 'button/sizes', title: 'Sizes preview' });
-  expect(code.props.lang).toBe('rust');
+  expect(code.props.code).toMatch(/^Button::new/);
+  expect(full.props.children[0].props.children).toContain('View full example');
+  expect(full.props.children[1].props.code).toMatch(/^use gpui/);
 });
 
 test('serves llms.txt and a Markdown version of every page', async () => {

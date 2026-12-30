@@ -76,7 +76,7 @@ test('replaces components with text in Markdown pages', () => {
   const markdown = expandComponents(
     '<Example id="button/sizes" title="Sizes" tall />\n\n<ApiTable name="Badge" />\n\n<IconList />',
   );
-  expect(markdown).toContain(`\`\`\`rust\n${getExample('button/sizes').trimEnd()}\n\`\`\``);
+  expect(markdown).toContain(`\`\`\`rust\n${getExample('button/sizes').source.trimEnd()}\n\`\`\``);
   expect(markdown).toContain('| `Badge::new(label: impl Into<SharedString>)` |');
   expect(markdown).toContain('`GitBranch`');
   expect(markdown).not.toMatch(/<(Example|ApiTable|IconList)/);

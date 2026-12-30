@@ -24,21 +24,28 @@ export interface ApiItem {
   children: boolean;
 }
 
+export interface ExampleCode {
+  /** Only the components. */
+  snippet: string;
+  /** The whole file, ready to run. */
+  source: string;
+}
+
 export interface ApiRow {
   code: string;
   docs: string;
 }
 
 const items: Record<string, ApiItem> = api.items;
-const sources: Record<string, string> = examples;
+const sources: Record<string, ExampleCode> = examples;
 
 export const exampleIds = Object.keys(sources);
 
-export function getExample(id: string): string {
-  const source = sources[id];
-  if (!source)
+export function getExample(id: string): ExampleCode {
+  const example = sources[id];
+  if (!example)
     throw new Error(`Unknown example "${id}". Run pnpm sync after adding it to the core.`);
-  return source;
+  return example;
 }
 
 export function getApi(name: string): ApiItem {

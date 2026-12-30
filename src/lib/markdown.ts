@@ -9,7 +9,7 @@ const attribute = (attributes: string, name: string) =>
 export function expandComponents(markdown: string): string {
   return markdown
     .replace(component('Example'), (_, attributes: string) => {
-      return `\`\`\`rust\n${getExample(attribute(attributes, 'id')).trimEnd()}\n\`\`\``;
+      return `\`\`\`rust\n${getExample(attribute(attributes, 'id')).source.trimEnd()}\n\`\`\``;
     })
     .replace(component('ApiTable'), (_, attributes: string) => {
       const rows = apiRows(attribute(attributes, 'name')).map(

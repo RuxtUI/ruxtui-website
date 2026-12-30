@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-import { asModule, rustBlocks } from '../scripts/check-samples.mjs';
+import { asModule, moduleName, rustBlocks } from '../scripts/check-samples.mjs';
 import { assertBindgen, buildShowcase, lockedVersion, sync } from '../scripts/sync-core.mjs';
 
 let root: string;
@@ -48,7 +48,9 @@ test('writes examples without tests, the API and a version', async () => {
   await sync({ core, site, build: fakeBuild });
   const generated = async (name: string) =>
     JSON.parse(await readFile(path.join(site, 'src/generated', name), 'utf8'));
-  expect(await generated('examples.json')).toEqual({ 'button/sizes': 'use ruxtui::Button;\n' });
+  expect(await generated('examples.json')).toEqual({
+    'button/sizes': { snippet: 'use ruxtui::Button;', source: 'use ruxtui::Button;\n' },
+  });
   expect(await generated('icons.json')).toEqual([
     { constant: 'Check', name: 'check', shapes: '<path />' },
   ]);
@@ -114,4 +116,9 @@ test('turns documentation samples into compilable modules', () => {
   );
   expect(asModule(fragment)).toContain('cx: &mut App) {\nButton::new("a", "A");\n}');
   expect(asModule(program)).toBe('fn main() {}\n');
+});
+
+test('turns the path of a page into a module name', () => {
+  expect(moduleName('components/empty-state.mdx')).toBe('components_empty_state');
+  expect(moduleName('components\\button.mdx')).toBe('components_button');
 });
