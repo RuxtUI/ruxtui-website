@@ -115,6 +115,8 @@ test('links to the project from every home page footer', () => {
     'LICENSE',
     '/docs/components',
     '/llms.txt',
+    'Apache License 2.0',
+    'Developed by Nathan Nogueira',
   ]) {
     expect(footer).toContain(place);
   }

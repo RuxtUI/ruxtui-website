@@ -1,0 +1,16 @@
+RuxtUI Website
+Copyright 2026 Nathan Nogueira
+
+Developed by Nathan Nogueira.
+https://github.com/RuxtUI/ruxtui-website
+
+The live previews in public/showcase are a build of RuxtUI, under the Apache
+License 2.0. They include work of other projects, each under its own license:
+
+- Geist and Geist Mono, Copyright 2026 The Geist Project Authors.
+  SIL Open Font License 1.1.
+- Lucide icons, Copyright (c) 2026 Lucide Icons and Contributors.
+  ISC License. Some icons come from Feather, Copyright (c) 2013-present
+  Cole Bemis, MIT License.
+
+The full texts are in https://github.com/RuxtUI/ruxtui-core.

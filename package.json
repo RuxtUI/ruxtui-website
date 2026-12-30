@@ -2,7 +2,8 @@
   "name": "ruxtui-website",
   "version": "0.1.0",
   "private": true,
-  "license": "MIT",
+  "license": "Apache-2.0",
+  "author": "Nathan Nogueira",
   "type": "module",
   "packageManager": "pnpm@10.34.5",
   "engines": {

@@ -6,6 +6,7 @@ import {
   appName,
   coreUrl,
   crateUrl,
+  developer,
   licenseUrl,
   organizationUrl,
   summary,
@@ -14,10 +15,13 @@ import {
 type Thing = Record<string, unknown>;
 
 const organizationId = () => absoluteUrl('/#organization');
+const developerId = () => absoluteUrl('/#developer');
 const softwareId = () => absoluteUrl('/#software');
 const websiteId = () => absoluteUrl('/#website');
 
 const graph = (...things: Thing[]) => ({ '@context': 'https://schema.org', '@graph': things });
+
+const developerThing = () => ({ '@type': 'Person', '@id': developerId(), name: developer });
 
 export function siteGraph() {
   return graph(
@@ -28,7 +32,9 @@ export function siteGraph() {
       url: absoluteUrl('/'),
       logo: absoluteUrl('/icons/icon-512x512.png'),
       sameAs: [organizationUrl],
+      founder: { '@id': developerId() },
     },
+    developerThing(),
     {
       '@type': 'WebSite',
       '@id': websiteId(),
@@ -49,7 +55,7 @@ export function siteGraph() {
       version: release.version,
       license: licenseUrl,
       sameAs: [crateUrl],
-      author: { '@id': organizationId() },
+      author: { '@id': developerId() },
     },
   );
 }
@@ -72,6 +78,7 @@ interface Article {
 export function articleGraph(article: Article) {
   const url = absoluteUrl(article.url);
   const things: Thing[] = [
+    developerThing(),
     {
       '@type': 'TechArticle',
       '@id': `${url}#article`,
@@ -83,7 +90,7 @@ export function articleGraph(article: Article) {
       ...(article.modified && { dateModified: article.modified.toISOString() }),
       about: { '@id': softwareId() },
       isPartOf: { '@id': websiteId() },
-      author: { '@id': organizationId() },
+      author: { '@id': developerId() },
     },
     {
       '@type': 'BreadcrumbList',

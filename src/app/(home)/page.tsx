@@ -26,6 +26,7 @@ import {
   examplesRoute,
   faqRoute,
   installCommand,
+  licenseName,
   licenseUrl,
 } from '@/lib/site';
 import { source } from '@/lib/source';
@@ -324,7 +325,7 @@ export default async function HomePage() {
             </a>
             {', '}
             <a href={licenseUrl} className="underline underline-offset-4 hover:text-fd-foreground">
-              MIT license
+              {licenseName}
             </a>
           </p>
         </div>

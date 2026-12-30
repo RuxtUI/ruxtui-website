@@ -12,6 +12,8 @@ import {
   crateUrl,
   docsRoute,
   faqRoute,
+  developer,
+  licenseName,
   licenseUrl,
   websiteUrl,
 } from '@/lib/site';
@@ -33,7 +35,7 @@ const GROUPS = [
       { text: 'Questions and answers', url: faqRoute },
       { text: 'Changelog', url: changelogRoute },
       { text: 'Contribute', url: `${coreUrl}/blob/main/CONTRIBUTING.md` },
-      { text: 'MIT license', url: licenseUrl },
+      { text: licenseName, url: licenseUrl },
     ],
   },
   {
@@ -58,8 +60,10 @@ export function Footer() {
             {appName}
           </p>
           <p className="leading-6 text-fd-muted-foreground">
-            Native interface components for GPUI. Version {release.version}, open source under the
-            MIT license.
+            Native interface components for GPUI, open source under the {licenseName}.
+          </p>
+          <p className="leading-6 text-fd-muted-foreground">
+            Developed by {developer}. Latest version: {release.version}.
           </p>
         </div>
         {GROUPS.map(({ title, links }) => (

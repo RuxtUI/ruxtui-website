@@ -22,6 +22,8 @@ export const websiteUrl = `${organizationUrl}/ruxtui-website`;
 export const crateUrl = 'https://crates.io/crates/ruxtui';
 export const apiUrl = 'https://docs.rs/ruxtui';
 export const changelogUrl = `${coreUrl}/blob/develop/CHANGELOG.md`;
+export const developer = 'Nathan Nogueira';
+export const licenseName = 'Apache License 2.0';
 export const licenseUrl = `${coreUrl}/blob/main/LICENSE`;
 
 export const mainLinks = [
