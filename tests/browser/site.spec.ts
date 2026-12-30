@@ -220,7 +220,8 @@ test('creates a theme and copies its Rust code', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Rivet' }).click();
   await page.getByRole('button', { name: 'Get code' }).click();
   const dialog = page.getByRole('dialog', { name: 'Your theme in Rust' });
-  await dialog.getByRole('button', { name: 'Copy' }).click();
+  await expect(dialog.getByRole('button', { name: 'Copy code' })).toBeFocused();
+  await dialog.getByRole('button', { name: 'Copy code' }).click();
   await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
   const code = await page.evaluate(() => navigator.clipboard.readText());
   expect(code).toContain('theme.radius = px(4.);');
