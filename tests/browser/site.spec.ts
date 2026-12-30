@@ -115,6 +115,13 @@ test('switches the example beside its code', async ({ page }) => {
   await expect(page.getByRole('tabpanel')).toContainText('Dialog::new');
 });
 
+test('scrolls the sidebar to the open page', async ({ page }) => {
+  await page.goto('/docs/components/tooltip');
+  const active = page.locator('#nd-sidebar a[data-active="true"]');
+  await expect(active).toHaveText('Tooltip');
+  await expect(active).toBeInViewport();
+});
+
 test('answers unknown pages with a way back', async ({ page }) => {
   const response = await page.goto('/docs/missing');
   expect(response?.status()).toBe(404);
