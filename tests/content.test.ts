@@ -41,7 +41,9 @@ test('has descriptions, working links and no em dashes', () => {
     ),
   );
   for (const { file, text } of pages) {
-    expect(text, file).toMatch(/^---\r?\ntitle: .+\r?\ndescription: .+\r?\n---/);
+    expect(text, file).toMatch(
+      /^---\r?\ntitle: .+\r?\n(seoTitle: .+\r?\n)?description: .+\r?\n(full: true\r?\n)?---/,
+    );
     expect(text, file).not.toContain('\u2014');
   }
   used(/\]\((\/docs[^)#]*)/g).forEach((link) => expect(routes).toContain(link));

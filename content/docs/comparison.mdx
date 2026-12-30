@@ -1,0 +1,39 @@
+---
+title: Comparison
+seoTitle: RuxtUI compared with GPUI Kit, shadcn/ui and Rust/UI
+description: How RuxtUI differs from GPUI Kit, shadcn/ui and Rust/UI in framework, platforms, license and scope, and when to choose each one.
+---
+
+These projects look alike and solve different problems. The first question is which framework draws your interface.
+
+| Project                            | Made for                   | How you get it             | License    |
+| ---------------------------------- | -------------------------- | -------------------------- | ---------- |
+| RuxtUI                             | GPUI, native windows       | A crate                    | MIT        |
+| [GPUI Kit](https://gpui-kit.com)   | GPUI, native windows       | A crate                    | Apache-2.0 |
+| [shadcn/ui](https://ui.shadcn.com) | React, web pages           | A CLI that copies the code | MIT        |
+| [Rust/UI](https://rust-ui.com)     | Leptos and Dioxus, in Rust | A CLI that copies the code | MIT        |
+
+The facts about the other projects come from their own sites and repositories, read in December 2026.
+
+## RuxtUI or GPUI Kit
+
+Both are for GPUI 0.3.0 and run on Windows and WebAssembly.
+
+| Topic       | RuxtUI                                            | GPUI Kit                                                 |
+| ----------- | ------------------------------------------------- | -------------------------------------------------------- |
+| Version     | 0.1.0, the first one                              | 1.2.0                                                    |
+| Scope       | Common controls: see the [list](/docs/components) | Its README lists over 75 components and primitives       |
+| Large parts | A simple table for short lists                    | Virtual tables, charts, dock layout, code editor         |
+| Look        | Close to shadcn/ui, with its names and sizes      | Its own, inspired by macOS and Windows                   |
+| Platforms   | Tested on Windows and WebAssembly                 | States support for macOS, Windows, Linux and WebAssembly |
+
+- **Choose GPUI Kit** when you need tables with thousands of rows, charts, docking or an editor, or a library that already ships in a commercial application.
+- **Choose RuxtUI** when you want the look of shadcn/ui in a GPUI application, and a small library whose code you can read in full.
+
+## RuxtUI or shadcn/ui
+
+They do not compete. shadcn/ui is for React, so it fits a website, or a desktop application that shows a web page, for example with Electron or Tauri. RuxtUI is for an application that draws its own window with GPUI, without a browser inside.
+
+## RuxtUI or Rust/UI
+
+Rust/UI also brings the shadcn/ui look to Rust, but for Leptos and Dioxus. Choose the one that matches your framework.

@@ -1,0 +1,53 @@
+---
+title: Questions and answers
+seoTitle: 'RuxtUI FAQ: platforms, license, GPUI and shadcn/ui'
+description: Short answers about RuxtUI, how it relates to GPUI and shadcn/ui, which platforms it runs on, its license and how ready it is.
+---
+
+## What is RuxtUI?
+
+RuxtUI is an open source library of native interface components for GPUI, written in Rust. It gives a desktop application buttons, fields, selects, dialogs and other controls that follow the design of shadcn/ui, in a light and a dark theme.
+
+## How do I install RuxtUI?
+
+Run `cargo add ruxtui gpui@0.3.0 gpui_platform@0.3.0` in your project, then call `ruxtui::init(cx)` when the application starts. The [Installation](/docs/installation) page has a complete first window.
+
+## How does RuxtUI relate to GPUI?
+
+GPUI is the UI framework that the Zed team created for the Zed editor. It opens windows, lays out elements and draws them on the GPU, but it does not decide how a button or a dialog looks and behaves. RuxtUI builds those controls on top of GPUI. It is an independent project, not made by the Zed team.
+
+## Is RuxtUI a port of shadcn/ui?
+
+It follows the measurements, the neutral palette and the names of shadcn/ui, but shares no code with it. shadcn/ui is made of React components for web pages. RuxtUI is written in Rust and draws native windows. It is an independent project, not affiliated with shadcn/ui.
+
+## Which platforms does RuxtUI support?
+
+RuxtUI is tested on Windows and in the browser through WebAssembly. GPUI also runs on macOS and Linux, but nobody has checked RuxtUI by hand there yet.
+
+## Which license does RuxtUI use?
+
+RuxtUI is under the MIT license, so you can use it in open source and in commercial applications. The Geist font inside the crate is under the OFL license, and the Lucide icons are under the ISC license.
+
+## Is RuxtUI ready for production?
+
+RuxtUI is at version 0.1.0, and its API can still change between versions. Try it in a new or an internal application first, and pin the version you use.
+
+## How is RuxtUI different from GPUI Kit?
+
+Both are component libraries for GPUI 0.3. GPUI Kit has far more components, including virtual tables, charts and a code editor. RuxtUI is smaller: it stays close to the look of shadcn/ui, with a small API. The [comparison](/docs/comparison) lists the differences.
+
+## Can I change the colors and the corners?
+
+Yes. A `Theme` holds the palette, the radius and the font. Change its fields and call `apply`, and every window updates while the application runs. [Theming](/docs/theming) shows how.
+
+## Does RuxtUI work with a keyboard and a screen reader?
+
+Every control works with the keyboard and shows a focus ring. Each one also reports its role, name and state to the system. [Accessibility](/docs/accessibility) lists the keys and the known limits.
+
+## Can I build a website with RuxtUI?
+
+It is made for native applications. The previews on this site show that it also runs in a browser, but the module is large, draws on a canvas and cannot be read by a screen reader there. For a website, use a web library.
+
+## Which versions of Rust and GPUI do I need?
+
+RuxtUI 0.1.0 needs Rust 1.100 or later and GPUI 0.3.0. Your application and RuxtUI have to use the same version of GPUI.
