@@ -282,15 +282,24 @@ export function themeColors(choices: Choices, mode: Mode): Record<string, Hex> {
 /** Rust code that turns the built-in theme into the chosen one. It leaves out what stays the same. */
 export function themeCode(choices: Choices, mode: Mode): string {
   const builtIn: Record<string, string> = theme[mode];
-  const changes = Object.entries(themeColors(choices, mode))
+  const colors = Object.entries(themeColors(choices, mode))
     .filter(([name, hex]) => builtIn[name] !== `#${hex.toLowerCase()}`)
     .map(([name, hex]) => `theme.colors.${name} = rgb(0x${hex}).into();`);
-  if (choices.radius !== DEFAULTS.radius) changes.unshift(`theme.radius = px(${choices.radius}.);`);
+  const changes = [...colors];
+  const hasRadius = choices.radius !== DEFAULTS.radius;
+  if (hasRadius) changes.unshift(`theme.radius = px(${choices.radius}.);`);
   if (choices.font !== DEFAULTS.font) {
     const family = choices.font === 'System' ? '.SystemUIFont' : choices.font;
     changes.unshift(`theme.font_family = "${family}".into();`);
   }
-  if (changes.length === 0) return `Theme::${mode}().apply(cx);`;
+  if (changes.length === 0) return `use ruxtui::Theme;\n\nTheme::${mode}().apply(cx);`;
+  const helpers = [hasRadius && 'px', colors.length > 0 && 'rgb'].filter(Boolean);
+  const imports = [
+    ...(helpers.length > 1 ? [`use gpui::{${helpers.join(', ')}};`] : []),
+    ...(helpers.length === 1 ? [`use gpui::${helpers[0]};`] : []),
+    'use ruxtui::Theme;',
+    '',
+  ];
   const fonts = isEmbedded(choices.font)
     ? [
         'cx.text_system()',
@@ -303,7 +312,13 @@ export function themeCode(choices: Choices, mode: Mode): string {
         '',
       ]
     : [];
-  return [...fonts, `let mut theme = Theme::${mode}();`, ...changes, 'theme.apply(cx);'].join('\n');
+  return [
+    ...imports,
+    ...fonts,
+    `let mut theme = Theme::${mode}();`,
+    ...changes,
+    'theme.apply(cx);',
+  ].join('\n');
 }
 
 const pick = <T>(list: readonly T[], random: () => number) =>

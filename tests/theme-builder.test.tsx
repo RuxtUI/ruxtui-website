@@ -50,7 +50,7 @@ test('starts from the theme of the library', () => {
     for (const [name, hex] of Object.entries(themeColors(DEFAULTS, mode))) {
       expect(`#${hex.toLowerCase()}`, `${mode} ${name}`).toBe(library[name]);
     }
-    expect(themeCode(DEFAULTS, mode)).toBe(`Theme::${mode}().apply(cx);`);
+    expect(themeCode(DEFAULTS, mode)).toBe(`use ruxtui::Theme;\n\nTheme::${mode}().apply(cx);`);
   }
 });
 
@@ -64,6 +64,9 @@ test('writes only what changes, with fields that the library has', () => {
     themeCode({ ...DEFAULTS, color: { hex: '1D4ED8' }, radius: 6, font: 'Inter' }, 'light'),
   ).toBe(
     [
+      'use gpui::{px, rgb};',
+      'use ruxtui::Theme;',
+      '',
       'cx.text_system()',
       '    .add_fonts(vec![',
       '        include_bytes!("../assets/fonts/Inter-Regular.ttf").into(),',
@@ -86,11 +89,18 @@ test('writes only what changes, with fields that the library has', () => {
 test('uses the font of the system without files', () => {
   expect(themeCode({ ...DEFAULTS, font: 'System' }, 'dark')).toBe(
     [
+      'use ruxtui::Theme;',
+      '',
       'let mut theme = Theme::dark();',
       'theme.font_family = ".SystemUIFont".into();',
       'theme.apply(cx);',
     ].join('\n'),
   );
+});
+
+test('imports only what the code uses', () => {
+  expect(themeCode({ ...DEFAULTS, radius: 6 }, 'light')).toContain('use gpui::px;\n');
+  expect(themeCode({ ...DEFAULTS, color: 'Teal' }, 'light')).toContain('use gpui::rgb;\n');
 });
 
 test('keeps fields and selections visible in every style', () => {
@@ -203,16 +213,19 @@ test('opens the code over the page and closes it', () => {
   press('Get code');
   const dialog = screen.getByRole('dialog', { name: 'Your theme in Rust' });
   expect(dialog.textContent).toContain('Theme::dark().apply(cx);');
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Copy code' }));
   expect(dialog.textContent).toContain('OpenSans-Regular.ttf, OpenSans-Medium.ttf');
   expect(screen.getByRole('link', { name: 'Open Sans' }).getAttribute('href')).toBe(
     'https://fonts.google.com/specimen/Open+Sans',
   );
   fireEvent.click(screen.getByLabelText('Rust code of the theme'));
   expect(close).not.toHaveBeenCalled();
-  press('Close');
-  expect(screen.queryByRole('dialog')).toBeNull();
+  for (const name of ['Close', 'Close the code']) {
+    press(name);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    press('Get code');
+  }
 
-  press('Get code');
   fireEvent.click(dialog);
   expect(screen.queryByRole('dialog')).toBeNull();
 });

@@ -12,14 +12,19 @@ const RING = 'focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:outl
 /** A button that opens the Rust code of the theme over the page. */
 export function CodeDialog({ code, font }: { code: string; font: FontName }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const copy = useRef<HTMLButtonElement>(null);
   const title = useId();
+  const open = () => {
+    dialog.current?.showModal();
+    copy.current?.focus();
+  };
   const close = () => dialog.current?.close();
   return (
     <>
       <button
         type="button"
         aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
+        onClick={open}
         className={`h-9 rounded-lg bg-fd-primary text-fd-primary-foreground transition-colors hover:bg-fd-primary/85 motion-reduce:transition-none pointer-coarse:h-11 ${RING}`}
       >
         Get code
@@ -29,7 +34,7 @@ export function CodeDialog({ code, font }: { code: string; font: FontName }) {
         aria-labelledby={title}
         // The content covers the dialog, so only a click on the backdrop has the dialog as target.
         onClick={(event) => event.target === event.currentTarget && close()}
-        className="m-auto w-[min(40rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-xl border bg-fd-background font-normal text-fd-foreground shadow-xl backdrop:bg-black/50"
+        className="m-auto w-[min(40rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-2xl border bg-fd-background font-normal text-fd-foreground shadow-xl backdrop:bg-black/55"
       >
         <div className="flex max-h-[calc(100dvh-4rem)] flex-col gap-4 p-4 sm:p-6">
           <div className="flex items-start justify-between gap-4">
@@ -38,12 +43,12 @@ export function CodeDialog({ code, font }: { code: string; font: FontName }) {
                 Your theme in Rust
               </h2>
               <p className="mt-1 text-sm leading-6 text-fd-muted-foreground">
-                Run it once, right after <code>ruxtui::init</code>.
+                Run it after <code>ruxtui::init</code>, when your app starts.
               </p>
             </div>
             <button
               type="button"
-              aria-label="Close"
+              aria-label="Close the code"
               onClick={close}
               className={`grid size-8 shrink-0 place-items-center rounded-lg text-fd-muted-foreground transition-colors hover:bg-fd-muted hover:text-fd-foreground motion-reduce:transition-none pointer-coarse:size-11 ${RING}`}
             >
@@ -73,7 +78,22 @@ export function CodeDialog({ code, font }: { code: string; font: FontName }) {
           >
             <RustLines code={code} />
           </pre>
-          <CopyButton text={code} className="self-end" />
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={close}
+              className={`h-9 rounded-lg border px-3 text-[0.8125rem] font-medium transition-colors hover:bg-fd-muted motion-reduce:transition-none max-sm:flex-1 pointer-coarse:h-11 ${RING}`}
+            >
+              Close
+            </button>
+            <CopyButton
+              ref={copy}
+              text={code}
+              label="Copy code"
+              primary
+              className="max-sm:flex-1"
+            />
+          </div>
         </div>
       </dialog>
     </>

@@ -96,6 +96,11 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
+/* At the end of a page the footer pushes the sidebar up, which has a higher layer than the header. */
+#nd-subnav {
+  z-index: 30;
+}
+
 /* The menu of links sits beside the logo, so the search moves to the right. */
 @media (min-width: 64rem) {
   #nd-subnav [data-header-body] > button {
