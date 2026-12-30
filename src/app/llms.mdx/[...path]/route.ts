@@ -1,20 +1,15 @@
-import { docsLlms } from '@/lib/source';
+import { findMarkdownPage, markdownPaths, markdownResponse, pageMarkdown } from '@/lib/llms';
 
 export const revalidate = false;
 // other paths are 404s, never cached responses
 export const dynamicParams = false;
 
 export async function GET(_req: Request, { params }: RouteContext<'/llms.mdx/[...path]'>) {
-  const { path } = await params;
-  return (await docsLlms.serve(`/${path.join('/')}`)) ?? new Response(null, { status: 404 });
+  const page = findMarkdownPage((await params).path);
+  if (!page) return new Response(null, { status: 404 });
+  return markdownResponse(await pageMarkdown(page), page.url);
 }
 
-export async function generateStaticParams() {
-  const params: { path: string[] }[] = [];
-  for (const file of await docsLlms.files()) {
-    // `/llms.txt` and `/llms-full.txt` have their own routes
-    if (!/^\/llms(-full)?\.txt$/.test(file))
-      params.push({ path: decodeURI(file).slice(1).split('/') });
-  }
-  return params;
+export function generateStaticParams() {
+  return markdownPaths();
 }

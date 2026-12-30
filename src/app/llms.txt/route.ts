@@ -1,7 +1,7 @@
-import { docsLlms } from '@/lib/source';
+import { llmsIndex, markdownResponse } from '@/lib/llms';
 
 export const revalidate = false;
 
 export async function GET() {
-  return (await docsLlms.serve('/llms.txt'))!;
+  return markdownResponse(await llmsIndex());
 }

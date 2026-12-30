@@ -55,6 +55,14 @@ export function getApi(name: string): ApiItem {
   return item;
 }
 
+/** Name of the first column of an API table. */
+export function apiHeading(name: string): string {
+  const { kind, methods, members } = getApi(name);
+  if (members.length === 0) return 'Method';
+  const member = kind === 'enum' ? 'Variant' : 'Field';
+  return methods.length === 0 ? member : `${member} or method`;
+}
+
 /** One row per method, variant or field, in the order of the source code. */
 export function apiRows(name: string): ApiRow[] {
   const item = getApi(name);
