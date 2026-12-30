@@ -58,7 +58,7 @@ const DESIGN = [
   },
   {
     title: 'State stays in your view',
-    text: 'Your view holds values such as whether a switch is on. The component shows them and reports changes. Only `Input` keeps its own text and caret.',
+    text: 'Your view holds values such as whether a switch is on. The component shows them and reports changes. Only the text fields, such as `Input`, keep their own text and caret.',
   },
   {
     title: 'Nothing else to set up',
