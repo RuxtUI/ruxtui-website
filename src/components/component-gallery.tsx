@@ -43,6 +43,7 @@ export async function ComponentGallery() {
   const items = components.map((component) => ({
     slug: component.slug,
     category: component.category,
+    text: `${component.title} ${component.description}`,
     card: <ComponentCard key={component.slug} {...component} />,
   }));
   return <ComponentFilter items={items} />;

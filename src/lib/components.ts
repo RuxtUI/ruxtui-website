@@ -1,15 +1,6 @@
+import type { ComponentCategory } from './categories';
 import { isReleased } from './release';
 import { source, type DocsPage } from './source';
-
-export const COMPONENT_CATEGORIES = [
-  { id: 'forms', label: 'Forms' },
-  { id: 'overlays', label: 'Overlays' },
-  { id: 'display', label: 'Display' },
-  { id: 'navigation', label: 'Navigation' },
-  { id: 'feedback', label: 'Feedback' },
-] as const;
-
-export type ComponentCategory = (typeof COMPONENT_CATEGORIES)[number]['id'];
 
 export const CATEGORY_BY_SLUG: Record<string, ComponentCategory> = {
   accordion: 'display',

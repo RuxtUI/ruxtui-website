@@ -63,15 +63,28 @@ test('marks only the closest link of the header', () => {
   expect(activeLink('/')).toBeUndefined();
 });
 
-test('filters components by category', () => {
+const renderFilter = () =>
   render(
     <ComponentFilter
       items={[
-        { slug: 'button', category: 'forms', card: <li>Button</li> },
-        { slug: 'dialog', category: 'overlays', card: <li>Dialog</li> },
+        {
+          slug: 'button',
+          category: 'forms',
+          text: 'Button starts an action',
+          card: <li>Button</li>,
+        },
+        {
+          slug: 'dialog',
+          category: 'overlays',
+          text: 'Dialog asks for input',
+          card: <li>Dialog</li>,
+        },
       ]}
     />,
   );
+
+test('filters components by category', () => {
+  renderFilter();
   expect(screen.getAllByRole('listitem')).toHaveLength(2);
   const overlays = screen.getByRole('button', { name: /Overlays/ });
   fireEvent.click(overlays);
@@ -79,4 +92,18 @@ test('filters components by category', () => {
   expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Dialog']);
   fireEvent.click(screen.getByRole('button', { name: /All/ }));
   expect(screen.getAllByRole('listitem')).toHaveLength(2);
+});
+
+test('searches components, and offers a way out when nothing matches', () => {
+  renderFilter();
+  const search = screen.getByRole('searchbox', { name: 'Search components' });
+  fireEvent.change(search, { target: { value: ' ASKS ' } });
+  expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Dialog']);
+  expect(screen.getByRole('status').textContent).toBe('1 of 2 components');
+
+  fireEvent.click(screen.getByRole('button', { name: /Forms/ }));
+  expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+  fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+  expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  expect((search as HTMLInputElement).value).toBe('');
 });
