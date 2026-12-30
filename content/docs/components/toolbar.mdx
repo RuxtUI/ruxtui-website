@@ -1,0 +1,93 @@
+---
+title: Toolbar
+description: The main actions of a window, in a row or a column.
+---
+
+<Example id="toolbar/editor" title="Toolbar of a text editor" />
+
+## Usage
+
+Add the actions in the order they appear. An action with an icon is a square button, with its label in a tooltip. Without an icon, the button shows the label.
+
+```rust
+Toolbar::new("editor", "Editor")
+    .item(
+        ToolbarItem::new("undo", "Undo")
+            .icon(IconName::Undo)
+            .shortcut("secondary-z")
+            .on_click(|_, _window, _cx| println!("undone")),
+    )
+    .separator()
+    .group(
+        "Text style",
+        [
+            ToolbarItem::toggle("bold", "Bold", true).icon(IconName::LetterB),
+            ToolbarItem::toggle("italic", "Italic", false).icon(IconName::Italic),
+        ],
+    )
+    .end()
+    .item(ToolbarItem::new("share", "Share"));
+```
+
+`show_label` shows the label next to the icon. `shortcut` only shows the keys, in the tooltip and in the menu, with the names of the user's system. The application binds the action.
+
+A toggle is controlled: the caller keeps the value, passes it to `ToolbarItem::toggle` and changes it in `on_click`.
+
+`group` puts related actions closer together and gives them a name for screen readers. `end` sends what comes after it to the far end.
+
+### Space
+
+The toolbar fills the width it is given, or the height when it is `vertical`. It has no background or border. The styling methods of GPUI add them.
+
+```rust
+Toolbar::new("main", "Main actions")
+    .p_1()
+    .border_b_1()
+    .border_color(cx.theme().colors.border)
+    .item(ToolbarItem::new("new", "New").icon(IconName::Plus));
+```
+
+### Other content
+
+`content` takes any element, such as a search field. It keeps its own size, so give it one, and it never goes to the menu.
+
+```rust
+let search = cx.new(|cx| Input::new("Find", cx).placeholder("Find"));
+Toolbar::new("files", "Files")
+    .item(ToolbarItem::new("upload", "Upload"))
+    .end()
+    .content(div().w(px(160.)).child(search));
+```
+
+## Keyboard
+
+- Tab stops once in the toolbar, at the action that had the focus the last time.
+- Left and Right move through the actions, or Up and Down in a column. They go around, and disabled actions are skipped.
+- Home and End go to the first and the last action.
+- Enter and Space activate the action.
+- On the "More" button, Enter and Space open the menu. In a row, Down and Up open it too.
+- Controls inside `content` have their own Tab stops, so the arrows still move the cursor of a text field.
+
+## Examples
+
+### Little room
+
+The actions that do not fit go to a menu at the end, starting with the last one. A group goes as a whole, with its name as a heading. The actions after `end` are the last ones to go. `more_label` changes the name of the button, which is "More" by default.
+
+<Example id="toolbar/overflow" title="Toolbar with a menu of more actions" tall />
+
+### Column
+
+`vertical` lays the actions out as a column, for the side of a window.
+
+<Example id="toolbar/vertical" title="Column of drawing tools" tall />
+
+## API
+
+### Toolbar
+
+<ApiTable name="Toolbar" />
+
+### ToolbarItem
+
+<ApiTable name="ToolbarItem" />

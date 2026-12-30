@@ -4,6 +4,7 @@ export const COMPONENT_CATEGORIES = [
   { id: 'display', label: 'Display' },
   { id: 'navigation', label: 'Navigation' },
   { id: 'feedback', label: 'Feedback' },
+  { id: 'desktop', label: 'Desktop' },
 ] as const;
 
 export type ComponentCategory = (typeof COMPONENT_CATEGORIES)[number]['id'];

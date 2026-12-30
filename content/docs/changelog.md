@@ -4,10 +4,30 @@ seoTitle: RuxtUI changelog
 description: What each version of RuxtUI adds, changes and fixes, and what comes in the next one.
 ---
 
-## Next version
+## 0.3.0 - 2026-12-30
+
+### Added
+
+- Toolbar, the main actions of a window, which moves what does not fit to a menu.
+- Menubar, the File, Edit and View menus of a desktop window, which Alt and F10 reach on Windows and Linux.
+- Sidebar, the navigation column of an application, which collapses to icons.
+- DocumentTabs, the tabs of open documents, which close, scroll, stay pinned and move by dragging or with the keyboard.
+- TitleBar, which replaces the title bar of the system and holds an icon, a title and controls. `TitleBar::window_options` opens a window for it.
+- WindowFrame, which draws the corners, the border, the shadow and the resize edges of a window without the frame of the desktop, on Linux.
+- StatusBar, the thin bar at the bottom of a window, with plain or clickable items at both ends.
+- VirtualList, a list of rows of the same height that only draws the ones on screen, with `VirtualListHandle` to scroll it.
+- ShortcutInput, a field that records a keyboard shortcut and gives it as the text of a key binding, without running the bindings of the application.
+- Tree, a hierarchy that opens and closes, with keyboard navigation, type-ahead, children loaded on demand and only the rows on screen drawn.
+- ListBox, a list to select one or several items from, with sections, search and type-ahead.
+- DataTable, a table that only draws the rows on screen, with sorting and selection kept by the caller and columns that resize, and `TableCell::label` to name a cell for screen readers.
+
+### Changed
+
+- The license is now Apache 2.0. Versions up to 0.2.0 stay under the MIT license.
 
 ### Fixed
 
+- Card, Dialog, menus and the command palette draw their outline with the `border` color of the theme, instead of a fixed share of the text color.
 - Input and Textarea take the shortcuts of the user's system at run time, so in the browser on a Mac they use Command instead of Ctrl.
 
 ## 0.2.0 - 2026-12-30

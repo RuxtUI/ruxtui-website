@@ -1,0 +1,41 @@
+---
+title: Shortcut Input
+description: Records a keyboard shortcut for the settings of an application.
+---
+
+<Example id="shortcut_input/recording" title="Shortcut input" tall />
+
+## Usage
+
+```rust
+ShortcutInput::new("search", "Open search")
+    .shortcut(Some("ctrl-k"))
+    .on_change(|shortcut, _window, _cx| println!("{shortcut:?}"));
+```
+
+The caller keeps the shortcut and updates it in `on_change`, which gets `None` when the user clears the field. The shortcut is text written like a GPUI key binding, such as `ctrl-shift-p`: save it as it is, show it with [Kbd](/docs/components/kbd) and bind it with `KeyBinding::load`.
+
+```rust
+actions!(app, [OpenSearch]);
+
+let saved = "ctrl-shift-p";
+if let Ok(binding) = KeyBinding::load(saved, Box::new(OpenSearch), None, false, None, cx) {
+    cx.bind_keys([binding]);
+}
+```
+
+GPUI keeps the earlier binding when you add another one. To free the old keys, bind them to `NoAction`.
+
+Enter, Space or a click start recording. A function key is a shortcut on its own. Any other key needs Ctrl, Alt or the Command, Windows or Super key, because Shift alone only writes capitals and symbols. Escape or leaving the field cancels, and Tab cancels and moves on. While the field records, the key bindings of the application do not run.
+
+Keys that the system keeps for itself, such as Alt Tab, never reach the application.
+
+### Taken shortcuts
+
+The field does not know the other shortcuts. Compare the texts, as the example above does, and use `invalid` with the error of a [Field](/docs/components/field). Recorded text names the real key, `ctrl` or `cmd`, and never `secondary`, so do not compare it with a default written with `secondary`.
+
+## API
+
+### ShortcutInput
+
+<ApiTable name="ShortcutInput" />

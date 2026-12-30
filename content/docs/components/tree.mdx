@@ -1,0 +1,68 @@
+---
+title: Tree
+description: A hierarchy that opens and closes, such as files in folders.
+---
+
+<Example id="tree/files" title="Tree of files" tall />
+
+## Usage
+
+```rust
+Tree::new("files", "Files")
+    .nodes([TreeNode::new("src", "src")
+        .icon(IconName::Folder)
+        .open_icon(IconName::FolderOpen)
+        .children([TreeNode::new("src/main.rs", "main.rs").icon(IconName::File)])])
+    .open(["src"])
+    .selected(Some("src/main.rs".into()))
+    .on_toggle(|toggle, _window, _cx| println!("{} {}", toggle.id, toggle.open))
+    .on_change(|id, _window, _cx| println!("{id}"))
+    .on_activate(|id, _window, _cx| println!("open {id}"))
+    .h(px(280.));
+```
+
+The caller keeps the ids of the open branches and of the selected node, and updates them in `on_toggle` and `on_change`. Every node needs its own id, for example its path.
+
+A click on a row selects it and a click on the arrow only opens or closes it. Enter or a double click call `on_activate`, and on a branch they also open or close it.
+
+Only the rows on screen are drawn. Give the tree a height, or it is as tall as all its open rows. For a large tree, keep an `Rc<[TreeNode]>` and pass a clone of it to `nodes`.
+
+## Keyboard
+
+The tree is one stop for Tab.
+
+- Up and Down select the previous or next node on screen.
+- Right opens a branch, then goes to its first child.
+- Left closes a branch, then goes to the parent.
+- Home, End, Page Up and Page Down move further.
+- Typing goes to the next node whose label starts with the text.
+- Enter activates the node.
+
+## Examples
+
+### Loading on demand
+
+Mark a node with `has_children(true)`, load its children in `on_toggle` and pass them on a later render. While an open node has none, a spinner takes the place of its arrow. If there are none after loading, pass `has_children(false)`.
+
+<Example id="tree/lazy" title="Children loaded on demand" />
+
+## Limits
+
+- One node can be selected at a time.
+- No drag and drop, renaming in place or checkboxes.
+- Single nodes cannot be disabled.
+- All rows have the same height, and a long label is cut with an ellipsis.
+
+## API
+
+### Tree
+
+<ApiTable name="Tree" />
+
+### TreeNode
+
+<ApiTable name="TreeNode" />
+
+### TreeToggle
+
+<ApiTable name="TreeToggle" />

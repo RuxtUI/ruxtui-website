@@ -1346,6 +1346,177 @@
       "children": false,
       "kind": "struct"
     },
+    "SortDirection": {
+      "docs": "Direction in which a column of a `DataTable` is sorted.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Ascending",
+          "type": null,
+          "docs": "Smallest first."
+        },
+        {
+          "name": "Descending",
+          "type": null,
+          "docs": "Largest first."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "DataTableColumn": {
+      "docs": "Column of a `DataTable`. A string makes one that shares the free width.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a column that shares the free width."
+        },
+        {
+          "name": "width",
+          "params": [
+            "width: impl Into<Pixels>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets a fixed width. The columns without one share what is left."
+        },
+        {
+          "name": "min_width",
+          "params": [
+            "width: impl Into<Pixels>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the smallest width, 48px by default. When the columns do not fit, the table scrolls sideways."
+        },
+        {
+          "name": "align_end",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Aligns the content to the right, for numbers."
+        },
+        {
+          "name": "sortable",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the user sort by this column, through `DataTable::on_sort`."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "DataTable": {
+      "docs": "Table for large lists that only draws the rows on screen, with sorting, row selection and columns that the user resizes.\n\nGive it a height with the `Styled` methods, for example `.h(px(320.))` or `.flex_1()`. Without one it is as tall as all its rows, and draws all of them. The header stays in place while the rows scroll, and moves sideways with them.\n\nThe caller owns the data: it keeps the order of the rows, the selection and the column widths, and updates them in `on_sort`, `on_selection_change` and `on_resize`. The table does not sort or filter. Rows are identified by their position, so a selection has to be mapped again when the order changes.\n\nIt is one stop for Tab. The arrows, Home, End, Page Up and Page Down move from cell to cell, the header included, and Ctrl or Cmd with Home or End go to the first or last row. Space selects a row, Ctrl or Cmd with A selects all, Enter or a double click activate one. On the header, Enter or Space sort, and Shift with Left or Right resize the column.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>",
+            "count: usize",
+            "render_cell: impl Fn(usize, usize, &mut Window, &mut App) -> C + 'static"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a table of `count` rows. `render_cell` builds the cell at a row and column, only when it is needed. A string makes a text cell, and `TableCell::element` holds any element. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "column",
+          "params": [
+            "column: impl Into<DataTableColumn>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a column."
+        },
+        {
+          "name": "sort",
+          "params": [
+            "sort: Option<(usize, SortDirection)>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the column the rows are sorted by, which the header shows."
+        },
+        {
+          "name": "on_sort",
+          "params": [
+            "handler: impl Fn(&(usize, SortDirection), &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the column and direction the user asked for. The caller sorts."
+        },
+        {
+          "name": "selected",
+          "params": [
+            "rows: impl IntoIterator<Item = usize>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the positions of the selected rows. Positions past the last row are ignored."
+        },
+        {
+          "name": "multiple",
+          "params": [
+            "multiple: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the user select several rows, with a column of checkboxes. It needs `on_selection_change`."
+        },
+        {
+          "name": "on_selection_change",
+          "params": [
+            "handler: impl Fn(&BTreeSet<usize>, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Makes the rows selectable. Called with the new selection."
+        },
+        {
+          "name": "on_resize",
+          "params": [
+            "handler: impl Fn(&(usize, Pixels), &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with a column and its new width while the user resizes it. The caller passes it to `DataTableColumn::width`. Without this, columns do not resize."
+        },
+        {
+          "name": "on_activate",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the row the user opened, with Enter or a double click."
+        },
+        {
+          "name": "empty",
+          "params": [
+            "content: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shown under the header while there are no rows."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
     "DatePicker": {
       "docs": "Field that picks a date, or a range of dates, in a `Calendar` that opens below it.\n\nIt is controlled: the caller keeps the date, passes it to `selected` and updates it in `on_change`. For a range, use `selected_range` and `on_range_change` instead. It fills the width of its container.\n\nEnter, Space and Down open the calendar at the selected day, where the keys are those of `Calendar`. Picking the day, or the second end of a range, closes it and gives the focus back to the field. So does Escape, which picks nothing. A date cannot be typed.",
       "methods": [
@@ -1576,6 +1747,144 @@
           "returns": "Self",
           "associated": false,
           "docs": "Called when the user asks to close the dialog."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
+    "DocumentTab": {
+      "docs": "One open document of a `DocumentTabs`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a tab. The `id` names the document, such as its path: it must be unique in the row and stay the same when the tab moves."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the title."
+        },
+        {
+          "name": "unsaved",
+          "params": [
+            "unsaved: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a dot for changes that are not saved yet. Screen readers announce it."
+        },
+        {
+          "name": "pinned",
+          "params": [
+            "pinned: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Keeps the tab before the ones that are not pinned, without a close button."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "DocumentTabMove": {
+      "docs": "New place of a tab, as indexes in the list given to `DocumentTabs::tabs`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "from",
+          "type": "usize",
+          "docs": "Where the tab is."
+        },
+        {
+          "name": "to",
+          "type": "usize",
+          "docs": "Where to insert it, after removing it from its old place."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "DocumentTabs": {
+      "docs": "Tabs of the open documents, as in an editor or a browser, with the active document under them.\n\nIt is controlled: the caller keeps the list, its order and the active tab, and changes them in the callbacks. To refuse to close or to move a tab, leave the list as it is. For a fixed set of panels, use `Tabs`.\n\nTab stops once in the row. The arrows, Home and End move through the tabs and open them. Delete and Ctrl+W (Cmd+W on macOS) close the focused tab, and Ctrl+Shift+Page Up and Ctrl+Shift+Page Down move it.\n\n`Styled` methods adjust the container, for example `.h_full()`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty row. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "tabs",
+          "params": [
+            "tabs: impl IntoIterator<Item = DocumentTab>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the open documents, from left to right. Pinned ones always come first."
+        },
+        {
+          "name": "selected",
+          "params": [
+            "index: Option<usize>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the index of the active tab. The row scrolls to it when it changes."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the tab the user opened."
+        },
+        {
+          "name": "on_close",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the tab the user wants to close, by its button, a middle click or the keyboard. Without it, tabs have no close button."
+        },
+        {
+          "name": "on_reorder",
+          "params": [
+            "handler: impl Fn(&DocumentTabMove, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user moves a tab, by dragging or with the keyboard. Pinned tabs only move among themselves. Without it, tabs stay in place."
+        },
+        {
+          "name": "trailing",
+          "params": [
+            "element: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an element after the last tab, such as a button for a new document. It stays in sight while the tabs scroll."
         }
       ],
       "members": [],
@@ -2218,6 +2527,188 @@
       "children": false,
       "kind": "struct"
     },
+    "ListBoxItem": {
+      "docs": "One row of a `ListBox`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "value: impl Into<SharedString>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an item. `value` identifies it in the selection and must be unique in the list. `title` is what it shows, and what the search looks in."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a line of text under the title."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the text."
+        },
+        {
+          "name": "media",
+          "params": [
+            "media: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows any element before the text, for example an `Avatar`. It replaces the icon."
+        },
+        {
+          "name": "trailing",
+          "params": [
+            "trailing: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows content at the end of the row, such as a count or a time. It is only for display: do not put controls in it, and keep what a screen reader has to announce in the title or the description."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes no clicks and the keyboard skips it."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "ListBox": {
+      "docs": "List of items to select from, always on screen: contacts, sections of a settings window or mail folders.\n\nIt is controlled, like `Combobox`: the caller keeps the selected value and updates it in `on_change`, or the selected values with `selected_many` and `on_change_many`.\n\nThe list is one stop for Tab. Up, Down, Home, End, Page Up and Page Down move through it and scroll, skipping disabled items. With one selection they also select. With several, Space or a click adds and removes an item. Enter or a double click activate an item. Typing goes to the item whose title starts with the text, unless the list has a [search field](Self::searchable).\n\nEvery item is built and laid out on every frame, so it is made for up to a few hundred. For thousands of rows of one height, use `VirtualList`. For actions to search and run, use `CommandPalette`, and for a field in a form, `Combobox`.\n\nGive it a height with the `Styled` methods, for example `.h(px(280.))` or `.max_h(px(280.))`. Without one it is as tall as its items.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty list. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "item",
+          "params": [
+            "item: ListBoxItem"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds an item."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = ListBoxItem>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds several items. An `Option` adds one or none."
+        },
+        {
+          "name": "group",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Starts a section with a heading. It goes on until the next one, and is hidden while none of its items match the search."
+        },
+        {
+          "name": "selected",
+          "params": [
+            "value: Option<impl Into<SharedString>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the value of the selected item."
+        },
+        {
+          "name": "selected_many",
+          "params": [
+            "values: impl IntoIterator<Item = impl Into<SharedString>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Makes it select several items, and sets the values of the selected ones."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&SharedString, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the value of the item the user selected."
+        },
+        {
+          "name": "on_change_many",
+          "params": [
+            "handler: impl Fn(&[SharedString], &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with every selected value after the user adds or removes one, in a list with `selected_many`."
+        },
+        {
+          "name": "on_activate",
+          "params": [
+            "handler: impl Fn(&SharedString, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the value of the item the user opened, with Enter or a double click."
+        },
+        {
+          "name": "searchable",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Puts a search field above the items, with `placeholder` while it is empty. An item matches when its title contains every word typed, ignoring case and the accents of Latin letters.\n\nFocus stays in the field: the arrows, Home and End still move through the list, and Escape clears the text."
+        },
+        {
+          "name": "empty",
+          "params": [
+            "message: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Replaces the message shown when there is no item to show, \"No results found.\""
+        },
+        {
+          "name": "loading",
+          "params": [
+            "loading: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a spinner in place of the items."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
     "LiveRegion": {
       "docs": "Text that screen readers announce when it changes, without moving the focus.\n\nUse it for news the user did not ask for, such as \"3 results\" or \"Saved\". Render it always, with empty text while there is nothing to say. The same text twice in a row is announced once.\n\n`Styled` methods adjust the text, for example `.text_sm()`.",
       "methods": [
@@ -2384,6 +2875,35 @@
       ],
       "members": [],
       "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Menubar": {
+      "docs": "The menus of a desktop window: File, Edit, View.\n\nIt is as tall as a control and takes styles like any element, so it can go inside a title bar. Use one per window. It keeps by itself which menu is open.\n\nTab stops once in the bar. Left, Right, Home and End move between the titles, and Enter, Space, Down and Up open a menu. While a menu is open, Left and Right go to the neighboring one, and so does moving the pointer to its title. In the menu, the other keys are those of `DropdownMenu`.\n\nOn Windows and Linux, Alt or F10 also moves the focus to the bar, unless the application binds the key or a dialog has the focus. Escape, Alt or F10 on a title gives the focus back. A chosen item does so too, before its `on_click`, so an action that it dispatches reaches the control that the user was on.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty bar. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "menu",
+          "params": [
+            "title: impl Into<SharedString>",
+            "menu: MenuList"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a menu at the end. One without items does not open."
+        }
+      ],
+      "members": [],
+      "styled": true,
       "children": false,
       "kind": "struct"
     },
@@ -3139,6 +3659,307 @@
       "children": true,
       "kind": "struct"
     },
+    "ShortcutInput": {
+      "docs": "Field that records a keyboard shortcut, for the settings of an application.\n\nIt is controlled: the caller keeps the shortcut and updates it in `on_change`. The shortcut is text written like a GPUI key binding, such as `ctrl-shift-p`, so it can be saved as it is, shown with `Kbd::shortcut` and bound with `KeyBinding::load`. It only records: the application binds the action.\n\nEnter, Space or a click start recording. The first combination that counts as a shortcut ends it: a function key, or any other key pressed with Ctrl, Alt or the Command, Windows or Super key. Shift alone does not count, because it only writes capitals and symbols. Escape cancels, as does leaving the field. Tab and Shift Tab cancel and move on. While it records, the key bindings of the application do not run.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a field without a shortcut. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "placeholder",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Text shown while there is no shortcut. The default is \"Not set\"."
+        },
+        {
+          "name": "shortcut",
+          "params": [
+            "shortcut: Option<impl Into<SharedString>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the current shortcut, written like a GPUI key binding."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks, and cannot be cleared."
+        },
+        {
+          "name": "invalid",
+          "params": [
+            "invalid: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks the shortcut as invalid, for example one that another command uses."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&Option<SharedString>, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the shortcut the user recorded, or `None` when they cleared it."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Sidebar": {
+      "docs": "Column with the navigation of an application.\n\nIt fills the height of its container. The groups scroll between the header and the footer.\n\nIt is controlled: the caller keeps whether it is collapsed, and usually changes it with a `SidebarTrigger`. Collapsed, it is a column of icons with the labels in tooltips. The header and the footer stay, so give them content that fits in 32px then.\n\nTab reaches every item, and screen readers announce the active one as current.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty sidebar for the left side. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "collapsed",
+          "params": [
+            "collapsed: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether it only shows icons."
+        },
+        {
+          "name": "right_side",
+          "params": [
+            "right_side: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Set it when the sidebar is to the right of the content. Its border, tooltips and menus then go to the left."
+        },
+        {
+          "name": "header",
+          "params": [
+            "header: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Content that stays above the groups."
+        },
+        {
+          "name": "groups",
+          "params": [
+            "groups: impl IntoIterator<Item = SidebarGroup>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the groups of items."
+        },
+        {
+          "name": "footer",
+          "params": [
+            "footer: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Content that stays below the groups."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "SidebarGroup": {
+      "docs": "Labelled group of items in a `Sidebar`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty group."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = SidebarItem>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the items."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "SidebarItem": {
+      "docs": "Item of a `Sidebar`, which opens a page or shows the items nested in it.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an item. The `id` must be unique in the window."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the label. Without one, a collapsed sidebar shows the first letter of the label."
+        },
+        {
+          "name": "badge",
+          "params": [
+            "badge: Badge"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a badge after the label, such as a count. A collapsed sidebar hides it, but screen readers still announce it."
+        },
+        {
+          "name": "active",
+          "params": [
+            "active: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks the current page. While the item is hidden in another one, that one shows it."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called on click, or on Enter or Space while focused. An item with nested items opens or closes them instead."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = SidebarItem>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Nests items in this one. A collapsed sidebar shows them in a menu."
+        },
+        {
+          "name": "open",
+          "params": [
+            "open: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether the nested items show."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&bool, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new value when the user opens or closes the nested items."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "SidebarTrigger": {
+      "docs": "Button that collapses and expands a `Sidebar`.\n\nIt is controlled, like the sidebar: give both the same value.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a button for an expanded sidebar. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "collapsed",
+          "params": [
+            "collapsed: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether the sidebar is collapsed."
+        },
+        {
+          "name": "right_side",
+          "params": [
+            "right_side: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Set it when the sidebar is to the right of the content, which changes the icon."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&bool, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new value when the user collapses or expands the sidebar."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Skeleton": {
       "docs": "Placeholder with the shape of content that is still loading.\n\nIt has no size of its own: set one with the `Styled` methods. Screen readers skip it, so also say that something is loading, for example with a `Spinner`.",
       "methods": [
@@ -3256,6 +4077,96 @@
       ],
       "members": [],
       "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "StatusBarItem": {
+      "docs": "One piece of information in a `StatusBar`.\n\nIt is plain text, which Tab skips. With `on_click` it is a button.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a plain text. The `id` must be unique in the status bar and stay the same when the label changes."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the label."
+        },
+        {
+          "name": "tooltip",
+          "params": [
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a hint on hover and, when the item is a button, on keyboard focus. Do not put essential information here."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Makes it a button, called on click, or on Enter or Space while focused."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "StatusBar": {
+      "docs": "Thin bar at the bottom of a window, with the state of the application.\n\nIt fills the width of its container. When it is narrow, the text at the start is cut with an ellipsis, and what is at the end keeps its size.\n\nThe bar is not a live region: a screen reader does not read its text each time it changes. For news that must be read, add a `LiveRegion` with `content`.\n\n`Styled` methods adjust the bar, for example `.bg(...)`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty bar. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "item",
+          "params": [
+            "item: StatusBarItem"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds an item."
+        },
+        {
+          "name": "content",
+          "params": [
+            "content: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds any element, such as a `Spinner` or a `Progress` with a set width."
+        },
+        {
+          "name": "end",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Puts what is added after this at the far end."
+        }
+      ],
+      "members": [],
+      "styled": true,
       "children": false,
       "kind": "struct"
     },
@@ -3450,6 +4361,15 @@
           "returns": "Self",
           "associated": true,
           "docs": "Creates a cell with any element, for example a `Badge`."
+        },
+        {
+          "name": "label",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Name that screen readers announce for the cell. A text cell already has one."
         }
       ],
       "members": [],
@@ -3648,6 +4568,78 @@
       "members": [],
       "styled": false,
       "children": false,
+      "kind": "struct"
+    },
+    "TitleBar": {
+      "docs": "Bar that takes the place of the title bar of the system, with room for an icon, a title and controls.\n\nOpen the window with `TitleBar::window_options` and put the bar at the top of it. The bar moves the window, and a double click does what it does in the system. On Windows and Linux it also draws the minimize, maximize and close buttons, and a right click opens the window menu. On macOS it leaves room for the buttons of the system. Wrap the root of the window with a `WindowFrame`, which draws the border and the resize edges that Linux then leaves out.\n\nWhat is added with `.child(...)`, `center` and `trailing` does not move the window. Everything else in the bar does.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty bar. The `id` must be unique in the window."
+        },
+        {
+          "name": "window_options",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "WindowOptions",
+          "associated": true,
+          "docs": "Options for a window that draws its own title bar. `title` is the name that the system shows, for example in the taskbar."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon or a logo at the start of the bar."
+        },
+        {
+          "name": "title",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a title after the icon. It is cut when there is no room for it."
+        },
+        {
+          "name": "center",
+          "params": [
+            "element: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a control, such as a search field, in the center of the bar."
+        },
+        {
+          "name": "trailing",
+          "params": [
+            "element: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a control to the end of the bar, before the window buttons."
+        },
+        {
+          "name": "on_close",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called on Linux when the close button is pressed, instead of closing the window. On the other systems the button asks `Window::on_window_should_close`."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
       "kind": "struct"
     },
     "ToastVariant": {
@@ -3933,6 +4925,165 @@
       "children": false,
       "kind": "struct"
     },
+    "ToolbarItem": {
+      "docs": "One action of a `Toolbar`.\n\nWith an icon it is a square button, with the label in a tooltip. Without one, the button shows the label.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a button. The `id` must be unique in the toolbar."
+        },
+        {
+          "name": "toggle",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>",
+            "pressed: bool"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a button that stays pressed. The caller keeps the value and changes it in `on_click`. The `id` must be unique in the toolbar."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon in place of the label."
+        },
+        {
+          "name": "show_label",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows the label next to the icon."
+        },
+        {
+          "name": "shortcut",
+          "params": [
+            "binding: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a shortcut in the tooltip, written as in `Kbd::shortcut`. The application binds the keys."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes no clicks and the keyboard skips it."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called on click, or on Enter or Space, in the toolbar and in its menu."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Toolbar": {
+      "docs": "Row or column with the main actions of a window.\n\nIt fills the space it is given. The actions that do not fit go to a menu at the end, starting with the last one. A group goes as a whole.\n\nTab stops once in the toolbar, at the action that had the focus the last time. The arrows, Home and End move through the actions. Controls inside `content` keep their own stops.\n\n`Styled` methods adjust the toolbar, for example `.p_1().border_b_1()`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty row. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "item",
+          "params": [
+            "item: ToolbarItem"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds an action."
+        },
+        {
+          "name": "group",
+          "params": [
+            "label: impl Into<SharedString>",
+            "items: impl IntoIterator<Item = ToolbarItem>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds related actions, closer together. Screen readers announce `label`, which is also the heading of the group in the menu. It must be unique in the toolbar."
+        },
+        {
+          "name": "separator",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a line. It only shows between two things that are visible."
+        },
+        {
+          "name": "content",
+          "params": [
+            "content: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds any element, such as a search field, at its own size. It never goes to the menu."
+        },
+        {
+          "name": "end",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Puts what is added after this at the far end. Those actions are the last ones to go to the menu."
+        },
+        {
+          "name": "vertical",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lays it out as a column, for the side of a window."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size of every action. The default is small."
+        },
+        {
+          "name": "more_label",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Name of the button that opens the menu, and of the menu. The default is \"More\"."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
     "Tooltip": {
       "docs": "Short hint for a control, shown on hover and on keyboard focus.\n\nWraps the control it describes. It appears above it, or below when there is no room, and Escape or a click hides it. Do not put essential information here: touch users may never see it.",
       "methods": [
@@ -3950,6 +5101,273 @@
       "members": [],
       "styled": false,
       "children": true,
+      "kind": "struct"
+    },
+    "TreeNode": {
+      "docs": "A node of a `Tree`, such as a file or a folder.\n\nA node with `children` is a branch, which opens and closes.\n\nTo load the children only when the user opens a branch, say that it [has them](Self::has_children), load them in `Tree::on_toggle` and pass them on a later render. While an open branch has none, a spinner takes the place of its arrow. If there turn out to be none, pass `has_children(false)`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<SharedString>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a node. The `id` must be unique in its tree: a path works for files."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the label."
+        },
+        {
+          "name": "open_icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Icon that replaces `icon` while the node is open."
+        },
+        {
+          "name": "children",
+          "params": [
+            "children: impl IntoIterator<Item = TreeNode>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the nodes inside this one."
+        },
+        {
+          "name": "has_children",
+          "params": [
+            "has_children: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Makes the node a branch even while it has no `children`, for children that are loaded when it opens."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "TreeToggle": {
+      "docs": "What the user asked for with an arrow, a key or a double click on a branch.",
+      "methods": [],
+      "members": [
+        {
+          "name": "id",
+          "type": "SharedString",
+          "docs": "Id of the branch."
+        },
+        {
+          "name": "open",
+          "type": "bool",
+          "docs": "Whether it should be open now."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Tree": {
+      "docs": "Hierarchy of nodes that open and close, such as files in folders.\n\nIt is controlled: the caller keeps which branches are `open` and which node is `selected`, and updates them in `on_toggle` and `on_change`.\n\nIt is one stop for Tab. Up, Down, Home, End, Page Up and Page Down select a node. Right opens a branch and then goes to its first child. Left closes it and then goes to the parent. Typing goes to the next node whose label starts with the text. Enter or a double click activate a node, which also opens or closes a branch. A click on the arrow only opens or closes.\n\nThe tree scrolls to the selected node when the selection changes. A node inside a closed branch cannot be shown, so open its ancestors too. While it is hidden, the keys start from the closest ancestor on screen.\n\nOnly the rows on screen are drawn, and they all have the same height. Give the tree a height with the `Styled` methods, for example `.h(px(280.))` or `.flex_1()`. Without one it is as tall as all its open rows.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty tree. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "nodes",
+          "params": [
+            "nodes: impl Into<Rc<[TreeNode]>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the nodes of the first level. For a large tree, keep an `Rc<[TreeNode]>` and pass a clone of it, so that the nodes are not rebuilt on every render."
+        },
+        {
+          "name": "open",
+          "params": [
+            "open: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the ids of the open branches. All others are closed."
+        },
+        {
+          "name": "selected",
+          "params": [
+            "selected: Option<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the id of the selected node."
+        },
+        {
+          "name": "on_toggle",
+          "params": [
+            "handler: impl Fn(&TreeToggle, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user opens or closes a branch."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&SharedString, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the id of the node the user selected."
+        },
+        {
+          "name": "on_activate",
+          "params": [
+            "handler: impl Fn(&SharedString, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the id of the node the user activated, with Enter or a double click."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "VirtualListHandle": {
+      "docs": "Lets the caller scroll a `VirtualList`.\n\nKeep it in your view, pass it to `VirtualList::scroll_handle` on every render and call `scroll_to`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a handle for one list."
+        },
+        {
+          "name": "scroll_to",
+          "params": [
+            "index: usize",
+            "window: &mut Window"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Shows the row at `index`. A row that is out of view goes to the middle, and one that is already visible stays where it is."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "VirtualList": {
+      "docs": "List that only draws the rows on screen, for thousands of rows of the same height.\n\nEvery row is as tall as the first one. Give the list a height with the `Styled` methods, for example `.h(px(280.))`, `.max_h(px(280.))` or `.flex_1()`. Without one it is as tall as all its rows, and draws all of them.\n\nWith `on_change` it is a list box, controlled like `Select`: the caller keeps the index of the selected row. It is one stop for Tab. Up, Down, Home, End, Page Up and Page Down select a row and scroll to it, Enter or a double click activate it. Without `on_change` it is a plain list that only scrolls, with the same keys.\n\nScreen readers do not get text from the content of a row, so name each one with `row_label`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>",
+            "count: usize",
+            "render_row: impl Fn(usize, &mut Window, &mut App) -> R + 'static"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a list of `count` rows. `render_row` builds the content of the row at an index, only when it is needed. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "row_label",
+          "params": [
+            "label: impl Fn(usize, &App) -> T + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Name that screen readers announce for the row at an index."
+        },
+        {
+          "name": "selected",
+          "params": [
+            "selected: Option<usize>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the index of the selected row. An index past the last row selects nothing."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Makes the rows selectable. Called with the index of the row the user selected."
+        },
+        {
+          "name": "on_activate",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the row the user opened, with Enter on the selected row or a double click. Only a list with `on_change` has it."
+        },
+        {
+          "name": "scroll_handle",
+          "params": [
+            "handle: &VirtualListHandle"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the caller scroll the list."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "WindowFrame": {
+      "docs": "Frame of a window that draws its own `TitleBar` on Linux, where the desktop then leaves out the corners, the border, the shadow and the edges that resize. The corners are square and the edges are plain where the window touches the screen or another window.\n\nWrap the root of the window with it on every system. Where the system draws the frame, as macOS and Windows do, it only shows its content.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "mut root: E"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Frames the root element of the window, usually `app_root`. The frame gives it its size, corners, border and shadow."
+        },
+        {
+          "name": "corner_radii",
+          "params": [
+            "window: &Window",
+            "cx: &App"
+          ],
+          "returns": "Corners<Pixels>",
+          "associated": true,
+          "docs": "Radius of each corner of the window. GPUI does not cut the content at round corners, so an element with a background that reaches one has to round it too."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
       "kind": "struct"
     },
     "ThemeMode": {

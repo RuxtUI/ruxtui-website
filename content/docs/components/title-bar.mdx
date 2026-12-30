@@ -1,0 +1,62 @@
+---
+title: Title Bar
+description: The top of a window, drawn by the application.
+---
+
+<Example id="title_bar/content" title="Title bar" tall />
+
+## Usage
+
+```rust
+TitleBar::new("title-bar")
+    .icon(Icon::new(IconName::Command))
+    .title("Acme")
+    .trailing(
+        Button::icon_only("settings", "Settings", IconName::Settings)
+            .variant(ButtonVariant::Ghost)
+            .size(tokens::ControlSize::Sm),
+    );
+```
+
+Put the bar at the top of a window that has no title bar of its own. `TitleBar::window_options` returns the options for it:
+
+```rust
+let options = WindowOptions {
+    window_min_size: Some(size(px(480.), px(320.))),
+    ..TitleBar::window_options("Acme")
+};
+```
+
+On Linux the window also loses its border, its shadow and the edges that resize it. [Window Frame](/docs/components/window-frame) draws them, so wrap the root of the window with it.
+
+The icon, the title and the empty parts of the bar move the window. What you add with `child`, `center` and `trailing` does not, so add each control on its own to leave space to drag between them.
+
+## Systems
+
+|                | Windows               | macOS                                      | Linux                                                | Browser |
+| -------------- | --------------------- | ------------------------------------------ | ---------------------------------------------------- | ------- |
+| Window buttons | Drawn by the bar      | Drawn by the system, the bar leaves room   | Drawn by the bar, on the sides chosen in the desktop | None    |
+| Double click   | Maximizes or restores | What the user chose in the system settings | Maximizes or restores                                | Nothing |
+| Right click    | Window menu           | Nothing                                    | Window menu, if the desktop has one                  | Nothing |
+
+On Linux the desktop can keep drawing its own title bar. The window buttons are then left out. In full screen they are left out on Windows and Linux, so offer another way to leave it.
+
+The window buttons are not a stop for Tab. The window menu of the system, such as Alt+Space on Windows, does the same with the keyboard.
+
+A dialog covers the whole window, including the bar and its buttons.
+
+## Closing
+
+To ask before the window closes, use `Window::on_window_should_close`. GPUI does not call it when an application closes its own window, which is what the close button does on Linux. Handle that one with `on_close`:
+
+```rust
+TitleBar::new("title-bar")
+    .title("Acme")
+    .on_close(|window, _cx| window.remove_window());
+```
+
+## API
+
+### TitleBar
+
+<ApiTable name="TitleBar" />

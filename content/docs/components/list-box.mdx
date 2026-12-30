@@ -1,0 +1,72 @@
+---
+title: List Box
+description: List of items to select from, always on screen, with sections and search.
+---
+
+<Example id="list_box/folders" title="Mail folders with sections" tall />
+
+## Usage
+
+```rust
+ListBox::new("folders", "Mail folders")
+    .item(ListBoxItem::new("inbox", "Inbox").icon(IconName::Inbox))
+    .item(ListBoxItem::new("sent", "Sent").icon(IconName::Send))
+    .selected(Some("inbox"))
+    .on_change(|value, _window, _cx| println!("{value}"));
+```
+
+The caller keeps the value of the selected item and updates it in `on_change`. Each value must be unique in the list. Give the list a height, such as `.h(px(240.))`, or it is as tall as its items.
+
+`group` starts a section with a heading, which goes on until the next one.
+
+```rust
+ListBox::new("settings", "Settings")
+    .group("Account")
+    .item(ListBoxItem::new("profile", "Profile").description("Name and picture"))
+    .group("Application")
+    .item(ListBoxItem::new("theme", "Appearance").trailing("Dark"))
+    .on_activate(|value, _window, _cx| println!("open {value}"));
+```
+
+The list is one stop for Tab. Up, Down, Home, End, Page Up and Page Down move through it and select, skipping disabled items. Enter or a double click call `on_activate`. Typing goes to the item whose title starts with the text.
+
+`trailing` content is only for display. Do not put controls in it, and keep what a screen reader has to announce in the title or the description.
+
+### Which list to use
+
+- ListBox: a list that stays on screen, of up to a few hundred items.
+- [VirtualList](/docs/components/virtual-list): thousands of rows of the same height.
+- [Command](/docs/components/command): actions to search and run, not a value to keep.
+- [Combobox](/docs/components/combobox): a field in a form, with the list behind it.
+
+ListBox builds and lays out every item on every frame, so its cost grows with the number of items.
+
+## Examples
+
+### Search and several selections
+
+`searchable` adds a field that filters the items by title, ignoring case and the accents of Latin letters. Focus stays in the field: the arrows, Home and End move through the list, and Escape clears the text.
+
+`selected_many` and `on_change_many` select several items. The arrows only move, and Space, a click or Enter add and remove an item. When the list has `on_activate`, Enter and a double click activate instead. Space types a space while there is a search field. There is no range selection with Shift.
+
+<Example id="list_box/contacts" title="Contacts with search" tall />
+
+### Loading and empty
+
+`loading(true)` shows a spinner in place of the items. `empty` replaces the message shown when there is no item to show.
+
+```rust
+ListBox::new("results", "Results")
+    .loading(true)
+    .empty("No contacts yet.");
+```
+
+## API
+
+### ListBox
+
+<ApiTable name="ListBox" />
+
+### ListBoxItem
+
+<ApiTable name="ListBoxItem" />
