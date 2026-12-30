@@ -70,7 +70,7 @@ test('scrolls the page with the pointer over a preview', async ({ page }) => {
 for (const path of [
   '/',
   '/docs/installation',
-  '/docs/comparison',
+  '/docs/faq',
   '/docs/components',
   '/docs/components/icon',
   button,
@@ -82,6 +82,11 @@ for (const path of [
     expect(await overflow()).toBeLessThanOrEqual(0);
   });
 }
+
+test('sends the removed comparison page to the questions', async ({ page }) => {
+  await page.goto('/docs/comparison');
+  await expect(page).toHaveURL(/\/docs\/faq$/);
+});
 
 test('runs the components of the home page', async ({ page }) => {
   await page.goto('/');

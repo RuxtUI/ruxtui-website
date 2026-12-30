@@ -5,6 +5,9 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  async redirects() {
+    return [{ source: '/docs/comparison', destination: '/docs/faq', permanent: true }];
+  },
   async rewrites() {
     return [
       { source: '/docs.md', destination: '/llms.mdx/docs.md' },

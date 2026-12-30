@@ -290,10 +290,6 @@ export default async function HomePage() {
             </ul>
           </div>
         </div>
-        <Link href={`${docsRoute}/comparison`} className={`${TEXT_LINK} mt-6`}>
-          Compare RuxtUI with GPUI Kit, shadcn/ui and Rust/UI
-          <ArrowRight aria-hidden className="size-4" />
-        </Link>
       </HomeSection>
 
       <HomeSection
