@@ -8,6 +8,7 @@ import theme from '@/generated/theme.json';
 import release from '@/data/release.json';
 import { apiRows, exampleIds, getApi, getExample } from '@/lib/core';
 import { expandComponents } from '@/lib/markdown';
+import { SCREENS } from '@/lib/screens';
 import { searchContents } from '@/lib/search';
 
 const root = 'content/docs';
@@ -18,7 +19,8 @@ const all = pages.map(({ text }) => text).join('\n');
 const used = (pattern: RegExp) => [...all.matchAll(pattern)].map(([, value]) => value);
 
 test('shows every example exactly once', () => {
-  expect(used(/<Example id="([^"]+)"/g).sort()).toEqual([...exampleIds].sort());
+  const screens = SCREENS.map(({ example }) => example);
+  expect([...used(/<Example id="([^"]+)"/g), ...screens].sort()).toEqual([...exampleIds].sort());
 });
 
 test('documents every component of the library', () => {

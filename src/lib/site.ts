@@ -10,6 +10,7 @@ export const docsRoute = '/docs';
 export const componentsRoute = `${docsRoute}/components`;
 export const faqRoute = `${docsRoute}/faq`;
 export const changelogRoute = `${docsRoute}/changelog`;
+export const examplesRoute = '/examples';
 export const feedRoute = '/changelog.xml';
 export const installCommand = 'cargo add ruxtui';
 export const dependencyCommand = `${installCommand} gpui@${release.gpui} gpui_platform@${release.gpui}`;
@@ -25,7 +26,7 @@ export const licenseUrl = `${coreUrl}/blob/main/LICENSE`;
 export const mainLinks = [
   { text: 'Docs', url: docsRoute },
   { text: 'Components', url: componentsRoute },
-  { text: 'Theming', url: `${docsRoute}/theming` },
+  { text: 'Examples', url: examplesRoute },
   { text: 'FAQ', url: faqRoute },
 ];
 
