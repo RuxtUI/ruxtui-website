@@ -11,12 +11,34 @@ import {
   componentsRoute,
   coreUrl,
   crateUrl,
+  dependencyCommand,
   docsRoute,
   installCommand,
   licenseUrl,
   summary,
 } from './site';
 import { source, type DocsPage } from './source';
+
+/** What an assistant needs to know to write code that compiles. */
+async function usageRules(): Promise<string> {
+  const installation = await source.getPage(['installation'])!.data.getText('processed');
+  const program = installation.match(/^```rust[^\n]*\n([\s\S]*?)^```$/m)![1];
+  return `## Rules for writing code
+
+- Add the crates with \`${dependencyCommand}\`. RuxtUI and the application must use the same version of GPUI.
+- Call \`ruxtui::init(cx)\` once, before the first window. It registers the font, the keyboard shortcuts and the theme.
+- Build the root of each window from \`app_root(cx)\`. It sets the background, text color and font that components inherit.
+- Components are builders, made again on every render. The view owns their state: pass the current value, change it in the callback and call \`cx.notify()\`.
+- Input, Textarea and NumberInput keep their own text. Create each one once with \`cx.new\`, store the \`Entity\` in the view and add a clone of it on render.
+- Style with the methods of the GPUI \`Styled\` trait. There is no HTML, CSS or Tailwind.
+- Components marked "Not in ${release.version}" need the development version: \`ruxtui = { git = "${coreUrl}", branch = "develop" }\`.
+- Do not guess a method. Every component page below ends with its full API.
+
+A complete program:
+
+\`\`\`rust
+${program}\`\`\``;
+}
 
 const link = (title: string, url: string, description: string) =>
   `- [${title}](${url}): ${description}`;
@@ -53,8 +75,12 @@ export async function llmsIndex(): Promise<string> {
 - Latest version on crates.io: ${release.version} (${release.date}). The API can still change.
 - Needs GPUI ${release.gpui} and Rust ${release.rust} or later.
 - Tested on Windows and in the browser through WebAssembly. Not yet checked by hand on macOS and Linux.
+- Crate: ${crateUrl}
+- Everything below in one file: ${absoluteUrl('/llms-full.txt')}
 - License: MIT
 - Independent project. It is not part of shadcn/ui, GPUI or Zed.
+
+${await usageRules()}
 
 ## Documentation
 
@@ -102,7 +128,7 @@ export async function pageMarkdown(page: DocsPage): Promise<string> {
 
 export async function llmsFull(): Promise<string> {
   const pages = await Promise.all(orderedPages().map(pageMarkdown));
-  return `# ${appName} documentation\n\n> ${summary}\n\n${pages.join('\n---\n\n')}`;
+  return `# ${appName} documentation\n\n> ${summary}\n\n${await usageRules()}\n\n---\n\n${pages.join('\n---\n\n')}`;
 }
 
 /** The page behind a path such as `docs/components/button.md`. */
