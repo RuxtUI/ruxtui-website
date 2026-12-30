@@ -112,7 +112,7 @@ test('keeps the run button readable over a demo of the other theme', async ({ pa
 test('switches the example beside its code', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: 'Dialog' }).click();
-  await expect(page.getByRole('tabpanel')).toContainText('Dialog::new');
+  await expect(page.getByRole('tabpanel', { name: 'Dialog' })).toContainText('Dialog::new');
 });
 
 test('scrolls the sidebar to the open page', async ({ page }) => {
