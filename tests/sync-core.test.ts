@@ -30,6 +30,10 @@ beforeEach(async () => {
     path.join(library, 'components/icon/lucide.rs'),
     '    Check "check" r#"<path />"#;\n',
   );
+  await write(
+    path.join(library, 'components/calendar/date.rs'),
+    '/// Day.\npub struct Date(civil::Date);\n',
+  );
   await write(path.join(examples, 'mod.rs'), '');
   await write(
     path.join(examples, 'button/sizes.rs'),
@@ -54,6 +58,7 @@ test('writes examples without tests, the API and a version', async () => {
   expect(await generated('icons.json')).toEqual([
     { constant: 'Check', name: 'check', shapes: '<path />' },
   ]);
+  expect(Object.keys((await generated('api.json')).items)).toEqual(['Date', 'Theme']);
   const { version } = await generated('showcase.json');
   expect(version).toMatch(/^[0-9a-f]{12}$/);
 

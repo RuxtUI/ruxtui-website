@@ -82,7 +82,7 @@ export async function buildShowcase(core, output, { execute = run, env = process
 export async function readApi(core) {
   const source = path.join(core, 'crates', 'ruxtui', 'src');
   const components = path.join(source, 'components');
-  const files = (await readdir(components))
+  const files = (await readdir(components, { recursive: true }))
     .filter((file) => file.endsWith('.rs'))
     .sort()
     .map((file) => path.join(components, file));
