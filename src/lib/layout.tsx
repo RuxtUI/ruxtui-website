@@ -1,9 +1,10 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 
-import { appName, docsRoute } from './site';
+import { appName, coreUrl, docsRoute } from './site';
 import { Logo } from '@/components/logo';
 
 export const baseOptions: BaseLayoutProps = {
+  githubUrl: coreUrl,
   nav: {
     title: (
       <>

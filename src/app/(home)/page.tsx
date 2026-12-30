@@ -1,6 +1,7 @@
 import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
 import Link from 'next/link';
 
+import { Facts } from '@/components/facts';
 import { Hero } from '@/components/hero';
 import { Preview } from '@/components/preview';
 import { docsRoute, tagline } from '@/lib/site';
@@ -32,6 +33,7 @@ export default function HomePage() {
             View components
           </Link>
         </div>
+        <Facts />
       </div>
       <section aria-labelledby="wall" className="mt-20">
         <h2 id="wall" className="mb-6 text-center text-sm text-fd-muted-foreground">

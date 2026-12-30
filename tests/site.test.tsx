@@ -2,13 +2,16 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test, vi } from 'vitest';
 
-import { ApiTable, IconList } from '@/components/api-table';
+import { ApiTable } from '@/components/api-table';
 import { Example } from '@/components/example';
+import { Facts } from '@/components/facts';
+import { Footer } from '@/components/footer';
 import { Hero } from '@/components/hero';
 import { getMDXComponents } from '@/components/mdx';
 import { baseOptions } from '@/lib/layout';
 import OpenGraphImage from '@/app/opengraph-image';
 import NotFound from '@/app/not-found';
+import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import { GET as search } from '@/app/api/search/route';
 import { GET as full } from '@/app/llms-full.txt/route';
@@ -27,10 +30,9 @@ vi.mock('next/navigation', async (original) => ({
   },
 }));
 
-test('renders API tables, icons and the 404 page', () => {
+test('renders API tables and the 404 page', () => {
   const table = renderToStaticMarkup(<ApiTable name="Badge" />);
   expect(table).toContain('.variant(variant: BadgeVariant)');
-  expect(renderToStaticMarkup(<IconList />)).toContain('<code>Check</code>');
   expect(renderToStaticMarkup(<NotFound />)).toContain('href="/docs"');
   expect(getMDXComponents().Example).toBe(Example);
 });
@@ -99,4 +101,18 @@ test('finds the public address of the site', () => {
   expect(resolveSiteUrl({ ...vercel, NEXT_PUBLIC_SITE_URL: 'https://ruxtui.dev' })).toBe(
     'https://ruxtui.dev',
   );
+});
+
+test('links to the project from the home page', () => {
+  const facts = renderToStaticMarkup(<Facts />);
+  expect(facts).toContain('href="https://github.com/RuxtUI/ruxtui-core"');
+  expect(facts).toContain('Windows, WebAssembly');
+  const footer = renderToStaticMarkup(<Footer />);
+  for (const place of ['crates.io/crates/ruxtui', 'docs.rs/ruxtui', 'CONTRIBUTING.md', 'LICENSE']) {
+    expect(footer).toContain(place);
+  }
+});
+
+test('points robots to the sitemap', () => {
+  expect(robots().sitemap).toBe('http://localhost:3000/sitemap.xml');
 });
