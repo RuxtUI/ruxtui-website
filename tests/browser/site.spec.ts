@@ -7,6 +7,7 @@ const ready = (page: Page) =>
 test('goes from the home page to a component', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('GPUI');
+  await expect(page.locator('main')).toHaveCount(1);
   const artwork = page.getByRole('img', { name: /mascot/ }).filter({ visible: true });
   await expect(artwork).toHaveCount(1);
   await artwork.scrollIntoViewIfNeeded();

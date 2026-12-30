@@ -97,7 +97,7 @@ export default async function HomePage() {
   const featured = FEATURED.flatMap((slug) => components.filter((entry) => entry.slug === slug));
 
   return (
-    <main className="flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col">
       <JsonLd data={siteGraph()} />
 
       <div className="mx-auto flex w-full max-w-6xl flex-col px-4 pt-14 pb-16 sm:pt-20 sm:pb-24">
@@ -344,6 +344,6 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
