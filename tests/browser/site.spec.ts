@@ -41,9 +41,33 @@ test('runs a preview that follows the theme without taking focus', async ({ page
 
   const preview = page.frameLocator('iframe').first();
   await expect(preview.locator('canvas')).toBeVisible();
-  await page.locator('[data-theme-toggle]:visible').first().click();
+  await page
+    .getByRole('button', { name: 'Switch to dark theme' })
+    .filter({ visible: true })
+    .click();
   await expect(page.locator('html')).toHaveClass(/dark/);
   await expect(preview.locator('html')).toHaveClass(/dark/);
+});
+
+test('follows the theme of the system, also after another choice', async ({ page }) => {
+  const html = page.locator('html');
+  const pick = (name: string) =>
+    page.getByRole('button', { name }).filter({ visible: true }).click();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expect(html).toHaveClass(/dark/);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).not.toHaveClass(/dark/);
+
+  await pick('Switch to dark theme');
+  await expect(html).toHaveClass(/dark/);
+  await page.reload();
+  await expect(html).toHaveClass(/dark/);
+
+  await pick('Switch to light theme');
+  await expect(html).not.toHaveClass(/dark/);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(html).toHaveClass(/dark/);
 });
 
 test('lets the keyboard into a preview and out again', async ({ page }) => {

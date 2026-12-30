@@ -3,9 +3,11 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { appName, componentsRoute, coreUrl, docsRoute, faqRoute, mainLinks } from './site';
 import { Logo } from '@/components/logo';
 import { SiteLinks } from '@/components/site-links';
+import { ThemeSwitch } from '@/components/theme-switch';
 
 export const baseOptions = {
   githubUrl: coreUrl,
+  slots: { themeSwitch: ThemeSwitch },
   nav: {
     title: (
       <>
