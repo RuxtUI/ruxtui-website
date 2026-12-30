@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PRELUDE = `use gpui::{prelude::*, *};
-use ruxtui::{tokens::{text, weight, space, ControlSize, TextToken as _}, InputEvent, *};
+use ruxtui::{tokens::{text, weight, space, ControlSize, TextToken as _}, *};
 `;
 
 /** Rust code blocks of an MDX page. */

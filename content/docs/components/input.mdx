@@ -19,8 +19,8 @@ impl Profile {
     fn new(cx: &mut Context<Self>) -> Self {
         let name = cx.new(|cx| Input::new("Name", cx).placeholder("Your name"));
         let subscription = cx.subscribe(&name, |_, _, event, _| match event {
-            InputEvent::Change(value) => println!("changed to {value}"),
-            InputEvent::Submit => println!("submitted"),
+            InputChange::Change(value) => println!("changed to {value}"),
+            InputChange::Submit => println!("submitted"),
         });
         Self {
             name,
@@ -35,8 +35,6 @@ impl Render for Profile {
     }
 }
 ```
-
-GPUI has a trait that is also called `InputEvent`. If you import everything from both crates, add `use ruxtui::InputEvent;`.
 
 The subscription stops when it is dropped, so keep it in the view too. The label passed to `new` is announced by screen readers, but not drawn.
 
@@ -75,6 +73,6 @@ email.update(cx, |email, cx| email.set_invalid(true, cx));
 
 <ApiTable name="Input" />
 
-### InputEvent
+### InputChange
 
-<ApiTable name="InputEvent" />
+<ApiTable name="InputChange" />

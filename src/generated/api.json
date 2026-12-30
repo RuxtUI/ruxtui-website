@@ -434,7 +434,7 @@
       "children": false,
       "kind": "struct"
     },
-    "InputEvent": {
+    "InputChange": {
       "docs": "Events emitted by an `Input`. Listen with `cx.subscribe`.",
       "methods": [],
       "members": [
@@ -526,7 +526,7 @@
           ],
           "returns": null,
           "associated": false,
-          "docs": "Replaces the text from code. Does not emit `InputEvent::Change`."
+          "docs": "Replaces the text from code. Does not emit `InputChange::Change`."
         },
         {
           "name": "set_disabled",
