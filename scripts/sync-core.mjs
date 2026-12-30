@@ -82,7 +82,7 @@ export async function buildShowcase(core, output, { execute = run, env = process
 export async function readApi(core) {
   const source = path.join(core, 'crates', 'ruxtui', 'src');
   const components = path.join(source, 'components');
-  const files = (await readdir(components))
+  const files = (await readdir(components, { recursive: true }))
     .filter((file) => file.endsWith('.rs'))
     .sort()
     .map((file) => path.join(components, file));
@@ -96,6 +96,21 @@ export async function readApi(core) {
 async function readIcons(core) {
   const file = path.join('crates', 'ruxtui', 'src', 'components', 'icon', 'lucide.rs');
   return parseIcons(await readFile(path.join(core, file), 'utf8'));
+}
+
+/** The changelog of the library as a page of the docs. */
+export function changelogPage(changelog) {
+  const text = changelog.replace(/\r\n/g, '\n');
+  const releases = text
+    .slice(text.indexOf('\n## ') + 1)
+    .replace(/^## Unreleased$/m, '## Next version');
+  return `---
+title: Changelog
+seoTitle: RuxtUI changelog
+description: What each version of RuxtUI adds, changes and fixes, and what comes in the next one.
+---
+
+${releases}`;
 }
 
 async function showcaseVersion(directory) {
@@ -130,6 +145,10 @@ export async function sync({ core, site, skipBuild = false, build = buildShowcas
   for (const [name, value] of Object.entries(data)) {
     await writeFile(path.join(generated, `${name}.json`), `${JSON.stringify(value, null, 2)}\n`);
   }
+  const changelog = await readFile(path.join(core, 'CHANGELOG.md'), 'utf8');
+  const docs = path.join(site, 'content', 'docs');
+  await mkdir(docs, { recursive: true });
+  await writeFile(path.join(docs, 'changelog.md'), changelogPage(changelog));
   return data;
 }
 

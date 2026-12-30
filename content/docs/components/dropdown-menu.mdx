@@ -1,0 +1,91 @@
+---
+title: Dropdown Menu
+description: Menu of actions that opens from a button.
+---
+
+<Example id="dropdown_menu/actions" title="Dropdown menu" tall />
+
+## Usage
+
+Give the menu its button and its items.
+
+```rust
+DropdownMenu::new("file", Button::new("file-button", "File")).menu(
+    MenuList::new()
+        .item(
+            MenuEntry::new("Rename")
+                .icon(IconName::Pencil)
+                .shortcut("f2")
+                .on_click(|_, _window, _cx| println!("renamed")),
+        )
+        .separator()
+        .item(MenuEntry::new("Delete").destructive(true)),
+);
+```
+
+The menu replaces the `on_click` of the button and keeps by itself whether it is open. Screen readers use the button's label as the name of the menu.
+
+`shortcut` only shows the keys, with the names of the user's system. The application binds the action.
+
+`on_click` runs after the menu closes, with focus back on the button. A dialog that it opens gives focus back to the same button.
+
+## Keyboard
+
+- Enter, Space and Down open the menu on its first item, and Up on its last one.
+- The arrows, Home and End move. Down and Up go around, and disabled items are skipped.
+- The first letters of a name go to that item.
+- Enter and Space choose. Space leaves the menu open on a checkbox or a radio item.
+- Right opens a submenu. Left and Escape go back one menu, and Escape closes the first one.
+- Tab closes every menu and moves to the next control.
+
+## Examples
+
+### Checkboxes and radio items
+
+The caller keeps the values and changes them in `on_click`. `group` starts a group with a heading, which goes on until the next group or separator.
+
+<Example id="dropdown_menu/checkable" title="Menu with checkboxes and radio items" tall />
+
+### Submenus
+
+`MenuEntry::submenu` takes another list, which can have submenus too. With the mouse, it opens after a short pause on the item, or at once on a click.
+
+```rust
+MenuList::new().item(MenuEntry::submenu(
+    "Move to",
+    MenuList::new().items(["Drafts", "Reports"].map(MenuEntry::new)),
+));
+```
+
+### Items that depend on something
+
+`items` also takes an `Option`, which adds one item or none.
+
+```rust
+let can_delete = true;
+MenuList::new()
+    .item(MenuEntry::new("Rename"))
+    .items(can_delete.then(|| MenuEntry::new("Delete").destructive(true)));
+```
+
+## API
+
+### DropdownMenu
+
+<ApiTable name="DropdownMenu" />
+
+### MenuList
+
+<ApiTable name="MenuList" />
+
+### MenuEntry
+
+<ApiTable name="MenuEntry" />
+
+### Side
+
+<ApiTable name="Side" />
+
+### Align
+
+<ApiTable name="Align" />

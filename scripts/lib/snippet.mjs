@@ -1,5 +1,7 @@
 const OPEN = '([{';
 const CLOSE = ')]}';
+/** A line of text about the state, such as the last action. */
+const TEXT = /^self\.\w+\s*\.map\(\|\w+\| format!/;
 const LAYOUT = /^(div|centered)\(\)/;
 
 /** Index after the bracket that closes the one at `start`. Skips strings. */
@@ -112,9 +114,11 @@ export function snippet(source) {
   const { result, statements } = readBody(source, source.indexOf('-> impl IntoElement', render));
   const elements = unwrap(result);
   const components = elements.filter(
-    (code) => /^(\w+(::|\()|[A-Z])/.test(code) || /\.map\(/.test(code),
+    (code) => /^(\w+(::|\()|[A-Z])/.test(code) || (/\.map\(/.test(code) && !TEXT.test(code)),
   );
-  const parts = keepUsed(statements, [...new Set(components)]);
+  // Without components in the layout, they are in the variables that it shows.
+  const shown = components.length > 0 ? components : elements.filter((code) => /^\w+$/.test(code));
+  const parts = keepUsed(statements, [...new Set(shown)]).filter((part) => !/^\w+$/.test(part));
 
   // A view that keeps its component, such as an input, creates it in `new`.
   const create = source.search(/pub fn new\(cx/);

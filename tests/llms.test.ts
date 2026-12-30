@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 import { expect, test } from 'vitest';
 
 import { GET as full } from '@/app/llms-full.txt/route';
@@ -5,6 +7,7 @@ import * as markdown from '@/app/llms.mdx/[...path]/route';
 import { GET as index } from '@/app/llms.txt/route';
 import { listComponents } from '@/lib/components';
 import { plainText, portableMarkdown } from '@/lib/markdown';
+import { dependencyCommand } from '@/lib/site';
 import { source } from '@/lib/source';
 
 const open = (...path: string[]) =>
@@ -16,17 +19,27 @@ test('describes the project and links every page in llms.txt', async () => {
   const text = await response.text();
   expect(text).toMatch(/^# RuxtUI\n\n> /);
   expect(text).toContain('Not yet checked by hand on macOS and Linux');
+  expect(text).toContain('Everything below in one file: http://localhost:3000/llms-full.txt');
   for (const { url } of source.getPages()) {
     expect(text).toContain(`(http://localhost:3000${url}.md)`);
   }
 });
+
+test('starts with the rules for writing code and a complete program', async () => {
+  for (const { GET } of [{ GET: index }, { GET: full }]) {
+    const [rules] = (await (await GET()).text()).split('\n## Documentation');
+    expect(rules).toContain('ruxtui::init(cx)');
+    expect(rules).toMatch(/```rust\nuse gpui[\s\S]*fn main\(\)[\s\S]*\n```/);
+  }
+  expect(readFileSync('content/docs/installation.mdx', 'utf8')).toContain(dependencyCommand);
+}, 20_000);
 
 test('puts the complete documentation in one file', async () => {
   const text = await (await full()).text();
   for (const { title } of await listComponents()) {
     expect(text).toContain(`# ${title} component for GPUI`);
   }
-});
+}, 20_000);
 
 test('has a Markdown version of every page that points to the original', async () => {
   const params = markdown.generateStaticParams();

@@ -1,0 +1,40 @@
+---
+title: Rating
+description: A score shown as stars.
+---
+
+<Example id="rating/interaction" title="Rating" />
+
+## Usage
+
+```rust
+Rating::new("score", "Your score")
+    .value(4.)
+    .on_change(|value, _window, _cx| println!("{value}"));
+```
+
+The caller keeps the value and updates it in `on_change`, which receives whole stars. A value of 0 means that there is no score yet.
+
+There are five stars by default. Set another number with `count`.
+
+The pointer previews the score before a click. Tab stops once, at the selected star. The arrows, Home and End move through the stars and select them: Right and Down add a star, Left and Up remove one. Screen readers announce a radio group with one option per star, such as "4 stars".
+
+## Examples
+
+### Read only
+
+Without `on_change` the rating only shows a score, and a fraction fills part of a star. Screen readers announce it as a picture, such as "Comfort: 4.5 of 5 stars". The sizes are 16px, 20px and 24px.
+
+<Example id="rating/read_only" title="Read only ratings" />
+
+### Disabled
+
+A disabled rating takes neither focus nor clicks.
+
+<Example id="rating/disabled" title="Disabled rating" />
+
+## API
+
+### Rating
+
+<ApiTable name="Rating" />

@@ -7,6 +7,7 @@ const ready = (page: Page) =>
 test('goes from the home page to a component', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('GPUI');
+  await expect(page.locator('main')).toHaveCount(1);
   const artwork = page.getByRole('img', { name: /mascot/ }).filter({ visible: true });
   await expect(artwork).toHaveCount(1);
   await artwork.scrollIntoViewIfNeeded();
@@ -91,17 +92,34 @@ test('runs the components of the home page', async ({ page }) => {
 test('loads no module on a phone until someone asks', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const run = page.getByRole('button', { name: 'Run Card with a form' }).first();
+  const run = page.getByRole('button', { name: /Run live preview.*Card with a form/ }).first();
   await expect(run).toBeVisible();
   await expect(page.locator('iframe')).toHaveCount(0);
   await run.click();
   await expect(ready(page)).toBeAttached({ timeout: 30_000 });
 });
 
+test('keeps the run button readable over a demo of the other theme', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const run = page.getByRole('button', { name: 'Run live preview of Form preview' });
+  await page.getByText('Theme of this component').scrollIntoViewIfNeeded();
+  await expect(run).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(run).toHaveCSS('color', 'rgb(10, 10, 10)');
+});
+
 test('switches the example beside its code', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: 'Dialog' }).click();
-  await expect(page.getByRole('tabpanel')).toContainText('Dialog::new');
+  await expect(page.getByRole('tabpanel', { name: 'Dialog' })).toContainText('Dialog::new');
+});
+
+test('scrolls the sidebar to the open page', async ({ page }) => {
+  await page.goto('/docs/components/tooltip');
+  const active = page.locator('#nd-sidebar a[data-active="true"]');
+  await expect(active).toHaveText('Tooltip');
+  await expect(active).toBeInViewport();
 });
 
 test('answers unknown pages with a way back', async ({ page }) => {

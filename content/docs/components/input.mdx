@@ -38,7 +38,7 @@ impl Render for Profile {
 
 The subscription stops when it is dropped, so keep it in the view too. The label passed to `new` is announced by screen readers, but not drawn.
 
-The field supports mouse selection, the clipboard, moving by word and input methods for accents and other scripts. There is no undo yet.
+The field supports mouse selection, the clipboard, undo and redo, moving by word and input methods for accents and other scripts. `set_value` clears the undo history. For more than one line, use [Textarea](/docs/components/textarea).
 
 ## Examples
 

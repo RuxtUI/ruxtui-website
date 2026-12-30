@@ -1,0 +1,59 @@
+---
+title: Stepper
+description: Shows the steps of a process and how far the user is.
+---
+
+<Example id="stepper/checkout" title="Checkout steps" tall />
+
+## Usage
+
+```rust
+Stepper::new("checkout", "Checkout")
+    .steps([
+        Step::new("Address"),
+        Step::new("Payment").description("Card or bank transfer"),
+        Step::new("Review"),
+    ])
+    .current(1)
+    .on_change(|index, _window, _cx| println!("{index}"));
+```
+
+The caller keeps the index of the current step and updates it in `on_change`. The steps before it are done and the ones after it are upcoming. When `current` is the number of steps, all of them are done.
+
+Each step is a button: Tab reaches it, and Enter or Space chooses it. Without `on_change`, the stepper only shows progress and takes no focus.
+
+Screen readers get the title, the position, the number of steps and the state of each one, such as "Payment, current step, has an error".
+
+To move between panels that do not follow an order, use [Tabs](/docs/components/tabs).
+
+## Examples
+
+### Vertical
+
+A column suits long descriptions and narrow spaces. `invalid` marks a step that has something to fix with a cross.
+
+<Example id="stepper/vertical" title="Vertical stepper" tall />
+
+### Steps in order
+
+Disable the steps the user cannot choose yet. They look the same, but take neither focus nor clicks.
+
+```rust
+let current = 1;
+let steps = ["Address", "Payment", "Review"].into_iter().enumerate();
+
+Stepper::new("checkout", "Checkout")
+    .steps(steps.map(|(index, title)| Step::new(title).disabled(index > current)))
+    .current(current)
+    .on_change(|index, _window, _cx| println!("{index}"));
+```
+
+## API
+
+### Stepper
+
+<ApiTable name="Stepper" />
+
+### Step
+
+<ApiTable name="Step" />

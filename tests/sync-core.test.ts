@@ -5,7 +5,13 @@ import path from 'node:path';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { asModule, moduleName, rustBlocks } from '../scripts/check-samples.mjs';
-import { assertBindgen, buildShowcase, lockedVersion, sync } from '../scripts/sync-core.mjs';
+import {
+  assertBindgen,
+  buildShowcase,
+  changelogPage,
+  lockedVersion,
+  sync,
+} from '../scripts/sync-core.mjs';
 
 let root: string;
 let core: string;
@@ -23,12 +29,17 @@ beforeEach(async () => {
   const library = path.join(core, 'crates/ruxtui/src');
   const examples = path.join(core, 'apps/showcase/src/examples');
   await write(path.join(core, 'Cargo.toml'), '');
+  await write(path.join(core, 'CHANGELOG.md'), '# Changelog\n\n## 0.1.0 - 2026-12-29\n');
   await write(path.join(core, 'Cargo.lock'), 'name = "wasm-bindgen"\nversion = "0.2.1"\n');
   await write(path.join(library, 'theme.rs'), '/// Theme.\npub struct Theme {\n}\n');
   await write(path.join(library, 'tokens.rs'), '');
   await write(
     path.join(library, 'components/icon/lucide.rs'),
     '    Check "check" r#"<path />"#;\n',
+  );
+  await write(
+    path.join(library, 'components/calendar/date.rs'),
+    '/// Day.\npub struct Date(civil::Date);\n',
   );
   await write(path.join(examples, 'mod.rs'), '');
   await write(
@@ -54,11 +65,23 @@ test('writes examples without tests, the API and a version', async () => {
   expect(await generated('icons.json')).toEqual([
     { constant: 'Check', name: 'check', shapes: '<path />' },
   ]);
+  expect(Object.keys((await generated('api.json')).items)).toEqual(['Date', 'Theme']);
   const { version } = await generated('showcase.json');
   expect(version).toMatch(/^[0-9a-f]{12}$/);
 
+  const changelog = await readFile(path.join(site, 'content/docs/changelog.md'), 'utf8');
+  expect(changelog).toContain('title: Changelog');
+
   const again = await sync({ core, site, skipBuild: true });
   expect(again.showcase.version).toBe(version);
+});
+
+test('turns the changelog into a page', () => {
+  const page = changelogPage(
+    '# Changelog\r\n\r\nThe format.\r\n\r\n## Unreleased\r\n\r\n- New.\r\n',
+  );
+  expect(page).toMatch(/---\n\n## Next version\n\n- New\.\n$/);
+  expect(page).not.toContain('The format.');
 });
 
 test('explains a missing core or a missing build', async () => {

@@ -1,0 +1,59 @@
+---
+title: Toast
+description: A short notice that leaves by itself.
+---
+
+<Example id="toast/action" title="Toast with an action" tall />
+
+## Usage
+
+```rust
+Button::new("save", "Save").on_click(|_, window, cx| {
+    Toast::new("Changes saved").show(window, cx);
+});
+```
+
+Call `show` from any event handler. `app_root` draws the toasts in the bottom right corner, above dialogs, so the window has to be built from it.
+
+A toast stays for 4 seconds. The time stops while the pointer is over the toasts or the focus is inside one. Only the newest three are visible: an older one comes back if there is room again before its time ends.
+
+Do not put in a toast what the user must not miss. Use [Alert](/docs/components/alert) or [Dialog](/docs/components/dialog) for that.
+
+## Accessibility
+
+A toast never takes the focus. Screen readers announce its title and description, and the destructive variant interrupts what they are saying.
+
+Tab reaches the buttons after the controls of the page. Escape closes the toast that has the focus, and the focus goes back to where it was. While a dialog is open, Tab stays in the dialog.
+
+## Examples
+
+### Variants
+
+The icon tells them apart.
+
+<Example id="toast/variants" title="Toast variants" tall />
+
+### Time on screen
+
+`timeout` changes how long it stays. `no_timeout` keeps it until the user closes it or the code dismisses it.
+
+```rust
+let upload = Toast::new("Uploading the file").no_timeout().show(window, cx);
+
+// When the upload ends:
+upload.dismiss(window, cx);
+```
+
+## API
+
+### Toast
+
+<ApiTable name="Toast" />
+
+### ToastVariant
+
+<ApiTable name="ToastVariant" />
+
+### ToastId
+
+<ApiTable name="ToastId" />

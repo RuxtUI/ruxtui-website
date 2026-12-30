@@ -85,3 +85,12 @@ html > body[data-scroll-locked] {
     padding-block: 0.375rem;
   }
 }
+
+/* Two colors of the code themes miss 4.5:1 on the surfaces of this site. */
+.shiki span[style*='--shiki-light:#d73a49' i] {
+  --shiki-light: #b31d28 !important;
+}
+
+.dark .shiki span[style*='--shiki-dark:#6a737d' i] {
+  --shiki-dark: #a1a1a1 !important;
+}

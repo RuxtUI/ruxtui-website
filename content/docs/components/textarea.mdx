@@ -1,0 +1,87 @@
+---
+title: Textarea
+description: Several lines of editable text.
+---
+
+<Example id="textarea/message" title="Message field" />
+
+## Usage
+
+Like [Input](/docs/components/input), a textarea keeps its own text, caret and selection. Create it once, store the `Entity` in your view and add a clone of it to the element tree.
+
+```rust
+struct Feedback {
+    message: Entity<Textarea>,
+    _subscription: Subscription,
+}
+
+impl Feedback {
+    fn new(cx: &mut Context<Self>) -> Self {
+        let message = cx.new(|cx| Textarea::new("Message", cx).placeholder("Your message"));
+        let subscription = cx.subscribe(&message, |_, _, event, _| match event {
+            InputChange::Change(value) => println!("changed to {value}"),
+            InputChange::Submit => println!("submitted"),
+        });
+        Self {
+            message,
+            _subscription: subscription,
+        }
+    }
+}
+
+impl Render for Feedback {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        div().child(self.message.clone())
+    }
+}
+```
+
+The subscription stops when it is dropped, so keep it in the view too. The label passed to `new` is announced by screen readers, but not drawn.
+
+## Keyboard
+
+| Key                                    | Action                                          |
+| -------------------------------------- | ----------------------------------------------- |
+| Enter                                  | Adds a line.                                    |
+| Ctrl+Enter, Cmd+Enter on macOS         | Emits `InputChange::Submit`.                    |
+| Tab                                    | Moves to the next control.                      |
+| Up, Down                               | Move by row and keep the column.                |
+| Home, End                              | Go to the start or the end of the row.          |
+| Ctrl+Home, Ctrl+End, with Cmd on macOS | Go to the start or the end of the text.         |
+| Page Up, Page Down                     | Move by the rows that fit in the field.         |
+| Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z         | Undo and redo. On macOS, Cmd+Z and Cmd+Shift+Z. |
+
+Shift with a movement key extends the selection. A double click selects a word and a triple click selects a line.
+
+## Examples
+
+### Height
+
+The field is at least 64px tall and grows with its text. `min_rows` sets the height of the empty field, and `max_rows` sets where it stops growing and starts to scroll.
+
+```rust
+let notes = cx.new(|cx| Textarea::new("Notes", cx).min_rows(3).max_rows(8));
+```
+
+### Invalid and disabled
+
+Your application decides what is valid. The field shows it, and nearby text should explain it. A disabled field takes neither focus nor edits.
+
+<Example id="textarea/states" title="Invalid and disabled fields" tall />
+
+## API
+
+Methods that start with `set_` change a field that already exists. Call them inside `update`:
+
+```rust
+let message = cx.new(|cx| Textarea::new("Message", cx));
+message.update(cx, |message, cx| message.set_value("", cx));
+```
+
+### Textarea
+
+<ApiTable name="Textarea" />
+
+### InputChange
+
+<ApiTable name="InputChange" />

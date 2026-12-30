@@ -13,7 +13,7 @@ import { Mascot } from '@/components/mascot';
 import { Preview } from '@/components/preview';
 import { ShowcaseTabs } from '@/components/showcase-tabs';
 import { ThemeDemo } from '@/components/theme-demo';
-import { WallPlaceholder } from '@/components/wall-placeholder';
+import { CardPlaceholder, WallPlaceholder } from '@/components/placeholders';
 import { listComponents } from '@/lib/components';
 import { parseQuestions } from '@/lib/faq';
 import { release } from '@/lib/release';
@@ -97,7 +97,7 @@ export default async function HomePage() {
   const featured = FEATURED.flatMap((slug) => components.filter((entry) => entry.slug === slug));
 
   return (
-    <main className="flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col">
       <JsonLd data={siteGraph()} />
 
       <div className="mx-auto flex w-full max-w-6xl flex-col px-4 pt-14 pb-16 sm:pt-20 sm:pb-24">
@@ -129,14 +129,15 @@ export default async function HomePage() {
             <Preview
               example="card/composition"
               title="Card with a form"
-              placeholder={<WallPlaceholder />}
+              placeholder={<CardPlaceholder />}
               start="desktop"
-              className="h-[27rem] md:hidden"
+              className="h-[28rem] md:hidden"
             />
           </div>
           <figcaption className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 px-1 text-sm text-fd-muted-foreground">
             <span>
-              Not a picture: this is the Rust library, compiled to WebAssembly and drawn by GPUI.
+              The live preview is the Rust library itself, compiled to WebAssembly and drawn by
+              GPUI.
             </span>
             <a
               href={`${coreUrl}/blob/develop/apps/showcase/src/examples/overview.rs`}
@@ -261,8 +262,8 @@ export default async function HomePage() {
         title="Is it the right library for you?"
         text={
           <p>
-            RuxtUI {release.version} is the first version. It is tested on Windows and in the
-            browser. macOS and Linux are not checked by hand yet.
+            RuxtUI {release.version} is a young library. It is tested on Windows and in the browser.
+            macOS and Linux are not checked by hand yet.
           </p>
         }
       >
@@ -344,6 +345,6 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

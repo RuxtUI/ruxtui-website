@@ -5,6 +5,9 @@ import { ImageResponse } from 'next/og';
 
 import { publicImage } from './images';
 import { appName } from './site';
+import mascot from '../../public/images/hero-dark.png';
+
+const MASCOT_WIDTH = 420;
 
 export const socialImageSize = { width: 1200, height: 630 };
 
@@ -113,7 +116,12 @@ export async function socialImage({ title, description, code }: SocialImage) {
           </div>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={await publicImage('images/hero-dark.png')} alt="" width={450} height={345} />
+          <img
+            src={await publicImage('images/hero-dark.png')}
+            alt=""
+            width={MASCOT_WIDTH}
+            height={(MASCOT_WIDTH * mascot.height) / mascot.width}
+          />
         )}
       </div>
     </div>,

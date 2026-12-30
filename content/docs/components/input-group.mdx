@@ -1,0 +1,43 @@
+---
+title: Input Group
+description: A text field with icons, text or buttons inside its outline.
+---
+
+<Example id="input_group/addons" title="Fields with icons, text and keys" />
+
+## Usage
+
+```rust
+// Create the input once, when your view is created.
+let website = cx.new(|cx| Input::new("Website", cx).placeholder("example.com"));
+
+InputGroup::new(website)
+    .leading("https://")
+    .trailing(IconName::Globe);
+```
+
+`leading` and `trailing` take an `IconName`, text, a [Kbd](/docs/components/kbd) or a [Button](/docs/components/button). Call them again to add more. For anything else, pass an element with `.into_any_element()`.
+
+A click on an icon or on text focuses the field. A click on a button only activates the button.
+
+The size, the invalid state and the disabled state are the ones of the [Input](/docs/components/input). Set them there and the group shows them.
+
+## Examples
+
+### Button
+
+A button is resized to fit inside the field and keeps its variant. `Ghost` is the quiet choice. Tab goes from the field to the button.
+
+<Example id="input_group/button" title="Field with a copy button" />
+
+A disabled input does not disable the buttons next to it. Use `Button::disabled` for that.
+
+## API
+
+### InputGroup
+
+<ApiTable name="InputGroup" />
+
+### InputGroupAddon
+
+<ApiTable name="InputGroupAddon" />

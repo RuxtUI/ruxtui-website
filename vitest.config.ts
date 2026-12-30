@@ -25,6 +25,8 @@ export default defineConfig({
   plugins: [nextImages, fumadocsMdx({ macro: { include: ['src/**/*.ts'] } })],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   test: {
+    // The cache keeps the old list of pages after someone adds one.
+    fsModuleCache: false,
     include: ['tests/**/*.test.{ts,tsx}'],
     server: { deps: { inline: [/fumadocs/, /geist/] } },
     coverage: {

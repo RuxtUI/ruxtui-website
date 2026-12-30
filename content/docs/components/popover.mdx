@@ -1,0 +1,56 @@
+---
+title: Popover
+description: Content that opens next to a button.
+---
+
+<Example id="popover/form" title="Popover with fields" tall />
+
+## Usage
+
+Give the popover its button, and let your view decide when it is open.
+
+```rust
+struct Project {
+    sharing: bool,
+}
+
+impl Render for Project {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        Popover::new("share", Button::new("share-button", "Share"))
+            .open(self.sharing)
+            .on_open_change(cx.listener(|this, open: &bool, _, cx| {
+                this.sharing = *open;
+                cx.notify();
+            }))
+            .child("Anyone with the link can view.")
+    }
+}
+```
+
+`on_open_change` runs when the button is activated, on Escape and on a click outside. The popover replaces the `on_click` of the button, and screen readers use the button's label as the name of the content.
+
+Focus moves to the first control when it opens, and Tab stays inside. When it closes, focus goes back to the control that had it, unless the click outside landed on another control.
+
+The content is 288px wide. Change it with a style method, for example `.w(px(320.))`. Use [Tooltip](/docs/components/tooltip) for a short hint, and [Dialog](/docs/components/dialog) when the page has to wait for an answer.
+
+## Examples
+
+### Side and alignment
+
+`side` and `align` say where it opens. It moves to the opposite side when it does not fit in the window.
+
+<Example id="popover/placement" title="Popovers on each side" tall />
+
+## API
+
+### Popover
+
+<ApiTable name="Popover" />
+
+### Side
+
+<ApiTable name="Side" />
+
+### Align
+
+<ApiTable name="Align" />

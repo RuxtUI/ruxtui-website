@@ -3,7 +3,9 @@ import Link from 'next/link';
 
 import type { Crumb } from '@/lib/structured-data';
 
+/** Nothing on the first page of the docs, which has nowhere to go back to. */
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
+  if (crumbs.length < 2) return null;
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap items-center gap-1.5 text-sm text-fd-muted-foreground">

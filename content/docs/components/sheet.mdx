@@ -1,0 +1,74 @@
+---
+title: Sheet
+description: A panel that slides in from an edge of the window.
+---
+
+<Example id="sheet/form" title="Sheet with a form" tall />
+
+## Usage
+
+Render the sheet always, and let your view decide when it is open.
+
+```rust
+struct Project {
+    filtering: bool,
+}
+
+impl Render for Project {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let open = cx.listener(|this, _: &ClickEvent, _, cx| {
+            this.filtering = true;
+            cx.notify();
+        });
+        let view = cx.entity();
+
+        div()
+            .child(Button::new("filter", "Filter").on_click(open))
+            .child(
+                Sheet::new("filters", "Filters")
+                    .description("They apply to every list.")
+                    .open(self.filtering)
+                    .on_close(move |_, cx| {
+                        view.update(cx, |this, cx| {
+                            this.filtering = false;
+                            cx.notify();
+                        })
+                    })
+                    .child("Content")
+                    .action(Button::new("apply", "Apply")),
+            )
+    }
+}
+```
+
+`on_close` runs on Escape, on the close button and on a click outside. While the sheet is open, Tab stays inside. When it closes, focus goes back to the control that had it.
+
+The actions form a column at the bottom, so add the main one first.
+
+Use [Dialog](/docs/components/dialog) for a short question or form in the center of the window.
+
+## Examples
+
+### Sides and long content
+
+`side` says which edge it comes from. The default is the right. Content that does not fit scrolls between the title and the footer.
+
+<Example id="sheet/sides" title="Sheet on each side" tall />
+
+### Size
+
+On the left and on the right, the sheet covers three quarters of the window, up to 384px. At the top and at the bottom, it is as tall as its content, up to three quarters of the window. Change it with a style method.
+
+```rust
+Sheet::new("details", "Details").max_w(px(560.));
+```
+
+## API
+
+### Sheet
+
+<ApiTable name="Sheet" />
+
+### Side
+
+<ApiTable name="Side" />

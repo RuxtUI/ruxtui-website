@@ -87,7 +87,7 @@ test('asks before it loads the module on a small screen', () => {
   render(<Preview example="button/sizes" title="Sizes" start="desktop" />);
   intersect(true);
   expect(frame()).toBeNull();
-  fireEvent.click(screen.getByRole('button', { name: 'Run Sizes' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Run live preview of Sizes' }));
   expect(frame()).not.toBeNull();
 });
 
@@ -96,7 +96,7 @@ test('asks people who save data, wherever they are', () => {
   render(<Preview example="button/sizes" title="Sizes" />);
   intersect(true);
   expect(frame()).toBeNull();
-  expect(screen.getByRole('button', { name: 'Run Sizes' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Run live preview of Sizes' })).toBeTruthy();
 });
 
 test('waits for the page to load and gives up when it goes away', () => {

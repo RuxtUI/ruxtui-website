@@ -4,11 +4,10 @@ import dark from '../../public/images/hero-dark.png';
 import light from '../../public/images/hero-light.png';
 
 const ART = {
-  alt: 'RuxtUI mascot: a smiling orange crab surrounded by cards, switches and a slider',
+  alt: 'RuxtUI mascot: a smiling orange crab in front of the RuxtUI logo',
   sizes: '320px',
 };
 
-/** The artwork is symmetric around the crab, so it always sits in the middle of its section. */
 export function Mascot() {
   return (
     <div className="mx-auto w-full max-w-72">

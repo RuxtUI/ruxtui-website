@@ -138,6 +138,7 @@ test('shows the way back and leaves the current page without a link', () => {
   );
   expect(html).toContain('href="/docs"');
   expect(html).not.toContain('href="/docs/theming"');
+  expect(renderToStaticMarkup(<Breadcrumbs crumbs={[{ name: 'Docs', url: '/docs' }]} />)).toBe('');
 });
 
 test('shows the date of a page only when it is known', () => {
