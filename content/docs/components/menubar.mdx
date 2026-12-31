@@ -28,19 +28,46 @@ The bar keeps by itself which menu is open. Use one per window, so that Alt and 
 
 `shortcut` only shows the keys. The application binds the action.
 
-## On macOS
+## Menus of the application
 
-A Mac application has its menus at the top of the screen, outside the window, and people look for them there. Give them to the system with `App::set_menus` and show the Menubar only on Windows and Linux.
+A Mac application has its menus at the top of the screen, outside the window, and people look for them there. `AppMenubar` puts them in the right place on each system. Describe them once with `set_menus`, and add the bar to the window:
 
 ```rust
-actions!(app, [Open]);
+actions!(notes, [NewFile, Quit]);
 
-if cx.platform_info().os == OperatingSystem::Mac {
-    cx.set_menus([Menu::new("File").items([MenuItem::action("Open", Open)])]);
-}
+cx.on_action(|_: &Quit, cx| cx.quit());
+AppMenubar::set_menus(
+    [
+        Menu::new("Notes").items([MenuItem::action("Quit", Quit)]),
+        Menu::new("File").items([MenuItem::action("New file", NewFile)]),
+    ],
+    cx,
+);
+
+TitleBar::new("title-bar").child(AppMenubar::new("menus", "Application").border_0());
 ```
 
-The menus of the system run GPUI actions. If the items of the Menubar dispatch the same actions, both run the same code.
+On macOS the system shows the menus and the bar takes no space. On Windows, on Linux and in a browser the bar is a Menubar, with the same look and the same keys.
+
+<Example id="menubar/application" title="Menus that act on a text field" tall />
+
+- The items run GPUI actions, on the control that has the focus. An item is disabled while nothing there handles its action. Handle with `App::on_action` what has to work wherever the focus is.
+- The shortcuts come from the keys that the application binds. Bind them before `set_menus`, because macOS reads them there.
+- On macOS the first menu is the one of the application, with its name.
+- To check or disable an item, call `set_menus` again.
+
+### Edit menu
+
+`ruxtui::actions` has the actions that the text fields handle: `Undo`, `Redo`, `Cut`, `Copy`, `Paste` and `SelectAll`. Their keys are already bound.
+
+```rust
+use ruxtui::actions::{Copy, Paste};
+
+Menu::new("Edit").items([
+    MenuItem::os_action("Copy", Copy, OsAction::Copy),
+    MenuItem::os_action("Paste", Paste, OsAction::Paste),
+]);
+```
 
 ## Keyboard
 
@@ -87,6 +114,10 @@ div()
 ### Menubar
 
 <ApiTable name="Menubar" />
+
+### AppMenubar
+
+<ApiTable name="AppMenubar" />
 
 ### MenuList
 

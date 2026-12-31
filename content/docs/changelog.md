@@ -4,6 +4,19 @@ seoTitle: RuxtUI changelog
 description: What each version of RuxtUI adds, changes and fixes, and what comes in the next one.
 ---
 
+## 0.4.1 - 2026-12-31
+
+### Added
+
+- SelectionArea, texts that the user selects and copies as one, with the pointer or the keyboard. It reaches the text of Heading, Paragraph, TextList, Code, Markdown, CodeBlock, Table, Card, Alert, Bubble and DescriptionList.
+- SelectableText, a single text that the user selects and copies.
+- AppMenubar, the menus of the application described once: the ones of the system on macOS, and a Menubar elsewhere.
+- The module `actions`, with the actions of the text fields, such as Copy and Undo, for the menus and the buttons of an application.
+
+### Fixed
+
+- Input, Textarea and Code Editor no longer keep selecting with the pointer after a quick click, such as a tap on a touchpad.
+
 ## 0.4.0 - 2026-12-31
 
 ### Added

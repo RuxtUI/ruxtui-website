@@ -622,6 +622,16 @@ const DRAWINGS: Record<string, ReactNode> = {
       <kbd className={`${SURFACE} px-2 py-1 font-sans`}>P</kbd>
     </div>
   ),
+  'selectable-text': (
+    <div className="flex w-48 flex-col items-start gap-1 font-medium">
+      <span>
+        Select <span className="bg-primary/20">any text</span>
+      </span>
+      <span>
+        <span className="bg-primary/20">and copy</span> it
+      </span>
+    </div>
+  ),
   label: (
     <div className="flex w-44 flex-col gap-1.5">
       <span className="font-medium">Project name</span>
