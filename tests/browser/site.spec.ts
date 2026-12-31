@@ -193,7 +193,12 @@ test('keeps the header over the sidebar at the end of a page', async ({ page }) 
   await page.locator('footer').getByRole('link', { name: 'llms.txt' }).scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   const logo = page.locator('#nd-subnav').getByRole('link', { name: 'RuxtUI' });
-  await logo.click({ trial: true });
+  // A click scrolls the page, so ask what is under the pointer instead.
+  const onTop = await logo.evaluate((link) => {
+    const { x, y, width, height } = link.getBoundingClientRect();
+    return link.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+  });
+  expect(onTop).toBe(true);
   await expect(page.locator('footer')).toBeInViewport();
 });
 
@@ -205,16 +210,20 @@ test('centers the footer on a phone, with the badge between the links and the si
   const footer = page.locator('footer');
   const box = async (locator: Locator) => (await locator.boundingBox())!;
   const learn = await box(footer.getByRole('navigation', { name: 'Learn' }));
+  const resources = await box(footer.getByRole('navigation', { name: 'Resources' }));
   const project = await box(footer.getByRole('navigation', { name: 'Project' }));
   const badge = await box(footer.getByText('Made in'));
-  const signature = await box(footer.getByRole('img', { name: /^Signature/ }));
+  const signatureAndLinks = await box(
+    footer.getByRole('img', { name: /^Signature/ }).locator('..'),
+  );
+  expect(resources.y).toBe(learn.y);
   expect(project.y).toBe(learn.y);
-  expect(badge.y).toBeGreaterThan(project.y + project.height);
-  expect(signature.y).toBeGreaterThan(badge.y + badge.height);
+  expect(badge.y).toBeGreaterThan(resources.y + resources.height);
+  expect(signatureAndLinks.y).toBeGreaterThan(badge.y + badge.height);
   const center = ({ x, width }: { x: number; width: number }) => x + width / 2;
   const middle = center(await box(footer));
   expect(Math.abs(center(badge) - middle)).toBeLessThanOrEqual(1);
-  expect(Math.abs(center(signature) - middle)).toBeLessThanOrEqual(1);
+  expect(Math.abs(center(signatureAndLinks) - middle)).toBeLessThanOrEqual(1);
 });
 
 for (const path of ['/', '/customize', '/docs/faq', '/docs/components/button']) {
@@ -245,13 +254,13 @@ test('finds an icon and copies its name', async ({ page, context }) => {
 });
 
 test('runs a complete application and shows its code', async ({ page }) => {
-  await page.goto('/examples#editor');
-  const editor = page.getByRole('region', { name: 'Code editor' });
-  await expect(editor.getByRole('button', { name: /Use this preview/ })).toBeAttached({
+  await page.goto('/examples#monitor');
+  const monitor = page.getByRole('region', { name: 'Server monitor' });
+  await expect(monitor.getByRole('button', { name: /Use this preview/ })).toBeAttached({
     timeout: 30_000,
   });
-  await editor.getByRole('button', { name: 'Code' }).click();
-  await expect(editor.getByText('pub struct Editor')).toBeVisible();
+  await monitor.getByRole('button', { name: 'Code' }).click();
+  await expect(monitor.getByText('pub struct Monitor')).toBeVisible();
 });
 
 test('creates a theme and copies its Rust code', async ({ page, context }) => {

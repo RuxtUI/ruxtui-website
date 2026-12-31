@@ -104,7 +104,7 @@ ${[
   link(
     'Complete applications',
     absoluteUrl(examplesRoute),
-    'a code editor, a dashboard, an AI assistant and a mail client, with their code.',
+    'a server monitor, a Git client, an assistant, a mail client, preferences and a sign in, with their code.',
   ),
   link(
     'Theme builder',
