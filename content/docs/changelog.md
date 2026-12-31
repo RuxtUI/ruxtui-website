@@ -4,6 +4,13 @@ seoTitle: RuxtUI changelog
 description: What each version of RuxtUI adds, changes and fixes, and what comes in the next one.
 ---
 
+## Next version
+
+### Added
+
+- SelectionArea, texts that the user selects and copies as one, with the pointer or the keyboard. It reaches the text of Heading, Paragraph, TextList, Code, Markdown, CodeBlock, Table, Card, Alert, Bubble and DescriptionList.
+- SelectableText, a single text that the user selects and copies.
+
 ## 0.4.0 - 2026-12-31
 
 ### Added

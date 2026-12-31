@@ -80,6 +80,7 @@ export const CATEGORY_BY_SLUG: Record<string, ComponentCategory> = {
   resizable: 'display',
   'scroll-area': 'display',
   select: 'forms',
+  'selectable-text': 'display',
   separator: 'display',
   settings: 'desktop',
   sheet: 'overlays',

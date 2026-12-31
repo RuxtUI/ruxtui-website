@@ -6716,6 +6716,53 @@
       "children": false,
       "kind": "struct"
     },
+    "SelectionArea": {
+      "docs": "Texts that the user selects and copies as one, from the first to the last.\n\nIt reaches the text of `Heading`, `Paragraph`, `TextList`, `Code`, `Markdown`, `CodeBlock`, `Table`, `Card`, `Alert`, `Bubble` and `DescriptionList` anywhere inside it. Wrap any other text in a `SelectableText`. What a `VirtualList` does not draw cannot be selected.\n\nDragging selects, a double click selects a word and a triple click a line. Tab reaches the area, Shift with the arrows selects from the keyboard, and the usual shortcuts select everything and copy.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty area. The `id` must be unique in the window, and screen readers announce the `label`."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
+    "SelectableText": {
+      "docs": "Text that the user can select and copy, such as an address or the number of an order.\n\nAlone it has its own selection. Inside a `SelectionArea` it is part of the selection of the area. It has the size and the color of the element around it.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a text. The `id` must be unique in the window."
+        },
+        {
+          "name": "highlights",
+          "params": [
+            "highlights: impl IntoIterator<Item = (Range<usize>, HighlightStyle)>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the look of parts of the text, by their positions in bytes. They go in order. A part that overlaps the one before, or does not fit in the text, is left out."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Separator": {
       "docs": "Thin line between groups of content.\n\nIt is decorative, so screen readers skip it. `Styled` methods adjust it, for example `.my_4()`.",
       "methods": [
