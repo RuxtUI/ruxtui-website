@@ -7,39 +7,54 @@ export interface Screen {
   example: string;
   /** Pages of the components that the example uses. */
   uses: string[];
+  /** Goes next to another one where there is room. */
+  half?: boolean;
 }
 
 export const SCREENS: Screen[] = [
   {
-    id: 'editor',
-    title: 'Code editor',
-    description:
-      'Panels that you drag and split, open files, a list of problems, a terminal and a command palette.',
-    example: 'screens/editor',
-    uses: ['dock', 'code-editor', 'tree', 'menubar', 'command', 'status-bar'],
+    id: 'monitor',
+    title: 'Server monitor',
+    description: 'Numbers, charts and a table that change with the period.',
+    example: 'screens/monitor',
+    uses: ['sidebar', 'card', 'chart', 'pie-chart', 'table', 'badge'],
   },
   {
-    id: 'sales',
-    title: 'Sales dashboard',
-    description:
-      'The numbers of a period with their charts, and a table of orders to search and sort.',
-    example: 'screens/sales',
-    uses: ['sidebar', 'card', 'chart', 'pie-chart', 'data-table', 'badge'],
+    id: 'source_control',
+    title: 'Source control',
+    description: 'Changed files, what changed in each one and a commit.',
+    example: 'screens/source_control',
+    uses: ['toolbar', 'tabs', 'checkbox', 'diff', 'textarea', 'status-bar'],
   },
   {
     id: 'assistant',
-    title: 'AI assistant',
+    title: 'Assistant',
     description:
-      'Conversations, answers in Markdown that arrive in pieces and a button to stop them.',
+      'A conversation that shows what it did before it answers, with a chart in the reply.',
     example: 'screens/assistant',
-    uses: ['message-scroller', 'markdown', 'prompt-input', 'trace', 'shimmer', 'select'],
+    uses: ['message', 'trace', 'markdown', 'chart', 'prompt-input'],
   },
   {
     id: 'mail',
     title: 'Mail',
-    description:
-      'Folders, a list with search and the open message. Archive one and undo it from the notice.',
+    description: 'Folders, a list to search and the open email with a field to reply.',
     example: 'screens/mail',
-    uses: ['sidebar', 'list-box', 'avatar', 'attachment', 'prompt-input', 'toast'],
+    uses: ['sidebar', 'input-group', 'avatar', 'attachment', 'toolbar'],
+  },
+  {
+    id: 'preferences',
+    title: 'Preferences',
+    description: 'Pages with a search. The theme changes at once.',
+    example: 'screens/preferences',
+    uses: ['settings', 'slider', 'toggle-group', 'select', 'kbd'],
+    half: true,
+  },
+  {
+    id: 'sign_in',
+    title: 'Sign in',
+    description: 'An email or a passkey, then a code with six digits.',
+    example: 'screens/sign_in',
+    uses: ['card', 'field', 'input-otp', 'checkbox'],
+    half: true,
   },
 ];

@@ -245,13 +245,13 @@ test('finds an icon and copies its name', async ({ page, context }) => {
 });
 
 test('runs a complete application and shows its code', async ({ page }) => {
-  await page.goto('/examples#editor');
-  const editor = page.getByRole('region', { name: 'Code editor' });
-  await expect(editor.getByRole('button', { name: /Use this preview/ })).toBeAttached({
+  await page.goto('/examples#monitor');
+  const monitor = page.getByRole('region', { name: 'Server monitor' });
+  await expect(monitor.getByRole('button', { name: /Use this preview/ })).toBeAttached({
     timeout: 30_000,
   });
-  await editor.getByRole('button', { name: 'Code' }).click();
-  await expect(editor.getByText('pub struct Editor')).toBeVisible();
+  await monitor.getByRole('button', { name: 'Code' }).click();
+  await expect(monitor.getByText('pub struct Monitor')).toBeVisible();
 });
 
 test('creates a theme and copies its Rust code', async ({ page, context }) => {
