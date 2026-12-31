@@ -5,7 +5,7 @@ import { release } from './release';
 export const appName = 'RuxtUI';
 export const tagline = 'Native interface components for GPUI, in the style of shadcn/ui.';
 export const summary =
-  'RuxtUI is an open source library of native interface components for GPUI, the Rust UI framework from the Zed editor. It follows the design of shadcn/ui.';
+  'RuxtUI is an open source UI component library for GPUI, the Rust framework from the Zed editor. Build native desktop apps in the style of shadcn/ui.';
 export const docsRoute = '/docs';
 export const componentsRoute = `${docsRoute}/components`;
 export const faqRoute = `${docsRoute}/faq`;
