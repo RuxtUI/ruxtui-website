@@ -552,6 +552,15 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className={MUTED}>2 fruits</span>
     </div>
   ),
+  markdown: (
+    <div className="flex w-44 flex-col gap-2">
+      <span className="text-base leading-none font-semibold"># Notes</span>
+      <span>
+        Now with <strong>tables</strong> and <span className="underline">links</span>
+      </span>
+      <span className="rounded-md bg-fd-muted px-2 py-1 font-mono">cargo run</span>
+    </div>
+  ),
   marker: (
     <div className={`flex w-44 items-center gap-3 ${MUTED}`}>
       <span className="h-px flex-1 bg-fd-border" />
@@ -605,6 +614,19 @@ const DRAWINGS: Record<string, ReactNode> = {
         <span className="font-medium">Albums</span>
         <span className={MUTED}>What you saved</span>
       </div>
+    </div>
+  ),
+  'notification-center': (
+    <div className={`${SURFACE} flex w-48 flex-col divide-y`}>
+      <span className="flex items-center gap-2 px-3 py-2 font-medium">
+        <CircleAlert className="size-4 shrink-0" />
+        <span className="flex-1">Deploy failed</span>
+        <span className="size-1.5 rounded-full bg-fd-primary" />
+      </span>
+      <span className={`flex items-center gap-2 px-3 py-2 ${MUTED}`}>
+        <Bell className="size-4 shrink-0" />
+        Ana joined
+      </span>
     </div>
   ),
   'number-input': (
@@ -722,6 +744,28 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className="font-medium">Account</span>
       <span className="h-px bg-fd-foreground/20" />
       <span className="font-medium">Billing</span>
+    </div>
+  ),
+  settings: (
+    <div className={`${SURFACE} flex w-52 overflow-hidden`}>
+      <div className="flex flex-col gap-1 border-r p-2">
+        <span className="rounded bg-fd-muted px-2 py-0.5 font-medium">General</span>
+        <span className={`px-2 py-0.5 ${MUTED}`}>Editor</span>
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-3">
+        <span className="flex items-center justify-between">
+          <span className={`${LINE} w-10`} />
+          <span className="flex h-4 w-7 justify-end rounded-full bg-fd-primary p-0.5">
+            <span className="size-3 rounded-full bg-fd-background" />
+          </span>
+        </span>
+        <span className="flex items-center justify-between">
+          <span className={`${LINE} w-8`} />
+          <span className="flex h-4 w-7 rounded-full bg-fd-foreground/20 p-0.5">
+            <span className="size-3 rounded-full bg-fd-background" />
+          </span>
+        </span>
+      </div>
     </div>
   ),
   sheet: (

@@ -1,0 +1,65 @@
+---
+title: Settings
+description: Screen for the settings of an application, with pages, groups and search.
+---
+
+<Example id="settings/pages" title="Settings with three pages and search" tall />
+
+## Usage
+
+A screen has pages, a page has groups and a group has rows. Each row takes the control that changes it.
+
+```rust
+Settings::new("settings", "Settings")
+    .page(0)
+    .on_change(|page, _window, _cx| println!("{page}"))
+    .pages([SettingsPage::new("General")
+        .icon(IconName::Settings)
+        .groups([SettingsGroup::new("Files").rows([SettingsRow::new("Autosave")
+            .description("Saves a file when you leave it.")
+            .child(Switch::new("autosave", "Autosave").hide_label(true))])])]);
+```
+
+Your view keeps which page is open and the value of every setting. The screen fills its container.
+
+`hide_label` keeps the label of the Switch for screen readers without showing it twice.
+
+### Width of the controls
+
+A Select or an Input takes the width of its container. Put it in a `div` with a width:
+
+```rust
+SettingsRow::new("Line endings")
+    .description("Used for new files.")
+    .child(div().w(px(160.)).child(Select::new("eol", "Line endings").options(["LF", "CRLF"])));
+```
+
+In a narrow window, the control goes below the text.
+
+### Search
+
+Give an Input to `search` to show a field above the pages. Typing shows the settings of every page that match, and opening a page clears the field.
+
+`keywords` adds words that find a row without being shown:
+
+```rust
+SettingsRow::new("Line endings").keywords(["crlf", "newline"]);
+```
+
+## API
+
+### Settings
+
+<ApiTable name="Settings" />
+
+### SettingsPage
+
+<ApiTable name="SettingsPage" />
+
+### SettingsGroup
+
+<ApiTable name="SettingsGroup" />
+
+### SettingsRow
+
+<ApiTable name="SettingsRow" />

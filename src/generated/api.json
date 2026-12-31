@@ -1408,6 +1408,15 @@
           "docs": "Sets whether it is checked."
         },
         {
+          "name": "hide_label",
+          "params": [
+            "hide_label: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Leaves the label to screen readers, for when a text next to the control already says the same."
+        },
+        {
           "name": "disabled",
           "params": [
             "disabled: bool"
@@ -4019,6 +4028,34 @@
       "children": false,
       "kind": "struct"
     },
+    "Markdown": {
+      "docs": "Text written in Markdown, with the look of the other components.\n\nIt reads [CommonMark](https://commonmark.org) and the tables, task lists and strikethrough of GitHub. HTML shows as it is written, and an image shows as a link with its description. Text that is still arriving can be drawn at any point.\n\nLinks open in the browser, and only `http`, `https` and `mailto` do, because the text may come from someone else. Tab reaches them.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "source: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates the text. The `id` must be unique in the window."
+        },
+        {
+          "name": "on_link",
+          "params": [
+            "handler: impl Fn(&SharedString, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Replaces what a link does. It is called with the address, whatever its scheme is, so check it before opening anything."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "MarkerVariant": {
       "docs": "Appearance of a `Marker`.",
       "methods": [],
@@ -4472,6 +4509,169 @@
           "returns": "Self",
           "associated": false,
           "docs": "Adds an item at the end."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "NotificationCenterNames": {
+      "docs": "Words of a `NotificationCenter`. The default is English.",
+      "methods": [],
+      "members": [
+        {
+          "name": "read_all",
+          "type": "SharedString",
+          "docs": "Button that marks everything as read."
+        },
+        {
+          "name": "clear",
+          "type": "SharedString",
+          "docs": "Button that removes everything."
+        },
+        {
+          "name": "dismiss",
+          "type": "SharedString",
+          "docs": "Button that removes one notification."
+        },
+        {
+          "name": "unread",
+          "type": "SharedString",
+          "docs": "Says that a notification is new, to screen readers."
+        },
+        {
+          "name": "empty",
+          "type": "SharedString",
+          "docs": "Shown when there is nothing."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "NotificationCenter": {
+      "docs": "List of what happened while the user was not looking, with what is new marked.\n\nIt fills its container and scrolls when it has to: put it in a `Popover`, a `Sheet` or a column of the window. The caller keeps the notifications, newest first, and changes them in the handlers.\n\nThe list is one stop for Tab. The arrows move in it, Enter opens a notification and Delete dismisses it.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty list. The `id` must be unique in the window."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = NotificationItem>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the notifications, newest first."
+        },
+        {
+          "name": "names",
+          "params": [
+            "names: NotificationCenterNames"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Replaces the English words."
+        },
+        {
+          "name": "on_open",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the position of the notification that the user opens."
+        },
+        {
+          "name": "on_dismiss",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the user remove notifications. It is called with the position of one."
+        },
+        {
+          "name": "on_read_all",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a button that marks everything as read, while something is not."
+        },
+        {
+          "name": "on_clear",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a button that removes everything, while there is something."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "NotificationItem": {
+      "docs": "Entry of a `NotificationCenter`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>",
+            "time: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an entry that was read. The `time` is a text such as \"2 min ago\". The `id` must be unique in the list."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds text under the title."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: ToastVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the icon and its color, the same as in a `Toast`."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Replaces the icon of the variant. Without either, it shows a bell."
+        },
+        {
+          "name": "unread",
+          "params": [
+            "unread: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks it as new."
         }
       ],
       "members": [],
@@ -5435,6 +5635,187 @@
       "children": false,
       "kind": "struct"
     },
+    "Settings": {
+      "docs": "Screen with the settings of an application: its pages on the left and the settings of the open page on the right.\n\nIt is controlled: the caller keeps which page is open. It fills its container. With a `search` field, typing shows the settings of every page that match.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a screen without pages. The `label` shows above the names of the pages. The `id` must be unique in the window."
+        },
+        {
+          "name": "pages",
+          "params": [
+            "pages: impl IntoIterator<Item = SettingsPage>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the pages."
+        },
+        {
+          "name": "page",
+          "params": [
+            "page: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets which page is open, by its position in `pages`."
+        },
+        {
+          "name": "search",
+          "params": [
+            "search: Entity<Input>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows this field above the pages, to search in all of them. Opening a page clears it."
+        },
+        {
+          "name": "empty_message",
+          "params": [
+            "message: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Text shown when no setting matches the search. By default it is \"No settings found\"."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the position of the page that the user opens."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "SettingsPage": {
+      "docs": "Page of a `Settings` screen.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty page."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the name of the page in the list."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a text under the title."
+        },
+        {
+          "name": "groups",
+          "params": [
+            "groups: impl IntoIterator<Item = SettingsGroup>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the groups of settings."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "SettingsGroup": {
+      "docs": "Settings that go together, in a box with a title above it.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty group."
+        },
+        {
+          "name": "rows",
+          "params": [
+            "rows: impl IntoIterator<Item = SettingsRow>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the settings."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "SettingsRow": {
+      "docs": "One setting: its name, what it does and the control that changes it.\n\nAdd the control with `.child(...)`. It goes to the right of the text, or below it when there is no room. A `Select` or an `Input` takes the width of its container, so put it in a `div` with a width. A `Switch` does not need to show its label here.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a setting without a control."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a text under the name."
+        },
+        {
+          "name": "keywords",
+          "params": [
+            "keywords: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Other words that find this setting in a search."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Dims the text, to match a disabled control."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
     "Sheet": {
       "docs": "Panel that slides in from an edge of the window, over the page.\n\nIt works like `Dialog`: render it always, set `open`, and close it in `on_close`, which runs on Escape, on the close button and on a click outside. While open, Tab stays inside. Closing gives focus back to the control that had it.\n\nOn the left and on the right it is as tall as the window. At the top and at the bottom it is as wide as the window and as tall as its content. Content that does not fit scrolls between the title and the footer.\n\nIt slides out when it closes, so keep passing the same content.\n\n`Styled` methods adjust the panel, for example `.max_w(px(560.))`.",
       "methods": [
@@ -6290,6 +6671,15 @@
           "returns": "Self",
           "associated": false,
           "docs": "Sets whether it is on."
+        },
+        {
+          "name": "hide_label",
+          "params": [
+            "hide_label: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Leaves the label to screen readers, for when a text next to the control already says the same."
         },
         {
           "name": "disabled",

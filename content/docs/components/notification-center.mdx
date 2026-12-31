@@ -1,0 +1,78 @@
+---
+title: Notification Center
+description: List of past notifications, with the new ones marked.
+---
+
+<Example id="notification_center/popover" title="Notifications behind a bell button" tall />
+
+## Usage
+
+Your view keeps the notifications, newest first, and changes them in the handlers.
+
+```rust
+NotificationCenter::new("notifications", "Notifications")
+    .items([
+        NotificationItem::new("deploy", "Deploy failed", "2 min ago")
+            .description("The build of the website stopped.")
+            .variant(ToastVariant::Destructive)
+            .unread(true),
+        NotificationItem::new("invite", "Ana joined the project", "Yesterday"),
+    ])
+    .on_open(|index, _window, _cx| println!("{index}"))
+    .on_dismiss(|index, _window, _cx| println!("{index}"));
+```
+
+The list fills its container and scrolls when it has to. Put it in a [Popover](/docs/components/popover), a [Sheet](/docs/components/sheet) or a column of the window.
+
+A [Toast](/docs/components/toast) shows a message at the moment it happens. This list keeps what the user may have missed.
+
+### Buttons
+
+Each button appears only when it has a handler and something to do:
+
+- `on_dismiss`: remove one notification
+- `on_read_all`: mark everything as read
+- `on_clear`: remove everything
+
+### Icons
+
+`variant` sets the icon and its color, the same as in a Toast. `icon` replaces the icon. Without either, the entry shows a bell.
+
+### Other languages
+
+The words of the component are in English. `names` replaces them:
+
+```rust
+NotificationCenter::new("notifications", "Avisos").names(NotificationCenterNames {
+    read_all: "Marcar tudo como lido".into(),
+    clear: "Limpar".into(),
+    ..Default::default()
+});
+```
+
+## Keyboard
+
+- The list is one stop for Tab.
+- Down, Up, Home and End move in the list.
+- Enter opens the notification.
+- Delete dismisses it.
+
+## Examples
+
+### In the page
+
+<Example id="notification_center/list" title="Notifications in the page" tall />
+
+## API
+
+### NotificationCenter
+
+<ApiTable name="NotificationCenter" />
+
+### NotificationItem
+
+<ApiTable name="NotificationItem" />
+
+### NotificationCenterNames
+
+<ApiTable name="NotificationCenterNames" />
