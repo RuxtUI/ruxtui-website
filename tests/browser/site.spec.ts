@@ -2,7 +2,10 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const button = '/docs/components/button';
 const ready = (page: Page) =>
-  page.getByRole('button', { name: /Use this preview with the keyboard/ }).first();
+  page
+    .locator('div:has(> iframe)')
+    .first()
+    .getByRole('button', { name: /Use this preview with the keyboard/ });
 
 test('goes from the home page to a component', async ({ page }) => {
   await page.goto('/');
