@@ -3,9 +3,9 @@ import { createGetUrl } from 'fumadocs-core/source';
 import { release } from './release';
 
 export const appName = 'RuxtUI';
-export const tagline = 'Native interface components for GPUI, in the style of shadcn/ui.';
+export const tagline = 'Native interface components for GPUI, in light and dark themes.';
 export const summary =
-  'RuxtUI is an open source UI component library for GPUI, the Rust framework from the Zed editor. Build native desktop apps in the style of shadcn/ui.';
+  'RuxtUI is an open source UI component library for GPUI, the Rust framework from the Zed editor. Build native desktop apps with light and dark themes and keyboard navigation.';
 export const docsRoute = '/docs';
 export const componentsRoute = `${docsRoute}/components`;
 export const faqRoute = `${docsRoute}/faq`;

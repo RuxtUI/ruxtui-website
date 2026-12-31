@@ -85,7 +85,7 @@ export async function llmsIndex(): Promise<string> {
 - Everything below in one file: ${absoluteUrl('/llms-full.txt')}
 - License: ${licenseName}
 - Developer: ${developer}
-- Independent project. It is not part of shadcn/ui, GPUI or Zed.
+- Independent project. It is not part of GPUI or Zed.
 
 ${await usageRules()}
 

@@ -6,6 +6,7 @@ Official website and documentation for RuxtUI. The library lives in `../ruxtui-c
 
 - Everything in this repository is in English: code, comments, docs, tests, page copy, commit messages.
 - Never use em dashes. Use a comma, a colon, parentheses or a new sentence.
+- Do not name other component libraries in code, comments, docs, commits or pull requests. RuxtUI stands on its own.
 - Write plainly. State only what the library does today: no invented numbers, users or features.
 - README: short and practical, with the sections Requirements, Technologies, Configuration, Installation and running, Other commands.
 
@@ -16,7 +17,7 @@ Official website and documentation for RuxtUI. The library lives in `../ruxtui-c
 
 ## Design
 
-- Follow shadcn/ui: neutral palette, Geist, 10px base radius, generous space, light and dark themes.
+- Keep to one look: neutral palette, Geist, 10px base radius, generous space, light and dark themes.
 - Use the same color and radius values as `ruxtui-core`. The site and the components must look like one product.
 - Icons come from Lucide, through `lucide-react`. No other icon set.
 - Pages meet WCAG AA, work with the keyboard and fit small screens.

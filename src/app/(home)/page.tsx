@@ -72,13 +72,13 @@ const DESIGN = [
 
 const FITS = [
   'You are building a native application with GPUI and Rust',
-  'You like the look of shadcn/ui and want it outside the browser',
+  'You want light and dark themes that look right without styling every control',
   'You prefer a small API that you can read in full',
 ];
 
 const MISFITS = [
   'You need charts or a code editor',
-  'You are building a website: use [shadcn/ui](https://ui.shadcn.com) with React',
+  'You are building a website: RuxtUI draws native windows',
   `You need an API that never changes: RuxtUI is still at version ${release.version}`,
 ];
 
@@ -142,7 +142,7 @@ export default async function HomePage() {
           Native UI components for Rust and GPUI
         </h1>
         <p className="mt-5 max-w-xl text-base leading-7 text-pretty text-fd-muted-foreground sm:text-lg">
-          Buttons, fields, dialogs and more for desktop apps, with the design of shadcn/ui. Keyboard
+          Buttons, fields, dialogs and more for desktop apps, with one consistent design. Keyboard
           ready, light and dark, open source.
         </p>
         <div className="mt-7 flex flex-col items-center gap-3 lg:items-start">
@@ -167,7 +167,7 @@ export default async function HomePage() {
       <HomeSection
         id="components"
         title={`${components.length} components, one look`}
-        text="The sizes, the radius and the neutral palette come from shadcn/ui. A button lines up with the field next to it, and color is kept for things that mean something."
+        text="The sizes, the radius and the neutral palette are the same in every component. A button lines up with the field next to it, and color is kept for things that mean something."
       >
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((component) => (

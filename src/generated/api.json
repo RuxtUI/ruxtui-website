@@ -8320,7 +8320,7 @@
       "kind": "enum"
     },
     "ThemeColors": {
-      "docs": "Semantic palette, named after the shadcn/ui theme variables.",
+      "docs": "Colors of the theme, named after what they are for.",
       "methods": [],
       "members": [
         {
