@@ -12,6 +12,7 @@ export const faqRoute = `${docsRoute}/faq`;
 export const changelogRoute = `${docsRoute}/changelog`;
 export const examplesRoute = '/examples';
 export const createRoute = '/create';
+export const mcpRoute = '/mcp';
 export const feedRoute = '/changelog.xml';
 export const installCommand = 'cargo add ruxtui';
 export const dependencyCommand = `${installCommand} gpui@${release.gpui} gpui_platform@${release.gpui}`;
@@ -50,6 +51,8 @@ export const siteUrl = resolveSiteUrl(process.env);
 export function absoluteUrl(path: string): string {
   return new URL(path, siteUrl).href;
 }
+
+export const mcpUrl = absoluteUrl(mcpRoute);
 
 const getImageUrl = createGetUrl('/og/docs');
 

@@ -19,12 +19,13 @@ import {
   developer,
   licenseName,
   licenseUrl,
+  mcpUrl,
   summary,
 } from './site';
 import { source, type DocsPage } from './source';
 
 /** What an assistant needs to know to write code that compiles. */
-async function usageRules(): Promise<string> {
+export async function usageRules(): Promise<string> {
   const installation = await source.getPage(['installation'])!.data.getText('processed');
   const program = installation.match(/^```rust[^\n]*\n([\s\S]*?)^```$/m)![1];
   return `## Rules for writing code
@@ -80,6 +81,7 @@ export async function llmsIndex(): Promise<string> {
 - Needs GPUI ${release.gpui} and Rust ${release.rust} or later.
 - Tested on Windows and in the browser through WebAssembly. Not yet checked by hand on macOS and Linux.
 - Crate: ${crateUrl}
+- MCP server for assistants: ${mcpUrl}
 - Everything below in one file: ${absoluteUrl('/llms-full.txt')}
 - License: ${licenseName}
 - Developer: ${developer}

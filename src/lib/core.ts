@@ -36,7 +36,7 @@ export interface ApiRow {
   docs: string;
 }
 
-const items: Record<string, ApiItem> = api.items;
+export const apiItems: Record<string, ApiItem> = api.items;
 const sources: Record<string, ExampleCode> = examples;
 
 export const exampleIds = Object.keys(sources);
@@ -49,7 +49,7 @@ export function getExample(id: string): ExampleCode {
 }
 
 export function getApi(name: string): ApiItem {
-  const item = items[name];
+  const item = apiItems[name];
   if (!item)
     throw new Error(`Unknown API item "${name}". Run pnpm sync after adding it to the core.`);
   return item;
