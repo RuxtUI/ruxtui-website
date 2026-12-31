@@ -1,0 +1,34 @@
+---
+title: Image
+description: A picture that keeps its proportion while it loads.
+---
+
+<Example id="image/ratios" title="Image: proportions" />
+
+## Usage
+
+```rust
+use ruxtui::Image;
+
+Image::new("cover", "A lake at sunrise", "https://example.com/lake.jpg").ratio(4. / 3.);
+```
+
+It fills the width of its container, and its height comes from `ratio`, so the content around it never moves. To give the same proportion to something else, use `aspect_ratio` of GPUI.
+
+To load images from the internet, set an HTTP client in your GPUI application.
+
+GPUI has an `Image` too. If you import both crates with `*`, import `ruxtui::Image` by its name, as above.
+
+## Examples
+
+### Fallback
+
+An image that fails keeps its space and shows its description.
+
+<Example id="image/fallback" title="Image: fallback" />
+
+## API
+
+### Image
+
+<ApiTable name="Image" />

@@ -73,3 +73,8 @@ test('gives every example of the library a short snippet', () => {
     expect(code.length, id).toBeLessThan(source.length);
   }
 });
+
+test('shows the whole source when it finds no component to single out', () => {
+  const source = view('        self.canvas(cx)');
+  expect(snippet(source)).toBe(source.trim());
+});

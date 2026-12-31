@@ -3,15 +3,16 @@ import { createGetUrl } from 'fumadocs-core/source';
 import { release } from './release';
 
 export const appName = 'RuxtUI';
-export const tagline = 'Native interface components for GPUI, in the style of shadcn/ui.';
+export const tagline = 'Native interface components for GPUI, in light and dark themes.';
 export const summary =
-  'RuxtUI is an open source library of native interface components for GPUI, the Rust UI framework from the Zed editor. It follows the design of shadcn/ui.';
+  'RuxtUI is an open source UI component library for GPUI, the Rust framework from the Zed editor. Build native desktop apps with light and dark themes and keyboard navigation.';
 export const docsRoute = '/docs';
 export const componentsRoute = `${docsRoute}/components`;
 export const faqRoute = `${docsRoute}/faq`;
 export const changelogRoute = `${docsRoute}/changelog`;
 export const examplesRoute = '/examples';
 export const createRoute = '/create';
+export const mcpRoute = '/mcp';
 export const feedRoute = '/changelog.xml';
 export const installCommand = 'cargo add ruxtui';
 export const dependencyCommand = `${installCommand} gpui@${release.gpui} gpui_platform@${release.gpui}`;
@@ -50,6 +51,8 @@ export const siteUrl = resolveSiteUrl(process.env);
 export function absoluteUrl(path: string): string {
   return new URL(path, siteUrl).href;
 }
+
+export const mcpUrl = absoluteUrl(mcpRoute);
 
 const getImageUrl = createGetUrl('/og/docs');
 

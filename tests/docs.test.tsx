@@ -106,7 +106,7 @@ test('describes a component page to readers and to search engines', async () => 
   const html = await renderDocs('components', 'button');
   expect(html).toContain('aria-label="Breadcrumb"');
   expect(html).toContain('"@type":"BreadcrumbList"');
-  expect(html).toContain('/components/button.rs');
+  expect(html).not.toContain('/components/button.rs');
   expect(html).not.toContain('"@type":"FAQPage"');
   await expect(renderDocs('missing')).rejects.toThrow('not found');
 }, 20_000);
@@ -126,7 +126,6 @@ test('warns about a component that is not published yet', async () => {
   const page = source.getPage(['components', 'button-group'])!;
   expect((await describePage(page)).component).toMatchObject({
     released: release.components.includes('button-group'),
-    sourceUrl: expect.stringContaining('/button_group.rs'),
   });
   expect(renderToStaticMarkup(<UnreleasedNote />)).toContain(release.version);
 });

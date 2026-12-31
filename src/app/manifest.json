@@ -2,7 +2,7 @@
   "id": "/",
   "name": "RuxtUI",
   "short_name": "RuxtUI",
-  "description": "Native interface components for GPUI, in the style of shadcn/ui.",
+  "description": "Native interface components for GPUI, in light and dark themes.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

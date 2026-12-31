@@ -1,12 +1,12 @@
 ---
 title: Questions and answers
-seoTitle: 'RuxtUI FAQ: platforms, license, GPUI and shadcn/ui'
-description: Short answers about RuxtUI, how it relates to GPUI and shadcn/ui, which platforms it runs on, its license and how ready it is.
+seoTitle: 'RuxtUI FAQ: platforms, license and GPUI'
+description: Short answers about RuxtUI, how it relates to GPUI, which platforms it runs on, its license and how ready it is.
 ---
 
 ## What is RuxtUI?
 
-RuxtUI is an open source library of native interface components for GPUI, written in Rust. It gives a desktop application buttons, fields, selects, dialogs and other controls that follow the design of shadcn/ui, in a light and a dark theme.
+RuxtUI is an open source UI component library for GPUI, written in Rust. It gives a desktop application buttons, fields, selects, dialogs and other controls that share one design, in a light and a dark theme.
 
 ## How do I install RuxtUI?
 
@@ -16,9 +16,9 @@ Run `cargo add ruxtui gpui@0.3.0 gpui_platform@0.3.0` in your project, then call
 
 GPUI is the UI framework that the Zed team created for the Zed editor. It opens windows, lays out elements and draws them on the GPU, but it does not decide how a button or a dialog looks and behaves. RuxtUI builds those controls on top of GPUI. It is an independent project, not made by the Zed team.
 
-## Is RuxtUI a port of shadcn/ui?
+## How do I write RuxtUI code with an AI assistant?
 
-It follows the measurements, the neutral palette and the names of shadcn/ui, but shares no code with it. shadcn/ui is made of React components for web pages. RuxtUI is written in Rust and draws native windows. It is an independent project, not affiliated with shadcn/ui.
+Connect the assistant to the MCP server at `https://ruxtui.com/mcp`, where it can search the components and read their API. A skill teaches it the rest. [AI assistants](/docs/ai) has the commands for Claude Code, Codex, Cursor and VS Code.
 
 ## Which platforms does RuxtUI support?
 

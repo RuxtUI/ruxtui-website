@@ -1,0 +1,90 @@
+---
+title: AI assistants
+seoTitle: Use RuxtUI with AI assistants
+description: Give Claude Code, Codex, Cursor and other assistants the RuxtUI documentation, with an MCP server and a skill.
+---
+
+An assistant that has not seen RuxtUI guesses names and methods. Two things prevent that, and they work together:
+
+- The MCP server lets it search the components, read their API and find icons.
+- The skill teaches it how to write a screen: who keeps the state, how to use the theme and what to check at the end.
+
+Neither one needs an account or a key.
+
+## Connect the MCP server
+
+The address is `https://ruxtui.com/mcp`.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http ruxtui https://ruxtui.com/mcp
+```
+
+### Codex
+
+```bash
+codex mcp add ruxtui --url https://ruxtui.com/mcp
+```
+
+### Cursor
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "ruxtui": { "url": "https://ruxtui.com/mcp" }
+  }
+}
+```
+
+### VS Code
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "ruxtui": { "type": "http", "url": "https://ruxtui.com/mcp" }
+  }
+}
+```
+
+Other assistants that accept a remote server over HTTP take the same address.
+
+### What it can do
+
+| Tool                | Answer                                                                     |
+| ------------------- | -------------------------------------------------------------------------- |
+| `get_started`       | How to set up a project, the rules for writing code and a complete program |
+| `search_components` | The components for a need, such as "confirm before deleting"               |
+| `get_component`     | Usage, examples and the full API of a component or type                    |
+| `search_icons`      | The constants of the icons with a name, such as `IconName::Trash`          |
+
+The server only reads this documentation. It does not see your code: it receives the words that the assistant searches for.
+
+## Install the skill
+
+In the folder of your project, run:
+
+```bash
+npx skills add RuxtUI/ruxtui-core
+```
+
+The command asks which assistants should get it.
+
+In Claude Code, you can install it as a plugin instead:
+
+```bash
+claude plugin marketplace add RuxtUI/ruxtui-core
+claude plugin install ruxtui@ruxtui
+```
+
+## Without installing anything
+
+Every page here is also plain Markdown. Give the assistant one of these addresses:
+
+- [llms.txt](https://ruxtui.com/llms.txt) has the rules and a list of all pages.
+- [llms-full.txt](https://ruxtui.com/llms-full.txt) is the whole documentation in one file.
+- Any page with `.md` at the end, such as `https://ruxtui.com/docs/components/button.md`.
+
+## Check the result
+
+Ask the assistant to run `cargo check` before it finishes. The compiler finds a method that does not exist, and the assistant can correct it by itself.

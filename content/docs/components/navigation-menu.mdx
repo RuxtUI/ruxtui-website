@@ -1,0 +1,36 @@
+---
+title: Navigation Menu
+description: A row with the main places of an application and panels of links.
+---
+
+<Example id="navigation_menu/places" title="Navigation Menu: music" tall="popup" />
+
+## Usage
+
+```rust
+NavigationMenu::new("places", "Main")
+    .item(NavigationItem::new("Home").current(true))
+    .item(
+        NavigationItem::new("Library")
+            .link(NavigationLink::new("Albums").description("Everything you saved."))
+            .link(NavigationLink::new("Artists")),
+    );
+```
+
+It keeps by itself which panel is open. For the commands of a window, use [Menubar](/docs/components/menubar), and for a column of places, use [Sidebar](/docs/components/sidebar).
+
+Tab stops once in the row, and Left and Right move in it. Click, Enter, Space and Down open a panel. While one is open, moving the pointer to another item opens that one. In the panel the arrows and Tab move between the links, and Escape goes back to the row.
+
+## API
+
+### NavigationMenu
+
+<ApiTable name="NavigationMenu" />
+
+### NavigationItem
+
+<ApiTable name="NavigationItem" />
+
+### NavigationLink
+
+<ApiTable name="NavigationLink" />

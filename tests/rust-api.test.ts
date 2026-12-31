@@ -101,6 +101,7 @@ test('reads both palettes of the theme as CSS colors', () => {
     '',
     '    pub fn dark() -> Self {',
     '                input: white().opacity(0.15),',
+    '                charts: [0x338CED, 0xE76624].map(hex),',
     '    }',
   ].join('\r\n');
   expect(parseThemeColors(source)).toEqual({

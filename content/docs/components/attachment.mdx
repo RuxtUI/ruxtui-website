@@ -1,0 +1,26 @@
+---
+title: Attachment
+description: A file that goes with a message or with a form.
+---
+
+<Example id="attachment/states" title="Attachment: states" />
+
+## Usage
+
+```rust
+Attachment::new("report", "report.pdf")
+    .description("PDF, 2.4 MB")
+    .on_remove(|_, _window, _cx| { /* ... */ });
+```
+
+Say its kind and size, or what went wrong, in the description. It is as wide as its content, up to its container.
+
+## API
+
+### Attachment
+
+<ApiTable name="Attachment" />
+
+### AttachmentState
+
+<ApiTable name="AttachmentState" />

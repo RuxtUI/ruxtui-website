@@ -1,0 +1,43 @@
+---
+title: Markdown
+description: Text written in Markdown, with the look of the other components.
+---
+
+<Example id="markdown/document" title="Release notes written in Markdown" tall />
+
+## Usage
+
+```rust
+Markdown::new("notes", "# Release notes\n\nNow with **tables** and [docs](https://ruxtui.com).");
+```
+
+It reads [CommonMark](https://commonmark.org) and the tables, task lists and strikethrough of GitHub. The text takes the width of its container and does not scroll by itself.
+
+Two things are not drawn: HTML shows as it is written, and an image shows as a link with its description.
+
+### Text that is still arriving
+
+Pass the text you have on each render. Text cut at any point can be drawn, such as the answer of an assistant.
+
+### Links
+
+A link opens in the browser, and only `http`, `https` and `mailto` do, because the text may come from someone else.
+
+`on_link` replaces what a link does. It receives the address whatever its scheme is, so check it before you open anything:
+
+```rust
+Markdown::new("help", "Go to the [settings](app:settings).").on_link(|address, _window, _cx| {
+    if address == "app:settings" {
+        println!("open the settings");
+    }
+});
+```
+
+## Keyboard
+
+- Tab moves between the links.
+- Enter opens the link.
+
+## API
+
+<ApiTable name="Markdown" />

@@ -1,0 +1,30 @@
+---
+title: Desktop Notification
+description: A notice from the system, seen outside the window too.
+---
+
+<Example id="desktop_notification/export" title="Desktop Notification: end of a task" />
+
+## Usage
+
+```rust
+fn export_finished(cx: &mut App) {
+    DesktopNotification::new("export", "Export finished")
+        .body("24 photos are ready.")
+        .on_click(|cx| cx.activate(true))
+        .action("Open folder", |_cx| { /* ... */ })
+        .show(cx);
+}
+```
+
+Use it for news that arrive while the user does something else, such as the end of a long task. For news about what the user is doing now, use [Toast](/docs/components/toast).
+
+The system needs to know who sends it: call `App::set_app_identity` when the application starts, before opening a window. Without it, or if the user turned the notifications off, nothing appears, and there is no way to know. The browser shows none.
+
+The library answers the clicks with `App::on_system_notification_response`, so do not set your own handler there.
+
+## API
+
+### DesktopNotification
+
+<ApiTable name="DesktopNotification" />

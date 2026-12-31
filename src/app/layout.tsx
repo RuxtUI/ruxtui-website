@@ -11,7 +11,7 @@ import { appName, developer, siteUrl, summary } from '@/lib/site';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${appName}: native UI components for Rust and GPUI`,
+    default: `${appName}: UI component library for Rust and GPUI`,
     template: `%s | ${appName}`,
   },
   description: summary,

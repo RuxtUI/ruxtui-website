@@ -6,19 +6,22 @@ const component = (name: string) => new RegExp(`<${name}\\b([^>]*?)/>`, 'g');
 const attribute = (attributes: string, name: string) =>
   attributes.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? '';
 
+export function apiTable(name: string): string {
+  const rows = apiRows(name).map(
+    ({ code, docs }) => `| \`${code}\` | ${docs.replace(/\s*\n\s*/g, ' ')} |`,
+  );
+  return [`| ${apiHeading(name)} | Description |`, '|---|---|', ...rows].join('\n');
+}
+
 /** Replaces the interactive parts of a page with text that reads well on its own. */
 export function expandComponents(markdown: string, componentList = ''): string {
   return markdown
     .replace(component('Example'), (_, attributes: string) => {
       return `\`\`\`rust\n${getExample(attribute(attributes, 'id')).source.trimEnd()}\n\`\`\``;
     })
-    .replace(component('ApiTable'), (_, attributes: string) => {
-      const name = attribute(attributes, 'name');
-      const rows = apiRows(name).map(
-        ({ code, docs }) => `| \`${code}\` | ${docs.replace(/\s*\n\s*/g, ' ')} |`,
-      );
-      return [`| ${apiHeading(name)} | Description |`, '|---|---|', ...rows].join('\n');
-    })
+    .replace(component('ApiTable'), (_, attributes: string) =>
+      apiTable(attribute(attributes, 'name')),
+    )
     .replace(component('IconList'), () => icons.map(({ constant }) => `\`${constant}\``).join(', '))
     .replace(component('ComponentGallery'), () => componentList);
 }

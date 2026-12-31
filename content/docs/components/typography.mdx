@@ -1,0 +1,50 @@
+---
+title: Typography
+description: Titles, paragraphs, lists and code for screens with text.
+---
+
+<Example id="typography/article" title="Typography: article" tall />
+
+## Usage
+
+```rust
+Heading::new("title", "Release notes").level(HeadingLevel::One);
+Paragraph::new("Everything that changed since the last version.").variant(ParagraphVariant::Lead);
+TextList::new("changes").items(["New icons", "Faster search"]);
+```
+
+Pick the level of a heading by its place in the page, because screen readers use it to move. Each of them takes the `Styled` methods, for example `.mt_6()`.
+
+## Examples
+
+### Texts
+
+The variants of a paragraph, and a list without an order.
+
+<Example id="typography/variants" title="Typography: texts" tall />
+
+## API
+
+### Heading
+
+<ApiTable name="Heading" />
+
+### Code
+
+<ApiTable name="Code" />
+
+### HeadingLevel
+
+<ApiTable name="HeadingLevel" />
+
+### Paragraph
+
+<ApiTable name="Paragraph" />
+
+### ParagraphVariant
+
+<ApiTable name="ParagraphVariant" />
+
+### TextList
+
+<ApiTable name="TextList" />

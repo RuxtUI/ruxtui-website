@@ -1,0 +1,33 @@
+---
+title: Carousel
+description: A row of slides that shows one or a few at a time.
+---
+
+<Example id="carousel/tour" title="Carousel: one at a time" />
+
+## Usage
+
+```rust
+Carousel::new("tour", "What is new")
+    .slides(["Tabs that split", "Faster search", "New icons"])
+    .current(1)
+    .on_change(|index, _window, _cx| println!("{index}"));
+```
+
+It is controlled: the caller keeps the index of the first slide on screen, passes it to `current` and updates it in `on_change`. It fills the width of its container and is as tall as the tallest slide on screen.
+
+The buttons at the sides and the dots under it move the slides, and so do Left and Right while the focus is inside. Slides out of sight take neither focus nor clicks. It never moves by itself, and it jumps instead of sliding when the application asks GPUI for reduced motion.
+
+## Examples
+
+### Several at a time
+
+The slides share the width.
+
+<Example id="carousel/several" title="Carousel: several at a time" />
+
+## API
+
+### Carousel
+
+<ApiTable name="Carousel" />

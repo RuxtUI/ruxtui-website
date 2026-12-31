@@ -1,0 +1,32 @@
+---
+title: Message
+description: 'One message of a conversation: its bubbles and who wrote it.'
+---
+
+<Example id="message/conversation" title="Message: conversation" tall />
+
+## Usage
+
+```rust
+Message::new("message-1", "Ana Souza")
+    .avatar(Avatar::new("ana", "Ana Souza"))
+    .header("Ana Souza")
+    .bubble(Bubble::new("Are we still on for today?").variant(BubbleVariant::Secondary));
+Message::new("message-2", "You").outgoing(true).bubble(Bubble::new("Yes!"));
+```
+
+Screen readers announce the author and the text of the bubbles. For an answer made of your own elements, add them as children of a [Bubble](/docs/components/bubble) and describe them in its text, or add them here.
+
+## Examples
+
+### Answer of an assistant
+
+A long answer has no bubble and takes the whole width.
+
+<Example id="message/answer" title="Message: answer of an assistant" tall />
+
+## API
+
+### Message
+
+<ApiTable name="Message" />

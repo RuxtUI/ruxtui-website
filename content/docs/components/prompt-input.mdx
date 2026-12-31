@@ -1,0 +1,27 @@
+---
+title: Prompt Input
+description: 'A field for a message, with its files and a button to send.'
+---
+
+<Example id="prompt_input/assistant" title="Prompt Input: with a file" tall />
+
+## Usage
+
+```rust
+let message = cx.new(|cx| Textarea::new("Message", cx).max_rows(6));
+
+PromptInput::new(message)
+    .attachment(Attachment::new("report", "report.pdf"))
+    .running(true)
+    .on_stop(|_window, _cx| { /* ... */ });
+```
+
+Enter sends and Shift+Enter starts a new line. Both Enter and the button make the [Textarea](/docs/components/textarea) emit `InputChange::Submit`, so subscribe to it once. An empty message is not sent, nor is one with a file that is still on its way.
+
+The [Textarea](/docs/components/textarea) brings the size and the invalid and disabled states. Give it `max_rows`, or it grows without end.
+
+## API
+
+### PromptInput
+
+<ApiTable name="PromptInput" />

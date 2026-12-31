@@ -1,0 +1,34 @@
+---
+title: Autocomplete
+description: A text field that suggests how to go on while the user types.
+---
+
+<Example id="autocomplete/cities" title="Autocomplete: free text" tall="popup" />
+
+## Usage
+
+```rust
+let city = cx.new(|cx| Input::new("City", cx));
+
+Autocomplete::new(city)
+    .suggestions(["Berlin", "Lisbon", "London"])
+    .on_select(|index, _window, _cx| println!("{index}"));
+```
+
+It adds a list to an [Input](/docs/components/input), which keeps the text: the user can pick a suggestion or write anything else. For a value that has to come from the list, use [Combobox](/docs/components/combobox).
+
+The list opens while the user types and shows the suggestions with every word of the text, whatever the case and the accents. Up and Down move through it, Enter picks and Escape closes it. Down also opens it. Enter without a suggestion submits the field, as usual. Picking one emits `InputChange::Change` like typing does.
+
+## Examples
+
+### Suggestions from the text
+
+The list is built from what the user types, so it is not filtered again.
+
+<Example id="autocomplete/email" title="Autocomplete: suggestions from the text" tall="popup" />
+
+## API
+
+### Autocomplete
+
+<ApiTable name="Autocomplete" />

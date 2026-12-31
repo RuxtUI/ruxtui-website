@@ -6,7 +6,6 @@ import {
   changelogRoute,
   changelogUrl,
   componentsRoute,
-  coreUrl,
   docsRoute,
   getPageImageUrl,
   websiteUrl,
@@ -25,7 +24,7 @@ export interface PageDetails {
   image: string;
   modified: Date | undefined;
   editUrl: string;
-  component: { example: string | undefined; released: boolean; sourceUrl: string } | undefined;
+  component: { example: string | undefined; released: boolean } | undefined;
 }
 
 /** Everything about a page that its layout, metadata, social image and Markdown share. */
@@ -52,15 +51,13 @@ export async function describePage(page: DocsPage): Promise<PageDetails> {
     };
   }
   details.crumbs.splice(1, 0, { name: 'Components', url: componentsRoute });
-  const slug = page.slugs[1];
   return {
     ...details,
     fullTitle: `${title} component for GPUI`,
     fullDescription: `${description} A native ${title} component for GPUI apps in Rust, with a live preview, examples and the full API.`,
     component: {
       example: await firstExample(page),
-      released: isReleased(slug),
-      sourceUrl: `${coreUrl}/blob/develop/crates/ruxtui/src/components/${slug.replaceAll('-', '_')}.rs`,
+      released: isReleased(page.slugs[1]),
     },
   };
 }

@@ -7,7 +7,7 @@ import { THEME_FONTS } from '@/lib/theme-fonts';
 
 const title = 'Create a theme for your GPUI app';
 const description =
-  'Pick the colors, corners and font of RuxtUI, see them on the components, check the contrast and copy the Rust code of the theme.';
+  'Pick the colors, corners and font of RuxtUI, see them on the components and copy the Rust code of the theme.';
 
 export const metadata: Metadata = {
   title,
