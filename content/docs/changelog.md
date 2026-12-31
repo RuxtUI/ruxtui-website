@@ -4,7 +4,7 @@ seoTitle: RuxtUI changelog
 description: What each version of RuxtUI adds, changes and fixes, and what comes in the next one.
 ---
 
-## Next version
+## 0.4.1 - 2026-12-31
 
 ### Added
 

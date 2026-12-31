@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "date": "2026-12-31",
   "gpui": "0.3.0",
   "rust": "1.100",
@@ -81,6 +81,7 @@
     "resizable",
     "scroll-area",
     "select",
+    "selectable-text",
     "separator",
     "settings",
     "sheet",
