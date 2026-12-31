@@ -172,6 +172,15 @@ test('animates the logo only while it is on screen', async ({ page }) => {
   const wave = () =>
     page.evaluate(() => document.querySelector('[data-paused]')!.getAnimations()[0]?.playState);
   await expect.poll(wave).toBe('running');
+  // Any other property makes the browser paint on every frame, which is slow on phones.
+  const animated = await page.evaluate(() => {
+    const { effect } = document.querySelector('[data-paused]')!.getAnimations()[0];
+    const timing = ['offset', 'computedOffset', 'easing', 'composite'];
+    return (effect as KeyframeEffect)
+      .getKeyframes()
+      .flatMap((frame) => Object.keys(frame).filter((key) => !timing.includes(key)));
+  });
+  expect(new Set(animated)).toEqual(new Set(['transform']));
   await page.evaluate(() => scrollTo(0, 4000));
   await expect.poll(wave).toBe('paused');
   await page.evaluate(() => scrollTo(0, 0));
