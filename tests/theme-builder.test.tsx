@@ -180,7 +180,6 @@ test('applies each choice to the drawings and to the code', () => {
   expect(board.style.getPropertyValue('--s-primary')).toBe(`#${COLORS.Blue.light}`);
   fireEvent.change(screen.getByLabelText('Radius'), { target: { value: '7' } });
   expect(code()).toContain('theme.radius = px(7.);');
-  expect(screen.getByText('Comes with RuxtUI.')).toBeDefined();
   const pickFont = (value: string) =>
     fireEvent.change(screen.getByLabelText('Font'), { target: { value } });
   pickFont('System');
@@ -190,7 +189,6 @@ test('applies each choice to the drawings and to the code', () => {
   expect(screen.getByText(/Your app carries its files/)).toBeDefined();
   fireEvent.change(screen.getByLabelText('Any other color'), { target: { value: '#ffee00' } });
   expect(code()).toContain('theme.colors.primary = rgb(0xFFEE00)');
-  expect(screen.getByText(/too low/)).toBeDefined();
 
   press('Dark');
   expect(code()).toContain('Theme::dark()');

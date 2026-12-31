@@ -9,7 +9,6 @@ import { Segmented } from './segmented';
 import {
   BASES,
   COLORS,
-  contrast,
   DEFAULTS,
   FONT_GROUPS,
   MAX_RADIUS,
@@ -71,21 +70,6 @@ function StyleIcon({ radius, line = 0, lines, window, card }: (typeof STYLES)[St
   );
 }
 
-function Contrast({ name, ratio, minimum }: { name: string; ratio: number; minimum: number }) {
-  const enough = ratio >= minimum;
-  return (
-    <div className="flex justify-between gap-3">
-      <dt className="text-fd-muted-foreground">{name}</dt>
-      <dd
-        className={`font-medium tabular-nums ${enough ? '' : 'text-[#d4000a] dark:text-[#ff6467]'}`}
-      >
-        {/* Rounded down, so that a ratio below the minimum never looks like it. */}
-        {(Math.floor(ratio * 10) / 10).toFixed(1)}:1, {enough ? 'good' : 'too low'}
-      </dd>
-    </div>
-  );
-}
-
 function sampleVariables(
   colors: Record<string, string>,
   radius: number,
@@ -114,8 +98,9 @@ function sampleVariables(
   } as CSSProperties;
 }
 
-function fontHint(font: FontName): string {
-  if (font === 'Geist') return 'Comes with RuxtUI.';
+/** Nothing to say about the font that comes with RuxtUI. */
+function fontHint(font: FontName): string | undefined {
+  if (font === 'Geist') return undefined;
   if (font === 'System') return 'The font of each system, such as Segoe UI on Windows.';
   return 'Your app carries its files. The code shows how.';
 }
@@ -178,7 +163,7 @@ export function ThemeBuilder({ fonts, children }: ThemeBuilderProps) {
               </button>
             ))}
           </div>
-          <p aria-live="polite" className={HINT}>
+          <p aria-live="polite" className={`${HINT} empty:hidden`}>
             {STYLES[style].about}
           </p>
         </Part>
@@ -279,21 +264,6 @@ export function ThemeBuilder({ fonts, children }: ThemeBuilderProps) {
           <p aria-live="polite" className={HINT}>
             {fontHint(font)}
           </p>
-        </Part>
-
-        <Part title="Contrast">
-          <dl className="flex flex-col gap-1 text-[0.8125rem] leading-5">
-            <Contrast
-              name="Text on primary"
-              ratio={contrast(colors.primary, colors.primary_foreground)}
-              minimum={4.5}
-            />
-            <Contrast
-              name="Primary on the window"
-              ratio={contrast(colors.primary, colors.background)}
-              minimum={3}
-            />
-          </dl>
         </Part>
 
         <div className="sticky bottom-0 flex flex-col gap-2.5 rounded-b-[14px] border-t bg-fd-background px-4 py-3.5 text-sm font-medium">
