@@ -1,0 +1,78 @@
+---
+title: Dock
+description: Panels that the user arranges, with tabs that move and groups that split and resize.
+---
+
+<Example id="dock/workspace" title="Workspace with files, an editor and a terminal" tall="extra" />
+
+## Usage
+
+The `DockLayout` says where each panel goes, by its id. The numbers are percentages.
+
+```rust
+let layout = DockLayout::row([
+    (30., DockLayout::tabs(["files"])),
+    (70., DockLayout::tabs(["editor", "preview"])),
+]);
+Dock::new("workspace", "Workspace", layout)
+    .panels([
+        DockPanel::new("files", "Files").child("Files"),
+        DockPanel::new("editor", "Editor").child("Editor"),
+        DockPanel::new("preview", "Preview").closable(true).child("Preview"),
+    ])
+    .on_change(|layout, _window, _cx| println!("{layout:?}"));
+```
+
+Your view keeps the layout and takes the new one in `on_change`. The dock fills its container, which needs a height.
+
+Drag a tab to another row to put it there, or to an edge of a group to make a new group on that side. Drag the line between two groups to resize them.
+
+Only the panel on screen of each group is drawn. Keep what the user types in the entities of your application.
+
+### Opening and closing panels
+
+A `closable` panel leaves the layout when the user closes it. Open it again from a menu:
+
+```rust
+let mut layout = DockLayout::tabs(["editor"]);
+if !layout.contains("terminal") {
+    layout.open("terminal");
+}
+```
+
+`open` also brings a panel that is already in the layout to the front. `empty` is what shows while no panel is open.
+
+### Saving the layout
+
+`DockLayout` is an enum with public parts and no reference to the window. Write it to a file when it changes, and the application opens as the user left it.
+
+## Keyboard
+
+Each row of tabs is one stop for Tab, and so is each line between groups.
+
+| Keys                                     | Action                                                        |
+| ---------------------------------------- | ------------------------------------------------------------- |
+| Left, Right, Home, End                   | Open another tab                                              |
+| Alt+Shift with an arrow                  | Split the group, or take a lone panel to the group next to it |
+| Ctrl+Shift+Page Up, Ctrl+Shift+Page Down | Move the tab in its row                                       |
+| Delete, Ctrl+W (Cmd+W on macOS)          | Close the panel, when it is `closable`                        |
+| Escape                                   | Give up on a drag                                             |
+| Arrows on a line between groups          | Resize them                                                   |
+
+## API
+
+### Dock
+
+<ApiTable name="Dock" />
+
+### DockLayout
+
+<ApiTable name="DockLayout" />
+
+### DockPanel
+
+<ApiTable name="DockPanel" />
+
+### DockSide
+
+<ApiTable name="DockSide" />

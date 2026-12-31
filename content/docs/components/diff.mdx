@@ -1,0 +1,41 @@
+---
+title: Diff
+description: The lines that changed between two versions of a text.
+---
+
+<Example id="diff/file" title="Changes in a file" tall />
+
+## Usage
+
+Give it the text before and after. It finds the lines that changed.
+
+```rust
+Diff::new("changes", "port = 80\n", "port = 8080\n").title("server.toml");
+```
+
+Removed lines have a minus sign and added lines have a plus sign, so the colors are not the only difference.
+
+### Lines around a change
+
+It shows 3 unchanged lines around each change, and says how many it left out. `context` changes that:
+
+```rust
+let (before, after) = ("a\nb\nc\n", "a\nb\nd\n");
+Diff::new("all", before, after).context(usize::MAX);
+```
+
+## Examples
+
+### While the user types
+
+<Example id="diff/live" title="Changes of a note that is not saved" tall />
+
+## API
+
+### Diff
+
+<ApiTable name="Diff" />
+
+### DiffNames
+
+<ApiTable name="DiffNames" />

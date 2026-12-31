@@ -1,6 +1,6 @@
 ---
 title: Data Table
-description: A table for large lists, with sorting, selection and columns that resize.
+description: Table for large lists, with sorting, selection, editing and column resizing.
 ---
 
 <Example id="data_table/people" title="Data table with sorting, selection and a filter" tall />
@@ -40,6 +40,26 @@ With `on_selection_change` the rows are selectable, one at a time. With `multipl
 
 The selection holds positions of rows. When you sort or filter, keep the selection by the id of your data and map it to positions, as the first example does.
 
+## Editing
+
+Mark a column with `editable` and change your data in `on_edit`, which gives the row, the column and the new text. The table keeps nothing: refuse a value by leaving your data as it was.
+
+```rust
+DataTable::new("stock", "Stock", 2, |row, column, _window, _cx| {
+    [["Mouse", "$39"], ["Webcam", "$74"]][row][column]
+})
+.column(DataTableColumn::new("Product"))
+.column(DataTableColumn::new("Price").editable())
+.edit_text(|row, _column, _window, _cx| ["39", "74"][row])
+.on_edit(|edit, _window, _cx| println!("row {}: {}", edit.row, edit.value));
+```
+
+The field starts with the text of the cell. `edit_text` gives it another one, for a cell that shows a currency or a unit.
+
+In these columns, Enter and a double click edit the cell instead of calling `on_activate`.
+
+<Example id="data_table/editable" title="Stock with cells that the user edits" tall />
+
 ## Keyboard
 
 | Keys                       | Action                                      |
@@ -55,10 +75,22 @@ The selection holds positions of rows. When you sort or filter, keep the selecti
 
 The table is one stop for Tab.
 
+In a column marked as `editable`:
+
+| Keys             | Action                                              |
+| ---------------- | --------------------------------------------------- |
+| Enter, F2        | Edit the cell                                       |
+| Any character    | Edit the cell, and replace its text                 |
+| Enter, in a cell | Save and go to the row below                        |
+| Tab, Shift+Tab   | While editing, save and go to the next cell or back |
+| Escape           | Give up on the edit                                 |
+
+Leaving the cell saves it too.
+
 ## Limits
 
 - All rows have the same height, and a cell shows one line.
-- There are no pinned columns, column reordering or cell editing.
+- There are no pinned columns or column reordering.
 - There is no range selection with Shift.
 - A control inside a cell is not reached with the keys of the table.
 - With no rows the table does not scroll sideways.
@@ -80,6 +112,10 @@ Click a row to select it, press Enter or double click to open it, and drag the e
 ### DataTableColumn
 
 <ApiTable name="DataTableColumn" />
+
+### DataTableEdit
+
+<ApiTable name="DataTableEdit" />
 
 ### SortDirection
 

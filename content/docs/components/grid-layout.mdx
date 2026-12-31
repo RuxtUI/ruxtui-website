@@ -1,0 +1,58 @@
+---
+title: Grid Layout
+description: Panels that the user moves and resizes, as in a dashboard.
+---
+
+<Example id="grid_layout/dashboard" title="Dashboard with five panels" tall />
+
+## Usage
+
+Each panel has an area, in columns and rows that count from 0: first column, first row, width and height.
+
+```rust
+GridLayout::new("dashboard", "Dashboard")
+    .panels([
+        GridPanel::new("sales", "Sales", GridArea::new(0, 0, 8, 3)).child("$ 12,400"),
+        GridPanel::new("orders", "Orders", GridArea::new(8, 0, 4, 3)).child("84"),
+    ])
+    .on_change(|areas, _window, _cx| println!("{areas:?}"));
+```
+
+Your view keeps the areas. `on_change` gives the new area of every panel, in the order of `panels`. The other panels make room for the one that moves, and panels go up to fill what is empty.
+
+The grid has 12 columns and is as wide as its container. `columns` and `row_height` change the size of the cells, and `min_size` stops a panel from getting too small.
+
+### Narrow windows
+
+Use one column and `disabled`. The panels go one under the other, and the areas that you keep do not change:
+
+```rust
+let narrow = window.viewport_size().width < px(640.);
+GridLayout::new("dashboard", "Dashboard")
+    .columns(if narrow { 1 } else { 12 })
+    .disabled(narrow);
+```
+
+## Keyboard
+
+Each panel has a handle in its title, which is a stop for Tab.
+
+| Keys              | Action            |
+| ----------------- | ----------------- |
+| Arrows            | Move the panel    |
+| Shift with arrows | Resize the panel  |
+| Escape            | Give up on a drag |
+
+## API
+
+### GridLayout
+
+<ApiTable name="GridLayout" />
+
+### GridPanel
+
+<ApiTable name="GridPanel" />
+
+### GridArea
+
+<ApiTable name="GridArea" />

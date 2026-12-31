@@ -8,12 +8,20 @@ import { getExample } from '@/lib/core';
 interface ExampleProps {
   id: string;
   title: string;
-  /** Tall examples, such as a card with a form. `popup` leaves more room below than above. */
-  tall?: boolean | 'popup';
+  /**
+   * Tall examples, such as a card with a form. `popup` leaves more room below than above, and
+   * `extra` fits what fills a window.
+   */
+  tall?: boolean | 'popup' | 'extra';
 }
 
 // The preview is centered, so hiding its top moves the component up.
 const POPUP = '-mt-64 h-[42rem]';
+
+const heightOf = (tall: ExampleProps['tall']) => {
+  if (tall === 'extra') return 'h-[33rem]';
+  return tall ? 'h-[26rem]' : 'h-64';
+};
 
 const CODE = 'my-0 rounded-none border-0 bg-transparent shadow-none';
 const VIEWPORT = { className: 'max-h-96' };
@@ -25,7 +33,7 @@ export function Example({ id, title, tall = false }: ExampleProps) {
     <PreviewTabs
       title={title}
       preview={
-        <div className={`overflow-hidden ${tall ? 'h-[26rem]' : 'h-64'}`}>
+        <div className={`overflow-hidden ${heightOf(tall)}`}>
           <Preview
             example={id}
             title={`${title} preview`}
