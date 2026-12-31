@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1560 -1642 3744 3942">
+  <defs>
+    <g id="mark">
+      <path d="M66 4H413A148 148 0 0 1 453 295L619 461H524L340 277L384 233H413A81 81 0 0 0 413 71H227L293 136L245 183Z" />
+      <path d="M11 138H107L221 251L336 138H432L108 461H12L173 299Z" />
+      <path d="M19 513H612V653H19Z" />
+    </g>
+    <radialGradient id="fade" gradientUnits="userSpaceOnUse" cx="312" cy="329" r="1872">
+      <stop offset="0.25" stop-color="#fff" />
+      <stop offset="0.98" stop-color="#fff" stop-opacity="0" />
+    </radialGradient>
+    <!-- Each outline covers the one before, so only its edge stays white. -->
+    <mask id="lines" maskUnits="userSpaceOnUse" x="-1560" y="-1642" width="3744" height="3942" stroke-linejoin="round">
+      <use href="#mark" stroke="#fff" stroke-width="3317" />
+      <use href="#mark" stroke="#000" stroke-width="3314" />
+      <use href="#mark" stroke="#fff" stroke-width="3065" />
+      <use href="#mark" stroke="#000" stroke-width="3062" />
+      <use href="#mark" stroke="#fff" stroke-width="2829" />
+      <use href="#mark" stroke="#000" stroke-width="2826" />
+      <use href="#mark" stroke="#fff" stroke-width="2609" />
+      <use href="#mark" stroke="#000" stroke-width="2606" />
+      <use href="#mark" stroke="#fff" stroke-width="2401" />
+      <use href="#mark" stroke="#000" stroke-width="2398" />
+      <use href="#mark" stroke="#fff" stroke-width="2205" />
+      <use href="#mark" stroke="#000" stroke-width="2202" />
+      <use href="#mark" stroke="#fff" stroke-width="2021" />
+      <use href="#mark" stroke="#000" stroke-width="2018" />
+      <use href="#mark" stroke="#fff" stroke-width="1849" />
+      <use href="#mark" stroke="#000" stroke-width="1846" />
+      <use href="#mark" stroke="#fff" stroke-width="1689" />
+      <use href="#mark" stroke="#000" stroke-width="1686" />
+      <use href="#mark" stroke="#fff" stroke-width="1537" />
+      <use href="#mark" stroke="#000" stroke-width="1534" />
+      <use href="#mark" stroke="#fff" stroke-width="1395" />
+      <use href="#mark" stroke="#000" stroke-width="1392" />
+      <use href="#mark" stroke="#fff" stroke-width="1261" />
+      <use href="#mark" stroke="#000" stroke-width="1258" />
+      <use href="#mark" stroke="#fff" stroke-width="1135" />
+      <use href="#mark" stroke="#000" stroke-width="1132" />
+      <use href="#mark" stroke="#fff" stroke-width="1017" />
+      <use href="#mark" stroke="#000" stroke-width="1014" />
+      <use href="#mark" stroke="#fff" stroke-width="907" />
+      <use href="#mark" stroke="#000" stroke-width="904" />
+      <use href="#mark" stroke="#fff" stroke-width="803" />
+      <use href="#mark" stroke="#000" stroke-width="800" />
+      <use href="#mark" stroke="#fff" stroke-width="705" />
+      <use href="#mark" stroke="#000" stroke-width="702" />
+      <use href="#mark" stroke="#fff" stroke-width="613" />
+      <use href="#mark" stroke="#000" stroke-width="610" />
+      <use href="#mark" stroke="#fff" stroke-width="527" />
+      <use href="#mark" stroke="#000" stroke-width="524" />
+      <use href="#mark" stroke="#fff" stroke-width="447" />
+      <use href="#mark" stroke="#000" stroke-width="444" />
+      <use href="#mark" stroke="#fff" stroke-width="371" />
+      <use href="#mark" stroke="#000" stroke-width="368" />
+      <use href="#mark" stroke="#fff" stroke-width="299" />
+      <use href="#mark" stroke="#000" stroke-width="296" />
+      <use href="#mark" stroke="#fff" stroke-width="233" />
+      <use href="#mark" stroke="#000" stroke-width="230" />
+      <use href="#mark" stroke="#fff" stroke-width="169" />
+      <use href="#mark" stroke="#000" stroke-width="166" />
+      <use href="#mark" stroke="#fff" stroke-width="111" />
+      <use href="#mark" stroke="#000" stroke-width="108" />
+      <use href="#mark" stroke="#fff" stroke-width="55" />
+      <use href="#mark" stroke="#000" stroke-width="52" />
+    </mask>
+  </defs>
+  <rect x="-1560" y="-1642" width="3744" height="3942" fill="url(#fade)" mask="url(#lines)" />
+</svg>

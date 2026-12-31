@@ -1,56 +1,107 @@
-@property --ring-reach {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 42%;
-}
-
-@property --pointer-x {
-  syntax: '<length-percentage>';
-  inherits: false;
-  initial-value: -50%;
-}
-
-@property --pointer-y {
-  syntax: '<length-percentage>';
-  inherits: false;
-  initial-value: -50%;
-}
-
+/*
+ * The drawing is a still mask and the lights behind it only move with `transform`. The browser
+ * then paints each layer once: a phone cannot paint the rings again on every frame.
+ */
 .rings {
-  mask-image: radial-gradient(circle closest-side, #000 25%, transparent 98%);
+  --drawing: 78rem;
+
+  width: min(100vw, var(--drawing));
+  height: calc(var(--drawing) * 3942 / 3744);
+  mask: url('/images/logo-rings.svg') center / var(--drawing) auto no-repeat;
+}
+
+@media (min-width: 64rem) {
+  .rings {
+    --drawing: calc(6 * clamp(20rem, 28vw, 30rem));
+  }
 }
 
 /*
- * Shows the orange rings where the wave is and around the pointer. The gradients are not in
- * variables, because the drawing would inherit them and recompute its style on every frame.
+ * A small layer that grows costs less memory than one with the size of the drawing. The band of
+ * light keeps its width while the wave grows, so wider bands, drawn for a small wave, fade away.
  */
-.glow {
-  mask-image:
-    radial-gradient(
-      circle closest-side,
-      transparent calc(var(--ring-reach) - 16%),
-      #000 var(--ring-reach),
-      transparent calc(var(--ring-reach) + 3%)
-    ),
-    radial-gradient(circle 15rem at var(--pointer-x) var(--pointer-y), #000, transparent);
-  animation: wave 7s cubic-bezier(0.25, 0.5, 0.5, 1) infinite;
+.wave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--drawing) / 4);
+  aspect-ratio: 1;
+  margin: calc(var(--drawing) / -8);
+  background: radial-gradient(closest-side, transparent 75%, #f15322 89.3%, transparent 92%);
+  transform: scale(1.88);
+  animation: grow 7s cubic-bezier(0.25, 0.5, 0.5, 1) infinite;
 }
 
-.glow[data-paused='true'] {
+.wave::before,
+.wave::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  animation: 7s linear infinite;
+}
+
+.wave::before {
+  background: radial-gradient(closest-side, transparent 60.7%, #f15322 89.3%, transparent 94.6%);
+  animation-name: fade-middle;
+}
+
+.wave::after {
+  background: radial-gradient(closest-side, transparent 12%, #f15322 89.3%, transparent);
+  opacity: 0.32;
+  animation-name: fade-start;
+}
+
+.wave[data-paused='true'],
+.wave[data-paused='true']::before,
+.wave[data-paused='true']::after {
   animation-play-state: paused;
 }
 
-@keyframes wave {
+.pointer {
+  position: absolute;
+  top: -15rem;
+  left: -15rem;
+  width: 30rem;
+  height: 30rem;
+  background: radial-gradient(closest-side, #f15322, transparent);
+  transform: translate(var(--pointer-x, -15rem), var(--pointer-y, -15rem));
+}
+
+@keyframes grow {
   from {
-    --ring-reach: 8%;
+    transform: scale(0.358);
   }
   to {
-    --ring-reach: 116%;
+    transform: scale(5.197);
+  }
+}
+
+@keyframes fade-start {
+  0%,
+  7.9% {
+    opacity: 1;
+  }
+  20.4%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-middle {
+  0%,
+  20.4% {
+    opacity: 1;
+  }
+  57.4%,
+  100% {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glow {
+  .wave,
+  .wave::before,
+  .wave::after {
     animation: none;
   }
 }
