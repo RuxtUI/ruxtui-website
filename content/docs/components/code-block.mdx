@@ -1,0 +1,33 @@
+---
+title: Code Block
+description: Code to read and copy, with line numbers and colors.
+---
+
+<Example id="code_block/file" title="Rust function with line numbers and colors" />
+
+## Usage
+
+```rust
+CodeBlock::new("example", "fn main() {\n    println!(\"Hello\");\n}")
+    .title("main.rs")
+    .line_numbers(1);
+```
+
+The block is as tall as the code, and long lines scroll to the side. A button copies the whole code.
+
+`line_numbers` takes the number of the first line, for a part taken from the middle of a file.
+
+### Colors
+
+RuxtUI does not know any language. Pass what a highlighter found to `highlights`, as positions in bytes with a style, in order:
+
+```rust
+let keyword = HighlightStyle::color(cx.theme().colors.info);
+CodeBlock::new("example", "let total = 3;").highlights([(0..3, keyword)]);
+```
+
+To let the user write the code, use [Code Editor](/docs/components/code-editor). For a word or a command inside a text, use `Code` from [Typography](/docs/components/typography).
+
+## API
+
+<ApiTable name="CodeBlock" />

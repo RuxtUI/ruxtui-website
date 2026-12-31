@@ -11,7 +11,7 @@ export const componentsRoute = `${docsRoute}/components`;
 export const faqRoute = `${docsRoute}/faq`;
 export const changelogRoute = `${docsRoute}/changelog`;
 export const examplesRoute = '/examples';
-export const createRoute = '/create';
+export const customizeRoute = '/customize';
 export const mcpRoute = '/mcp';
 export const feedRoute = '/changelog.xml';
 export const installCommand = 'cargo add ruxtui';
@@ -35,7 +35,7 @@ export const mainLinks = [
   { text: 'Docs', url: docsRoute },
   { text: 'Components', url: componentsRoute },
   { text: 'Examples', url: examplesRoute },
-  { text: 'Create', url: createRoute },
+  { text: 'Customize', url: customizeRoute },
   { text: 'FAQ', url: faqRoute },
 ];
 

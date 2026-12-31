@@ -9,9 +9,9 @@ import { getExample } from '@/lib/core';
 import { SCREENS } from '@/lib/screens';
 import { examplesRoute } from '@/lib/site';
 
-const title = 'Example screens for GPUI apps';
+const title = 'Example applications for GPUI';
 const description =
-  'Four parts of a desktop app in Rust, built only with RuxtUI: a file list, preferences, a sign in form and a system monitor. Run them and copy the code.';
+  'Four desktop applications in Rust, built only with RuxtUI: a code editor, a sales dashboard, an AI assistant and a mail client. Run them and copy the code.';
 
 export const metadata: Metadata = {
   title,
@@ -30,11 +30,11 @@ export default async function ExamplesPage() {
     <div className="flex flex-1 flex-col">
       <div className="page-width border-b pt-14 pb-12 sm:pt-18">
         <h1 className="text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-balance">
-          Complete screens to start from
+          Applications to start from
         </h1>
         <p className="mt-5 max-w-160 text-lg leading-7 text-pretty text-fd-muted-foreground">
-          Four parts of a desktop app, built only with RuxtUI. Copy the one you need and put your
-          own data in it.
+          Four desktop applications, built only with RuxtUI. Use them here, then copy the code and
+          put your own data in it.
         </p>
         <nav aria-label="Examples" className="mt-7 flex flex-wrap gap-2">
           {SCREENS.map(({ id, title: name }) => (
@@ -48,14 +48,13 @@ export default async function ExamplesPage() {
           ))}
         </nav>
       </div>
-      <div className="page-width grid gap-x-6 gap-y-16 pt-14 pb-20 min-[67.5rem]:grid-cols-2">
-        {SCREENS.map(({ id, title: name, description: text, example, wide, uses }) => (
+      <div className="page-width grid gap-x-6 gap-y-16 pt-14 pb-20">
+        {SCREENS.map(({ id, title: name, description: text, example, uses }) => (
           <ScreenExample
             key={id}
             id={id}
             title={name}
             description={text}
-            wide={wide}
             preview={
               <Preview
                 example={example}

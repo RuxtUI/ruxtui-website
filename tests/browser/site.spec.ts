@@ -2,7 +2,10 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const button = '/docs/components/button';
 const ready = (page: Page) =>
-  page.getByRole('button', { name: /Use this preview with the keyboard/ }).first();
+  page
+    .locator('div:has(> iframe)')
+    .first()
+    .getByRole('button', { name: /Use this preview with the keyboard/ });
 
 test('goes from the home page to a component', async ({ page }) => {
   await page.goto('/');
@@ -94,7 +97,7 @@ test('scrolls the page with the pointer over a preview', async ({ page }) => {
 for (const path of [
   '/',
   '/examples',
-  '/create',
+  '/customize',
   '/docs/installation',
   '/docs/faq',
   '/docs/components',
@@ -214,7 +217,7 @@ test('centers the footer on a phone, with the badge between the links and the si
   expect(Math.abs(center(signature) - middle)).toBeLessThanOrEqual(1);
 });
 
-for (const path of ['/', '/create', '/docs/faq', '/docs/components/button']) {
+for (const path of ['/', '/customize', '/docs/faq', '/docs/components/button']) {
   test(`opens other sites in a new tab: ${path}`, async ({ page }) => {
     await page.goto(path);
     const external = page.locator('a[href^="http"]');
@@ -241,20 +244,20 @@ test('finds an icon and copies its name', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('IconName::GitBranchPlus');
 });
 
-test('runs a complete screen and shows its code', async ({ page }) => {
-  await page.goto('/examples#files');
-  const files = page.getByRole('region', { name: 'Files' });
-  await expect(files.getByRole('button', { name: /Use this preview/ })).toBeAttached({
+test('runs a complete application and shows its code', async ({ page }) => {
+  await page.goto('/examples#editor');
+  const editor = page.getByRole('region', { name: 'Code editor' });
+  await expect(editor.getByRole('button', { name: /Use this preview/ })).toBeAttached({
     timeout: 30_000,
   });
-  await files.getByRole('button', { name: 'Code' }).click();
-  await expect(files.getByText('pub struct Files')).toBeVisible();
+  await editor.getByRole('button', { name: 'Code' }).click();
+  await expect(editor.getByText('pub struct Editor')).toBeVisible();
 });
 
 test('creates a theme and copies its Rust code', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/create');
+  await page.goto('/customize');
   await page.getByRole('button', { name: 'Teal' }).click();
   await page.getByRole('button', { name: 'Rivet' }).click();
   await page.getByRole('button', { name: 'Get code' }).click();

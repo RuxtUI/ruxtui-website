@@ -241,6 +241,40 @@ const DRAWINGS: Record<string, ReactNode> = {
       </span>
     </div>
   ),
+  'code-block': (
+    <div className={`${SURFACE} w-52 overflow-hidden`}>
+      <span className={`flex items-center justify-between border-b px-3 py-1.5 ${MUTED}`}>
+        main.rs <Copy className="size-3.5" />
+      </span>
+      <div className="flex gap-3 p-3 font-mono">
+        <span className={`flex flex-col gap-1 ${MUTED}`}>
+          <span>1</span>
+          <span>2</span>
+        </span>
+        <span className="flex flex-col gap-1">
+          <span>let a = 2;</span>
+          <span>let b = 3;</span>
+        </span>
+      </div>
+    </div>
+  ),
+  'code-editor': (
+    <div className={`${SURFACE} flex w-52 gap-3 p-3 font-mono`}>
+      <span className={`flex flex-col gap-1 ${MUTED}`}>
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+      </span>
+      <span className="flex flex-col gap-1">
+        <span>fn main() &#123;</span>
+        <span className="flex items-center pl-4">
+          run()
+          <span className="ml-px h-3.5 w-px bg-fd-foreground" />
+        </span>
+        <span>&#125;</span>
+      </span>
+    </div>
+  ),
   collapsible: (
     <div className="flex w-44 flex-col gap-2">
       <span className="flex items-center justify-between font-medium">
@@ -366,6 +400,34 @@ const DRAWINGS: Record<string, ReactNode> = {
       </div>
     </div>
   ),
+  diff: (
+    <div className={`${SURFACE} w-48 overflow-hidden py-1.5 font-mono`}>
+      <span className={`flex gap-3 px-3 py-1 ${MUTED}`}>
+        <span className="w-2" /> [server]
+      </span>
+      <span className="flex gap-3 bg-red-600/10 px-3 py-1 text-red-700 dark:bg-red-400/15 dark:text-red-400">
+        <span className="w-2">-</span> port = 80
+      </span>
+      <span className="flex gap-3 bg-green-600/10 px-3 py-1 text-green-800 dark:bg-green-400/15 dark:text-green-400">
+        <span className="w-2">+</span> port = 8080
+      </span>
+    </div>
+  ),
+  dock: (
+    <div className={`${SURFACE} flex h-28 w-52 overflow-hidden`}>
+      <div className="flex w-16 flex-col gap-2 border-r">
+        <span className="border-b bg-fd-muted px-2 py-1 font-medium">Files</span>
+        <span className={`${LINE} mx-2`} />
+        <span className={`${LINE} mr-5 ml-2`} />
+      </div>
+      <div className="flex flex-1 flex-col">
+        <span className="border-b bg-fd-muted px-2 py-1 font-medium">Editor</span>
+        <span className="flex-1" />
+        <span className="border-y bg-fd-muted px-2 py-1 font-medium">Terminal</span>
+        <span className={`${LINE} m-2 w-1/2`} />
+      </div>
+    </div>
+  ),
   'document-tabs': (
     <div className={`${SURFACE} w-52 overflow-hidden`}>
       <div className="flex border-b bg-fd-muted">
@@ -449,6 +511,35 @@ const DRAWINGS: Record<string, ReactNode> = {
       <ChevronDown className="size-3.5 rotate-180" />
       <ChevronDown className="size-3.5" />
       <X className="size-3.5" />
+    </div>
+  ),
+  form: (
+    <div className="flex w-44 flex-col gap-2.5">
+      <span className="font-medium">Name</span>
+      <span className={`${SURFACE} px-2.5 py-1.5`}>Ana Souza</span>
+      <span className="flex items-center gap-2">
+        <span className={`size-4 rounded-sm p-0.5 ${PRIMARY}`}>
+          <Check className="size-3" />
+        </span>
+        Accept the terms
+      </span>
+      <span className={`${SOLID} self-start`}>Submit</span>
+    </div>
+  ),
+  'grid-layout': (
+    <div className="grid h-28 w-48 grid-cols-3 grid-rows-2 gap-2">
+      <span className={`${SURFACE} col-span-2 flex items-start gap-1 p-2 font-medium`}>
+        <GripVertical className="size-3.5" /> Sales
+      </span>
+      <span className={`${SURFACE} p-2`}>
+        <span className={`${LINE} block w-4/5`} />
+      </span>
+      <span className={`${SURFACE} p-2`}>
+        <span className={`${LINE} block w-3/5`} />
+      </span>
+      <span className={`${SURFACE} col-span-2 p-2`}>
+        <span className={`${LINE} block w-1/2`} />
+      </span>
     </div>
   ),
   'group-box': (
@@ -602,6 +693,17 @@ const DRAWINGS: Record<string, ReactNode> = {
       </span>
     </div>
   ),
+  'nav-stack': (
+    <div className={`${SURFACE} flex w-44 flex-col gap-3 p-3`}>
+      <span className={`flex items-center gap-1 ${MUTED}`}>
+        <ChevronRight className="size-3.5 rotate-180" /> Account
+      </span>
+      <span className="text-base leading-none font-semibold">Security</span>
+      <span className="flex items-center justify-between rounded-md border px-2.5 py-1.5">
+        Devices <ChevronRight className="size-3.5" />
+      </span>
+    </div>
+  ),
   'navigation-menu': (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center gap-1 font-medium">
@@ -672,6 +774,21 @@ const DRAWINGS: Record<string, ReactNode> = {
         <span className={`${PRIMARY} rounded-md p-1`}>
           <ArrowUp className="size-3.5" />
         </span>
+      </span>
+    </div>
+  ),
+  'property-grid': (
+    <div className={`${SURFACE} flex w-48 flex-col gap-2 p-3`}>
+      <span className="flex items-center gap-1 font-medium">
+        <ChevronDown className="size-3.5" /> Size
+      </span>
+      <span className="flex items-center justify-between">
+        <span className={MUTED}>Width</span>
+        <span className="w-20 rounded-md border px-2 py-0.5">320</span>
+      </span>
+      <span className="flex items-center justify-between">
+        <span className={MUTED}>Height</span>
+        <span className="w-20 rounded-md border px-2 py-0.5">180</span>
       </span>
     </div>
   ),

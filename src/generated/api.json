@@ -1522,6 +1522,195 @@
       "children": false,
       "kind": "struct"
     },
+    "CodeBlock": {
+      "docs": "Code to read and copy.\n\nIt is as tall as the code, and long lines scroll to the side. The library does not know any language: to color the code, pass what a highlighter found to `highlights`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "code: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a block. The `id` must be unique in the window."
+        },
+        {
+          "name": "title",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a text over the code, such as the name of the file or of the language."
+        },
+        {
+          "name": "line_numbers",
+          "params": [
+            "first: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Numbers the lines, starting from this number."
+        },
+        {
+          "name": "highlights",
+          "params": [
+            "highlights: impl IntoIterator<Item = (Range<usize>, HighlightStyle)>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the look of parts of the code, by their positions in bytes. They go in order. A part that overlaps the one before, or does not fit in the code, is left out."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "CodeEditor": {
+      "docs": "Field to write code, with line numbers and the colors of any highlighter.\n\nIt only draws the lines on screen. Long lines scroll to the side. The library does not know any language: to color the code, pass a function to `highlighter`.\n\nTab indents, so to leave the editor with the keyboard, press Escape and then Tab. Enter keeps the indentation. Alt+Up and Alt+Down move lines.\n\nLike `Textarea` it is a view: create it once with `cx.new` and keep the `Entity`. It emits `InputChange`. It fills its container, which needs a height.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty editor. `label` is the name announced by screen readers, such as the name of the file."
+        },
+        {
+          "name": "default_value",
+          "params": [
+            "value: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the initial code."
+        },
+        {
+          "name": "tab_size",
+          "params": [
+            "columns: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how many columns a level of indentation has. The default is 4."
+        },
+        {
+          "name": "hard_tabs",
+          "params": [
+            "hard_tabs: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Indents with a tab instead of spaces."
+        },
+        {
+          "name": "line_comment",
+          "params": [
+            "prefix: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets what starts a comment that goes to the end of the line, such as `//`. With it, Ctrl+/ comments the selected lines, or Cmd+/ on macOS."
+        },
+        {
+          "name": "line_numbers",
+          "params": [
+            "line_numbers: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows or hides the numbers of the lines. They show by default."
+        },
+        {
+          "name": "read_only",
+          "params": [
+            "read_only: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When read-only, the user can move, select and copy, but not change the code."
+        },
+        {
+          "name": "highlighter",
+          "params": [
+            "highlighter: impl Fn(&str, &App) -> Vec<(Range<usize>, HighlightStyle)> + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Colors the code. The function gives the look of parts of it, by their positions in bytes and in order. It runs again when the code or the theme changes, before the frame is drawn, so it has to be fast."
+        },
+        {
+          "name": "value",
+          "params": [],
+          "returns": "&SharedString",
+          "associated": false,
+          "docs": "Current code. Lines end with `\\n`."
+        },
+        {
+          "name": "set_value",
+          "params": [
+            "value: impl Into<SharedString>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Replaces the code, puts the caret at its start and clears the undo history and the marks. Does not emit `InputChange::Change`."
+        },
+        {
+          "name": "set_read_only",
+          "params": [
+            "read_only: bool",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Allows or stops changes in an existing editor."
+        },
+        {
+          "name": "set_marks",
+          "params": [
+            "marks: impl IntoIterator<Item = (Range<usize>, HighlightStyle)>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Adds a look over the colors of the code, such as an underline for an error or a background for what a search found, by positions in bytes. The marks stay where they are when the code changes, so set them again on `InputChange::Change`."
+        },
+        {
+          "name": "selection",
+          "params": [],
+          "returns": "Range<usize>",
+          "associated": false,
+          "docs": "Selected code, in bytes. It is empty when there is only a caret."
+        },
+        {
+          "name": "select",
+          "params": [
+            "range: Range<usize>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Selects a part of the code, in bytes, and scrolls to it. An empty range only moves the caret. Ends out of the code, or in the middle of a letter, go to the closest place before."
+        },
+        {
+          "name": "caret",
+          "params": [],
+          "returns": "(usize, usize)",
+          "associated": false,
+          "docs": "Line and column of the caret, counting from 1, for a status bar. Moving the caret notifies the editor, so follow it with `cx.observe`."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Collapsible": {
       "docs": "Section that opens and closes under its title.\n\nIt is controlled: the caller keeps the value, passes it to `open` and updates it in `on_change`. Children show only while it is open. Several in a column make an `Accordion`.",
       "methods": [
@@ -2108,6 +2297,13 @@
           "returns": "Self",
           "associated": false,
           "docs": "Lets the user sort by this column, through `DataTable::on_sort`."
+        },
+        {
+          "name": "editable",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the user type in the cells of this column, through `DataTable::on_edit`."
         }
       ],
       "members": [],
@@ -2116,7 +2312,7 @@
       "kind": "struct"
     },
     "DataTable": {
-      "docs": "Table for large lists that only draws the rows on screen, with sorting, row selection and columns that the user resizes.\n\nGive it a height with the `Styled` methods, for example `.h(px(320.))` or `.flex_1()`. Without one it is as tall as all its rows, and draws all of them. The header stays in place while the rows scroll, and moves sideways with them.\n\nThe caller owns the data: it keeps the order of the rows, the selection and the column widths, and updates them in `on_sort`, `on_selection_change` and `on_resize`. The table does not sort or filter. Rows are identified by their position, so a selection has to be mapped again when the order changes.\n\nIt is one stop for Tab. The arrows, Home, End, Page Up and Page Down move from cell to cell, the header included, and Ctrl or Cmd with Home or End go to the first or last row. Space selects a row, Ctrl or Cmd with A selects all, Enter or a double click activate one. On the header, Enter or Space sort, and Shift with Left or Right resize the column.",
+      "docs": "Table for large lists that only draws the rows on screen, with sorting, row selection and columns that the user resizes.\n\nGive it a height with the `Styled` methods, for example `.h(px(320.))` or `.flex_1()`. Without one it is as tall as all its rows, and draws all of them. The header stays in place while the rows scroll, and moves sideways with them.\n\nThe caller owns the data: it keeps the order of the rows, the selection and the column widths, and updates them in `on_sort`, `on_selection_change` and `on_resize`. The table does not sort or filter. Rows are identified by their position, so a selection has to be mapped again when the order changes.\n\nIt is one stop for Tab. The arrows, Home, End, Page Up and Page Down move from cell to cell, the header included, and Ctrl or Cmd with Home or End go to the first or last row. Space selects a row, Ctrl or Cmd with A selects all, Enter or a double click activate one. On the header, Enter or Space sort, and Shift with Left or Right resize the column.\n\nIn an `editable` column, Enter, F2, a double click or typing open a field in the cell. Enter saves and goes down, Tab saves and goes to the next cell that can be edited, and Escape gives up.",
       "methods": [
         {
           "name": "new",
@@ -2203,6 +2399,24 @@
           "docs": "Called with the row the user opened, with Enter or a double click."
         },
         {
+          "name": "on_edit",
+          "params": [
+            "handler: impl Fn(&DataTableEdit, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with what the user typed in a cell of an `editable` column, only when the text changed. The caller changes its data. In these columns, Enter and a double click edit instead of calling `on_activate`."
+        },
+        {
+          "name": "edit_text",
+          "params": [
+            "text: impl Fn(usize, usize, &mut Window, &mut App) -> T + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the text that the field starts with, by row and column. Without it, it is the text of the cell. Use it when the cell shows something else, such as a price with its currency."
+        },
+        {
           "name": "empty",
           "params": [
             "content: impl IntoElement"
@@ -2214,6 +2428,30 @@
       ],
       "members": [],
       "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "DataTableEdit": {
+      "docs": "What the user typed in a cell of a `DataTable`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "row",
+          "type": "usize",
+          "docs": "Position of the row."
+        },
+        {
+          "name": "column",
+          "type": "usize",
+          "docs": "Position of the column, in the order of `DataTable::column`."
+        },
+        {
+          "name": "value",
+          "type": "SharedString",
+          "docs": "The new text. The caller reads it and may refuse it."
+        }
+      ],
+      "styled": false,
       "children": false,
       "kind": "struct"
     },
@@ -2519,6 +2757,281 @@
       "styled": true,
       "children": true,
       "kind": "struct"
+    },
+    "DiffNames": {
+      "docs": "Texts of the interface of a `Diff`, to translate them.",
+      "methods": [],
+      "members": [
+        {
+          "name": "added",
+          "type": "SharedString",
+          "docs": "Goes after the number of added lines, for screen readers."
+        },
+        {
+          "name": "removed",
+          "type": "SharedString",
+          "docs": "Goes after the number of removed lines, for screen readers."
+        },
+        {
+          "name": "unchanged",
+          "type": "SharedString",
+          "docs": "Goes after the number of lines that are not shown."
+        },
+        {
+          "name": "empty",
+          "type": "SharedString",
+          "docs": "Shown when the texts are the same."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Diff": {
+      "docs": "The lines that changed between two versions of a text.\n\nThe removed lines have a minus sign and the added ones have a plus sign. It shows a few lines around each change and leaves out the others. Line endings do not count as a change.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "before: impl Into<SharedString>",
+            "after: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Compares two versions of a text. The `id` must be unique in the window."
+        },
+        {
+          "name": "title",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a text over the lines, such as the name of the file."
+        },
+        {
+          "name": "context",
+          "params": [
+            "lines: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how many unchanged lines to show around each change. The default is 3. Use `usize::MAX` to show the whole text."
+        },
+        {
+          "name": "names",
+          "params": [
+            "names: DiffNames"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Translates the texts of the interface."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "DockPanel": {
+      "docs": "Panel of a `Dock`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<SharedString>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a panel. The `DockLayout` names it by its `id`."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the title."
+        },
+        {
+          "name": "closable",
+          "params": [
+            "closable: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the user close the panel. Open it again with `DockLayout::open`."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "Dock": {
+      "docs": "Panels that the user arranges, as in a code editor: tabs that move between groups, groups that split, and edges that resize.\n\nDrag a tab to another row to put it there, or to an edge of a group to make a new group on that side. With the keyboard, Alt+Shift and an arrow do the same: they split the group, or take the panel to the group next to it when it is alone. The tabs have the keys of `DocumentTabs`, and the edges those of `Resizable`.\n\nIt is controlled: the caller keeps the `DockLayout`, and takes the new one in `on_change`. A panel that is in the layout and not in `panels` does not show. Only the panel on screen of each group is drawn, so keep what the user types in the entities of the application.\n\nIt fills its container, which needs a height.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>",
+            "layout: DockLayout"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a dock with this layout. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "panels",
+          "params": [
+            "panels: impl IntoIterator<Item = DockPanel>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds the panels, in any order. The layout says where each one goes."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&DockLayout, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new layout when the user opens, closes, moves or resizes something."
+        },
+        {
+          "name": "empty",
+          "params": [
+            "content: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shown while no panel is open."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "DockSide": {
+      "docs": "Side of a group of a `Dock`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Center",
+          "type": null,
+          "docs": "Another tab of the group."
+        },
+        {
+          "name": "Left",
+          "type": null,
+          "docs": "A new group on the left."
+        },
+        {
+          "name": "Right",
+          "type": null,
+          "docs": "A new group on the right."
+        },
+        {
+          "name": "Top",
+          "type": null,
+          "docs": "A new group above."
+        },
+        {
+          "name": "Bottom",
+          "type": null,
+          "docs": "A new group below."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "DockLayout": {
+      "docs": "Where the panels of a `Dock` are: groups of tabs, side by side and stacked. It names the panels by their ids.\n\nIt is plain data, so that an application can save it and open with the same layout.",
+      "methods": [
+        {
+          "name": "tabs",
+          "params": [
+            "panels: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a group of tabs that shows the first panel."
+        },
+        {
+          "name": "row",
+          "params": [
+            "parts: impl IntoIterator<Item = (f32, Self)>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Puts layouts side by side, each with its width as a percentage."
+        },
+        {
+          "name": "column",
+          "params": [
+            "parts: impl IntoIterator<Item = (f32, Self)>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Stacks layouts, each with its height as a percentage."
+        },
+        {
+          "name": "panels",
+          "params": [],
+          "returns": "Vec<SharedString>",
+          "associated": false,
+          "docs": "Ids of all the panels."
+        },
+        {
+          "name": "contains",
+          "params": [
+            "panel: &str"
+          ],
+          "returns": "bool",
+          "associated": false,
+          "docs": "Whether the panel is open."
+        },
+        {
+          "name": "open",
+          "params": [
+            "panel: impl Into<SharedString>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Shows a panel. One that is not open becomes a tab of the first group."
+        },
+        {
+          "name": "close",
+          "params": [
+            "panel: &str"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Takes a panel out. A group without panels goes away, and its neighbors take the space."
+        },
+        {
+          "name": "move_panel",
+          "params": [
+            "panel: &str",
+            "group: usize",
+            "side: DockSide"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Moves a panel to a group, or to a new one beside it. The groups count from 0, in the order of `panels`."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
     },
     "DocumentTab": {
       "docs": "One open document of a `DocumentTabs`.",
@@ -3200,6 +3713,469 @@
       "children": false,
       "kind": "struct"
     },
+    "FormValue": {
+      "docs": "Value of a field of a `Form`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Text",
+          "type": "SharedString",
+          "docs": "What the user typed."
+        },
+        {
+          "name": "Number",
+          "type": "f64",
+          "docs": "A number."
+        },
+        {
+          "name": "Choice",
+          "type": "Option<usize>",
+          "docs": "Position of the option, if the user picked one."
+        },
+        {
+          "name": "Checked",
+          "type": "bool",
+          "docs": "Whether the box is checked."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "FormField": {
+      "docs": "Field of a `Form`.",
+      "methods": [
+        {
+          "name": "text",
+          "params": [
+            "key: impl Into<SharedString>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a field for a line of text. The `key` finds its value in `FormValues`."
+        },
+        {
+          "name": "long_text",
+          "params": [
+            "key: impl Into<SharedString>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a field for a text of several lines."
+        },
+        {
+          "name": "number",
+          "params": [
+            "key: impl Into<SharedString>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a field for a number, in steps of 1 and without limits."
+        },
+        {
+          "name": "choice",
+          "params": [
+            "key: impl Into<SharedString>",
+            "label: impl Into<SharedString>",
+            "options: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a field that picks one of the options."
+        },
+        {
+          "name": "checkbox",
+          "params": [
+            "key: impl Into<SharedString>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a checkbox. When `required`, the user has to check it."
+        },
+        {
+          "name": "value",
+          "params": [
+            "value: FormValue"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the value it starts with. A value of another kind is ignored."
+        },
+        {
+          "name": "range",
+          "params": [
+            "min: f64",
+            "max: f64",
+            "step: f64"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the limits and the step of a `number`. Other fields ignore it."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds help text under the control."
+        },
+        {
+          "name": "placeholder",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the text shown while there is no value."
+        },
+        {
+          "name": "required",
+          "params": [],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Does not let the user leave it empty."
+        },
+        {
+          "name": "check",
+          "params": [
+            "check: impl Fn(&FormValue) -> Option<SharedString> + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Says what is wrong with a value, or `None` when it is right. It does not run for an empty text or an option that was not picked."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "FormValues": {
+      "docs": "Values of a `Form`, by the key of each field.",
+      "methods": [
+        {
+          "name": "get",
+          "params": [
+            "key: &str"
+          ],
+          "returns": "Option<&FormValue>",
+          "associated": false,
+          "docs": "Value of a field."
+        },
+        {
+          "name": "text",
+          "params": [
+            "key: &str"
+          ],
+          "returns": "SharedString",
+          "associated": false,
+          "docs": "Text of a field, empty when there is no text field with this key."
+        },
+        {
+          "name": "number",
+          "params": [
+            "key: &str"
+          ],
+          "returns": "Option<f64>",
+          "associated": false,
+          "docs": "Number of a field."
+        },
+        {
+          "name": "choice",
+          "params": [
+            "key: &str"
+          ],
+          "returns": "Option<usize>",
+          "associated": false,
+          "docs": "Position of the option that the user picked."
+        },
+        {
+          "name": "is_checked",
+          "params": [
+            "key: &str"
+          ],
+          "returns": "bool",
+          "associated": false,
+          "docs": "Whether a checkbox is checked."
+        },
+        {
+          "name": "iter",
+          "params": [],
+          "returns": "impl Iterator<Item = (&SharedString, &FormValue)>",
+          "associated": false,
+          "docs": "Every key with its value, in the order of the fields."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "FormEvent": {
+      "docs": "Events emitted by a `Form`. Listen with `cx.subscribe`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Change",
+          "type": "SharedString",
+          "docs": "The user changed the field with this key."
+        },
+        {
+          "name": "Submit",
+          "type": "FormValues",
+          "docs": "The user sent the form, and every value is right."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "FormNames": {
+      "docs": "Texts of the interface of a `Form`, to translate them.",
+      "methods": [],
+      "members": [
+        {
+          "name": "submit",
+          "type": "SharedString",
+          "docs": "The button that sends the form."
+        },
+        {
+          "name": "required",
+          "type": "SharedString",
+          "docs": "Error of a required field without a value."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Form": {
+      "docs": "A whole form from a list of fields: it holds the values, checks them and shows what is wrong.\n\nThe button, or Enter in a line of text, sends the form. The errors appear when the user tries to send it, the focus goes to the first one, and each goes away as soon as the value is right. For a form with its own layout, put the controls in `Field`s instead.\n\nIt holds state, so it is a view: create it once with `cx.new` and keep the `Entity`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "fields: impl IntoIterator<Item = FormField>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a form with these fields. Their keys must be different."
+        },
+        {
+          "name": "names",
+          "params": [
+            "names: FormNames"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Translates the texts of the interface."
+        },
+        {
+          "name": "hide_button",
+          "params": [
+            "hide_button: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Leaves out the button, for a form that another button sends with `submit`, such as one in the footer of a dialog."
+        },
+        {
+          "name": "values",
+          "params": [
+            "cx: &App"
+          ],
+          "returns": "FormValues",
+          "associated": false,
+          "docs": "What the user filled in so far, right or not."
+        },
+        {
+          "name": "submit",
+          "params": [
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Tries to send the form, as the button does."
+        },
+        {
+          "name": "set_error",
+          "params": [
+            "key: &str",
+            "error: impl Into<SharedString>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Shows an error in a field, for example an answer of a server. It goes away when the user changes the field."
+        },
+        {
+          "name": "set_disabled",
+          "params": [
+            "disabled: bool",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Enables or disables the whole form, for example while it is being sent."
+        },
+        {
+          "name": "reset",
+          "params": [
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Goes back to the values that the fields started with, without errors."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "GridArea": {
+      "docs": "Cells that a panel of a `GridLayout` takes. Columns and rows count from 0.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "column: usize",
+            "row: usize",
+            "columns: usize",
+            "rows: usize"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an area from its first column and row, and its size."
+        }
+      ],
+      "members": [
+        {
+          "name": "column",
+          "type": "usize",
+          "docs": "First column."
+        },
+        {
+          "name": "row",
+          "type": "usize",
+          "docs": "First row."
+        },
+        {
+          "name": "columns",
+          "type": "usize",
+          "docs": "Width, in columns."
+        },
+        {
+          "name": "rows",
+          "type": "usize",
+          "docs": "Height, in rows."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "GridPanel": {
+      "docs": "Panel of a `GridLayout`: a title, which moves it, and its content.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>",
+            "area: GridArea"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a panel. The `id` must be unique in the grid and stay the same when the panel moves."
+        },
+        {
+          "name": "min_size",
+          "params": [
+            "columns: usize",
+            "rows: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the smallest size that the user can give it, in columns and rows. By default it is one cell."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "GridLayout": {
+      "docs": "Panels that the user moves and resizes, as in a dashboard.\n\nDrag a panel by its title, or its corner to resize it. With the keyboard, focus its handle and press the arrows, with Shift to resize. The others make room, and panels go up to fill what is empty. Escape gives up a drag.\n\nIt is controlled: the caller keeps the area of each panel and changes it in `on_change`. The grid is as wide as its container and as tall as its rows.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty grid. `label` is the name announced by screen readers. The `id` must be unique in the window."
+        },
+        {
+          "name": "columns",
+          "params": [
+            "columns: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how many columns there are. The default is 12. For a narrow window, use 1 column and `disabled`: the panels go one under the other and the areas that you keep do not change."
+        },
+        {
+          "name": "row_height",
+          "params": [
+            "height: impl Into<AbsoluteLength>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the height of a row, with the space between panels. The default is 5 rem."
+        },
+        {
+          "name": "panels",
+          "params": [
+            "panels: impl IntoIterator<Item = GridPanel>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds panels."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, the panels stay where they are."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&[GridArea], &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user moves or resizes a panel, with the new area of every panel, in the order of `panels`."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
     "GroupBox": {
       "docs": "Outlined box with a title above it, for related settings.",
       "methods": [
@@ -3348,7 +4324,7 @@
       "kind": "struct"
     },
     "InputChange": {
-      "docs": "Events emitted by an `Input` or a `Textarea`. Listen with `cx.subscribe`.",
+      "docs": "Events emitted by an `Input`, a `Textarea` or a `CodeEditor`. Listen with `cx.subscribe`.",
       "methods": [],
       "members": [
         {
@@ -3359,7 +4335,7 @@
         {
           "name": "Submit",
           "type": null,
-          "docs": "Enter was pressed. In a `Textarea`, Ctrl+Enter or Cmd+Enter."
+          "docs": "Enter was pressed. In a `Textarea` or a `CodeEditor`, Ctrl+Enter or Cmd+Enter."
         }
       ],
       "styled": false,
@@ -4389,6 +5365,34 @@
       "children": true,
       "kind": "struct"
     },
+    "NavStack": {
+      "docs": "Pages that open one over the other, with a button that goes back.\n\nIt is controlled: the caller keeps the path to the open page and draws that page as the child. Opening a page adds its name to the path, and `on_back` has to remove the last one. The first page has no button.\n\nThe button has the name of the page before. Alt+Left goes back too (Command+[ on macOS), and so does the back button of a mouse.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "path: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a stack from the names of the pages, from the first to the open one. The `id` must be unique in the window."
+        },
+        {
+          "name": "on_back",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user goes back one page."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
     "NavigationLink": {
       "docs": "Place that a `NavigationItem` leads to, inside its panel.",
       "methods": [
@@ -5070,6 +6074,106 @@
       ],
       "members": [],
       "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "PropertyRow": {
+      "docs": "Property of a `PropertyGroup`: its name and the control that changes it.\n\nAdd the control with `.child(...)`. It takes the width that is left. The name shows next to it, so the control can leave its own out, as in `Switch::hide_label`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "name: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a property without a control."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "PropertyGroup": {
+      "docs": "Properties of a `PropertyGrid` that go together, under a title.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty group, which is open."
+        },
+        {
+          "name": "open",
+          "params": [
+            "open: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows or hides the properties. They always show in a grid without `on_toggle`."
+        },
+        {
+          "name": "rows",
+          "params": [
+            "rows: impl IntoIterator<Item = PropertyRow>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds properties."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "PropertyGrid": {
+      "docs": "Properties of what is selected, as in the side panel of a visual editor.\n\nNames go on the left and controls on the right, in lines that waste little space. Use controls of the size `Sm`. It is controlled: the caller keeps the values and which groups are open.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty grid. `label` is the name announced by screen readers. The `id` must be unique in the window."
+        },
+        {
+          "name": "groups",
+          "params": [
+            "groups: impl IntoIterator<Item = PropertyGroup>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds groups."
+        },
+        {
+          "name": "name_width",
+          "params": [
+            "width: impl Into<DefiniteLength>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the width of the names. The default is 40% of the grid."
+        },
+        {
+          "name": "on_toggle",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the user open and close the groups. It is called with the position of one."
+        }
+      ],
+      "members": [],
+      "styled": true,
       "children": false,
       "kind": "struct"
     },

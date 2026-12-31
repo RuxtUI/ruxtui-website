@@ -135,7 +135,7 @@ export function ThemeBuilder({ fonts, children }: ThemeBuilderProps) {
         className="rounded-[14px] border bg-fd-background min-[56.25rem]:sticky min-[56.25rem]:top-19 min-[56.25rem]:max-h-[calc(100dvh-6rem)] min-[56.25rem]:overflow-y-auto"
       >
         <div className="flex flex-col px-4 py-3.5">
-          <h1 className="text-lg leading-6 font-semibold tracking-tight">Create your theme</h1>
+          <h1 className="text-lg leading-6 font-semibold tracking-tight">Customize the theme</h1>
           <p className="mt-1 mb-2.5 text-[0.8125rem] leading-5 text-fd-muted-foreground">
             Change it here, then take the Rust code.
           </p>

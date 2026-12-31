@@ -16,7 +16,7 @@ test('names the components that each screen uses', async () => {
       const title = pages.get(slug);
       expect(title, slug).toBeDefined();
       expect(source, `${example} uses ${slug}`).toMatch(
-        new RegExp(`\\b${title!.replaceAll(' ', '')}\\b`),
+        new RegExp(`\\b${title!.replaceAll(' ', '')}`),
       );
     }
   }

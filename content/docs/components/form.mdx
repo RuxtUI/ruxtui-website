@@ -1,0 +1,108 @@
+---
+title: Form
+description: A whole form from a list of fields, which checks the values and shows the errors.
+---
+
+<Example id="form/account" title="Form of a new account" tall="extra" />
+
+## Usage
+
+A Form holds state, so create it once with `cx.new` and keep the `Entity`. Each field has a key, which finds its value later.
+
+```rust
+let form = cx.new(|cx| {
+    Form::new(
+        [
+            FormField::text("name", "Name").required(),
+            FormField::choice("team", "Team", ["Design", "Platform"]),
+            FormField::checkbox("terms", "Accept the terms").required(),
+        ],
+        cx,
+    )
+});
+cx.subscribe(&form, |_, event, _| {
+    if let FormEvent::Submit(values) = event {
+        println!("{} {:?}", values.text("name"), values.choice("team"));
+    }
+})
+.detach();
+```
+
+`FormEvent::Submit` only comes when every value is right.
+
+The fields go one under the other. For a form with its own layout, put the controls in a [Field](/docs/components/field) each.
+
+### Fields
+
+| Field                  | Control                                       | Value                |
+| ---------------------- | --------------------------------------------- | -------------------- |
+| `FormField::text`      | [Input](/docs/components/input)               | `FormValue::Text`    |
+| `FormField::long_text` | [Textarea](/docs/components/textarea)         | `FormValue::Text`    |
+| `FormField::number`    | [Number Input](/docs/components/number-input) | `FormValue::Number`  |
+| `FormField::choice`    | [Select](/docs/components/select)             | `FormValue::Choice`  |
+| `FormField::checkbox`  | [Checkbox](/docs/components/checkbox)         | `FormValue::Checked` |
+
+### Checking values
+
+`check` says what is wrong with a value. It does not run for an empty text, which is what `required` is for.
+
+```rust
+FormField::text("email", "Email")
+    .required()
+    .check(|value| match value {
+        FormValue::Text(email) if !email.contains('@') => Some("Add an @".into()),
+        _ => None,
+    });
+```
+
+The errors appear when the user tries to send the form, and the focus goes to the first one. Each goes away as soon as the value is right.
+
+### Errors from a server
+
+Disable the form while it is being sent. If the answer is an error, show it in its field:
+
+```rust
+fn answer(form: &Entity<Form>, taken: bool, cx: &mut App) {
+    form.update(cx, |form, cx| {
+        form.set_disabled(false, cx);
+        if taken {
+            form.set_error("email", "This address has an account", cx);
+        }
+    });
+}
+```
+
+### A button somewhere else
+
+`hide_button` leaves the button out, for a form in a dialog that has its own footer. Send it with `submit`.
+
+## Keyboard
+
+- Tab moves between the fields.
+- Enter in a line of text sends the form.
+
+## API
+
+### Form
+
+<ApiTable name="Form" />
+
+### FormField
+
+<ApiTable name="FormField" />
+
+### FormValue
+
+<ApiTable name="FormValue" />
+
+### FormValues
+
+<ApiTable name="FormValues" />
+
+### FormEvent
+
+<ApiTable name="FormEvent" />
+
+### FormNames
+
+<ApiTable name="FormNames" />

@@ -1,0 +1,48 @@
+---
+title: Property Grid
+description: Properties of what is selected, as in the side panel of a visual editor.
+---
+
+<Example id="property_grid/shape" title="Properties of a shape in three groups" tall />
+
+## Usage
+
+A grid has groups and a group has rows. Each row has a name and the control that changes it.
+
+```rust
+PropertyGrid::new("properties", "Properties")
+    .groups([PropertyGroup::new("Text").rows([
+        PropertyRow::new("Align").child(
+            Select::new("align", "Align")
+                .size(ControlSize::Sm)
+                .options(["Left", "Right"]),
+        ),
+        PropertyRow::new("Bold").child(Switch::new("bold", "Bold").hide_label(true)),
+    ])])
+    .on_toggle(|group, _window, _cx| println!("open or close {group}"));
+```
+
+Your view keeps the values and which groups are open. Without `on_toggle`, the groups always show their rows.
+
+Use controls of the size `Sm`. The name shows next to the control, so a Switch or a Checkbox can leave its own out with `hide_label`. Screen readers still announce it.
+
+The names take 40% of the width. `name_width` changes that.
+
+## Keyboard
+
+- Tab goes through the titles of the groups and the controls.
+- Enter or Space on a title opens or closes the group.
+
+## API
+
+### PropertyGrid
+
+<ApiTable name="PropertyGrid" />
+
+### PropertyGroup
+
+<ApiTable name="PropertyGroup" />
+
+### PropertyRow
+
+<ApiTable name="PropertyRow" />

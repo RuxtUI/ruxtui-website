@@ -1,0 +1,49 @@
+---
+title: Nav Stack
+description: Pages that open one over the other, with a button that goes back.
+---
+
+<Example id="nav_stack/account" title="Account pages that open one over the other" tall />
+
+## Usage
+
+Give it the names of the pages, from the first to the open one, and draw the open page as the child.
+
+```rust
+NavStack::new("account", ["Account", "Security"])
+    .on_back(|_window, _cx| println!("open Account"))
+    .child("Content of Security");
+```
+
+Your view keeps the path. Opening a page adds its name, and `on_back` has to remove the last one:
+
+```rust
+struct Account {
+    path: Vec<&'static str>,
+}
+
+impl Render for Account {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let view = cx.entity();
+        NavStack::new("account", self.path.iter().copied())
+            .on_back(move |_, cx| {
+                view.update(cx, |this, cx| {
+                    this.path.pop();
+                    cx.notify();
+                });
+            })
+            .child("Content of the open page")
+    }
+}
+```
+
+The button that goes back has the name of the page before. The first page has no button.
+
+## Keyboard
+
+- Alt+Left goes back, Command+[ on macOS. The back button of a mouse does the same.
+- Tab reaches the button, and Enter or Space presses it.
+
+## API
+
+<ApiTable name="NavStack" />

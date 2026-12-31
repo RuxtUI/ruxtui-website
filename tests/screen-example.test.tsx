@@ -28,7 +28,6 @@ test('switches a screen to its code', () => {
       id="files"
       title="Files"
       description="A list"
-      wide
       preview={<p>Running</p>}
       code={<p>Source</p>}
     >

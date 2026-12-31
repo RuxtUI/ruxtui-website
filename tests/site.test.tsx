@@ -61,6 +61,14 @@ test('leaves room for a popup below the component', () => {
   expect(props.preview.props.children.props.className).toContain('-mt-64');
 });
 
+test('gives more height to the examples that need it', () => {
+  const height = (tall?: boolean | 'extra') =>
+    Example({ id: 'button/sizes', title: 'Sizes', tall }).props.preview.props.className;
+  expect(height()).toContain('h-64');
+  expect(height(true)).toContain('h-[26rem]');
+  expect(height('extra')).toContain('h-[33rem]');
+});
+
 test('finds a component by the name of one of its methods', async () => {
   const response = await search(new Request('http://localhost/api/search?query=trailing_icon'));
   const results: { url: string }[] = await response.json();
@@ -71,7 +79,7 @@ test('lists pages in the sitemap and creates social images', async () => {
   const entries = sitemap();
   expect(entries).toHaveLength(source.getPages().length + 3);
   const urls = entries.map(({ url }) => url);
-  for (const route of ['/docs/components', '/examples', '/create']) {
+  for (const route of ['/docs/components', '/examples', '/customize']) {
     expect(urls).toContain(`http://localhost:3000${route}`);
   }
   expect((await OpenGraphImage()).headers.get('content-type')).toBe('image/png');

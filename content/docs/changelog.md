@@ -8,6 +8,15 @@ description: What each version of RuxtUI adds, changes and fixes, and what comes
 
 ### Added
 
+- Code Editor, a field to write code with line numbers, indentation and the colors of any highlighter.
+- Dock, panels that the user drags between groups, splits and resizes.
+- Form, a whole form from a list of fields, which checks the values and shows the errors.
+- Data Table: cells that the user edits, in columns marked as `editable`, with `on_edit` and `edit_text`.
+- Diff, the lines that changed between two versions of a text.
+- Code Block, code to read and copy, with line numbers and the colors of any highlighter.
+- Property Grid, the properties of what is selected, in groups that open and close.
+- Grid Layout, panels that the user moves and resizes, as in a dashboard.
+- Nav Stack, pages that open one over the other, with a button that goes back.
 - A skill that teaches AI assistants to build interfaces with RuxtUI, in `skills/ruxtui`.
 - Markdown, which shows CommonMark text with tables and task lists.
 - Notification Center, a list of what happened, where the user opens, dismisses and marks as read.
