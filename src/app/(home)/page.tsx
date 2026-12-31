@@ -77,7 +77,7 @@ const FITS = [
 ];
 
 const MISFITS = [
-  'You need charts or a code editor',
+  'You need a web view inside your application',
   'You are building a website: RuxtUI draws native windows',
   `You need an API that never changes: RuxtUI is still at version ${release.version}`,
 ];
@@ -109,7 +109,7 @@ function Wall() {
           href={examplesRoute}
           className="inline-flex items-center gap-1 font-medium text-fd-foreground underline-offset-4 hover:underline"
         >
-          Run complete screens
+          Run complete applications
           <ArrowRight aria-hidden className="size-3.5" />
         </Link>
       </p>
@@ -180,7 +180,7 @@ export default async function HomePage() {
             <ArrowRight aria-hidden className="size-4" />
           </Link>
           <Link href={examplesRoute} className={TEXT_LINK}>
-            See complete screens
+            See complete applications
             <ArrowRight aria-hidden className="size-4" />
           </Link>
         </div>

@@ -241,14 +241,14 @@ test('finds an icon and copies its name', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('IconName::GitBranchPlus');
 });
 
-test('runs a complete screen and shows its code', async ({ page }) => {
-  await page.goto('/examples#files');
-  const files = page.getByRole('region', { name: 'Files' });
-  await expect(files.getByRole('button', { name: /Use this preview/ })).toBeAttached({
+test('runs a complete application and shows its code', async ({ page }) => {
+  await page.goto('/examples#editor');
+  const editor = page.getByRole('region', { name: 'Code editor' });
+  await expect(editor.getByRole('button', { name: /Use this preview/ })).toBeAttached({
     timeout: 30_000,
   });
-  await files.getByRole('button', { name: 'Code' }).click();
-  await expect(files.getByText('pub struct Files')).toBeVisible();
+  await editor.getByRole('button', { name: 'Code' }).click();
+  await expect(editor.getByText('pub struct Editor')).toBeVisible();
 });
 
 test('creates a theme and copies its Rust code', async ({ page, context }) => {

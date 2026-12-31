@@ -5,42 +5,41 @@ export interface Screen {
   description: string;
   /** Example of the Showcase that draws it. */
   example: string;
-  wide: boolean;
   /** Pages of the components that the example uses. */
   uses: string[];
 }
 
 export const SCREENS: Screen[] = [
   {
-    id: 'files',
-    title: 'Files',
-    description: 'Search and filters over a table, with a message for when nothing matches.',
-    example: 'screens/files',
-    wide: true,
-    uses: ['input-group', 'toggle-group', 'table', 'empty-state'],
+    id: 'editor',
+    title: 'Code editor',
+    description:
+      'Panels that you drag and split, open files, a list of problems, a terminal and a command palette.',
+    example: 'screens/editor',
+    uses: ['dock', 'code-editor', 'tree', 'menubar', 'command', 'status-bar'],
   },
   {
-    id: 'preferences',
-    title: 'Preferences',
-    description: 'Settings that change the app at once: the theme select applies to every window.',
-    example: 'screens/preferences',
-    wide: false,
-    uses: ['group-box', 'select', 'slider', 'switch', 'toast'],
+    id: 'sales',
+    title: 'Sales dashboard',
+    description:
+      'The numbers of a period with their charts, and a table of orders to search and sort.',
+    example: 'screens/sales',
+    uses: ['sidebar', 'card', 'chart', 'pie-chart', 'data-table', 'badge'],
   },
   {
-    id: 'sign-in',
-    title: 'Sign in',
-    description: 'One field, a clear error and a second step after the link is sent.',
-    example: 'screens/sign_in',
-    wide: false,
-    uses: ['card', 'field', 'input', 'checkbox'],
+    id: 'assistant',
+    title: 'AI assistant',
+    description:
+      'Conversations, answers in Markdown that arrive in pieces and a button to stop them.',
+    example: 'screens/assistant',
+    uses: ['message-scroller', 'markdown', 'prompt-input', 'trace', 'shimmer', 'select'],
   },
   {
-    id: 'monitor',
-    title: 'System monitor',
-    description: 'Numbers at a glance, with the details in a table below.',
-    example: 'screens/monitor',
-    wide: true,
-    uses: ['card', 'progress', 'table', 'badge'],
+    id: 'mail',
+    title: 'Mail',
+    description:
+      'Folders, a list with search and the open message. Archive one and undo it from the notice.',
+    example: 'screens/mail',
+    uses: ['sidebar', 'list-box', 'avatar', 'attachment', 'prompt-input', 'toast'],
   },
 ];

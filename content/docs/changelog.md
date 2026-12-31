@@ -8,6 +8,7 @@ description: What each version of RuxtUI adds, changes and fixes, and what comes
 
 ### Added
 
+- Code Editor, a field to write code with line numbers, indentation and the colors of any highlighter.
 - Dock, panels that the user drags between groups, splits and resizes.
 - Form, a whole form from a list of fields, which checks the values and shows the errors.
 - Data Table: cells that the user edits, in columns marked as `editable`, with `on_edit` and `edit_text`.

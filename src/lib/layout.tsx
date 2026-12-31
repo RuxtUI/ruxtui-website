@@ -32,7 +32,7 @@ export const menuLinks: BaseLayoutProps['links'] = mainLinks.map((link) => ({
 export const searchLinks: [string, string][] = [
   ['Install RuxtUI', `${docsRoute}/installation`],
   ['Browse the components', componentsRoute],
-  ['See complete screens', examplesRoute],
+  ['See complete applications', examplesRoute],
   ['Customize the theme', customizeRoute],
   ['Questions and answers', faqRoute],
 ];

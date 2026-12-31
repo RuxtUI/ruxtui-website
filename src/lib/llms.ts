@@ -102,9 +102,9 @@ ${await componentLinks()}
 ${[
   link('Every page in one file', absoluteUrl('/llms-full.txt'), 'the complete documentation.'),
   link(
-    'Complete screens',
+    'Complete applications',
     absoluteUrl(examplesRoute),
-    'four parts of a desktop app, with their code.',
+    'a code editor, a dashboard, an AI assistant and a mail client, with their code.',
   ),
   link(
     'Theme builder',

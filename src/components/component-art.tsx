@@ -258,6 +258,23 @@ const DRAWINGS: Record<string, ReactNode> = {
       </div>
     </div>
   ),
+  'code-editor': (
+    <div className={`${SURFACE} flex w-52 gap-3 p-3 font-mono`}>
+      <span className={`flex flex-col gap-1 ${MUTED}`}>
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+      </span>
+      <span className="flex flex-col gap-1">
+        <span>fn main() &#123;</span>
+        <span className="flex items-center pl-4">
+          run()
+          <span className="ml-px h-3.5 w-px bg-fd-foreground" />
+        </span>
+        <span>&#125;</span>
+      </span>
+    </div>
+  ),
   collapsible: (
     <div className="flex w-44 flex-col gap-2">
       <span className="flex items-center justify-between font-medium">

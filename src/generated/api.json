@@ -1568,6 +1568,149 @@
       "children": false,
       "kind": "struct"
     },
+    "CodeEditor": {
+      "docs": "Field to write code, with line numbers and the colors of any highlighter.\n\nIt only draws the lines on screen. Long lines scroll to the side. The library does not know any language: to color the code, pass a function to `highlighter`.\n\nTab indents, so to leave the editor with the keyboard, press Escape and then Tab. Enter keeps the indentation. Alt+Up and Alt+Down move lines.\n\nLike `Textarea` it is a view: create it once with `cx.new` and keep the `Entity`. It emits `InputChange`. It fills its container, which needs a height.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty editor. `label` is the name announced by screen readers, such as the name of the file."
+        },
+        {
+          "name": "default_value",
+          "params": [
+            "value: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the initial code."
+        },
+        {
+          "name": "tab_size",
+          "params": [
+            "columns: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how many columns a level of indentation has. The default is 4."
+        },
+        {
+          "name": "hard_tabs",
+          "params": [
+            "hard_tabs: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Indents with a tab instead of spaces."
+        },
+        {
+          "name": "line_comment",
+          "params": [
+            "prefix: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets what starts a comment that goes to the end of the line, such as `//`. With it, Ctrl+/ comments the selected lines, or Cmd+/ on macOS."
+        },
+        {
+          "name": "line_numbers",
+          "params": [
+            "line_numbers: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows or hides the numbers of the lines. They show by default."
+        },
+        {
+          "name": "read_only",
+          "params": [
+            "read_only: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When read-only, the user can move, select and copy, but not change the code."
+        },
+        {
+          "name": "highlighter",
+          "params": [
+            "highlighter: impl Fn(&str, &App) -> Vec<(Range<usize>, HighlightStyle)> + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Colors the code. The function gives the look of parts of it, by their positions in bytes and in order. It runs again when the code or the theme changes, before the frame is drawn, so it has to be fast."
+        },
+        {
+          "name": "value",
+          "params": [],
+          "returns": "&SharedString",
+          "associated": false,
+          "docs": "Current code. Lines end with `\\n`."
+        },
+        {
+          "name": "set_value",
+          "params": [
+            "value: impl Into<SharedString>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Replaces the code, puts the caret at its start and clears the undo history and the marks. Does not emit `InputChange::Change`."
+        },
+        {
+          "name": "set_read_only",
+          "params": [
+            "read_only: bool",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Allows or stops changes in an existing editor."
+        },
+        {
+          "name": "set_marks",
+          "params": [
+            "marks: impl IntoIterator<Item = (Range<usize>, HighlightStyle)>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Adds a look over the colors of the code, such as an underline for an error or a background for what a search found, by positions in bytes. The marks stay where they are when the code changes, so set them again on `InputChange::Change`."
+        },
+        {
+          "name": "selection",
+          "params": [],
+          "returns": "Range<usize>",
+          "associated": false,
+          "docs": "Selected code, in bytes. It is empty when there is only a caret."
+        },
+        {
+          "name": "select",
+          "params": [
+            "range: Range<usize>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Selects a part of the code, in bytes, and scrolls to it. An empty range only moves the caret. Ends out of the code, or in the middle of a letter, go to the closest place before."
+        },
+        {
+          "name": "caret",
+          "params": [],
+          "returns": "(usize, usize)",
+          "associated": false,
+          "docs": "Line and column of the caret, counting from 1, for a status bar. Moving the caret notifies the editor, so follow it with `cx.observe`."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Collapsible": {
       "docs": "Section that opens and closes under its title.\n\nIt is controlled: the caller keeps the value, passes it to `open` and updates it in `on_change`. Children show only while it is open. Several in a column make an `Accordion`.",
       "methods": [
@@ -4181,7 +4324,7 @@
       "kind": "struct"
     },
     "InputChange": {
-      "docs": "Events emitted by an `Input` or a `Textarea`. Listen with `cx.subscribe`.",
+      "docs": "Events emitted by an `Input`, a `Textarea` or a `CodeEditor`. Listen with `cx.subscribe`.",
       "methods": [],
       "members": [
         {
@@ -4192,7 +4335,7 @@
         {
           "name": "Submit",
           "type": null,
-          "docs": "Enter was pressed. In a `Textarea`, Ctrl+Enter or Cmd+Enter."
+          "docs": "Enter was pressed. In a `Textarea` or a `CodeEditor`, Ctrl+Enter or Cmd+Enter."
         }
       ],
       "styled": false,

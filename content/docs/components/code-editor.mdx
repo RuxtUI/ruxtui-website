@@ -1,0 +1,68 @@
+---
+title: Code Editor
+description: Field to write code, with line numbers, colors and marks.
+---
+
+<Example id="code_editor/file" title="Editor with a Rust function" tall="extra" />
+
+## Usage
+
+Create the editor once, with `cx.new`, and keep the entity in your view:
+
+```rust
+let editor = cx.new(|cx| {
+    CodeEditor::new("main.rs", cx)
+        .default_value("fn main() {\n    println!(\"Hello\");\n}\n")
+        .line_comment("//")
+});
+```
+
+The editor fills its container, which needs a height. It only draws the lines on screen, and long lines scroll to the side.
+
+It emits `InputChange` when the code changes. Read the code with `value`.
+
+To show code that nobody edits, use [Code Block](/docs/components/code-block).
+
+### Colors
+
+RuxtUI does not know any language. `highlighter` takes a function that gives the look of parts of the code, by their positions in bytes and in order:
+
+```rust
+let editor = cx.new(|cx| {
+    CodeEditor::new("Code", cx).highlighter(|code, cx| {
+        let keyword = HighlightStyle::color(cx.theme().colors.info);
+        let found = code.match_indices("let ");
+        found.map(|(at, _)| (at..at + 3, keyword)).collect()
+    })
+});
+```
+
+The function runs again when the code or the theme changes, before the frame is drawn, so it has to be fast.
+
+### Marks
+
+`set_marks` adds a look over the colors, such as a line under an error or a background for what a search found:
+
+<Example id="code_editor/problems" title="Editor that marks a line with a problem" tall />
+
+The marks stay where they are when the code changes. Set them again on each `InputChange::Change`.
+
+### Caret and selection
+
+`caret` gives the line and the column, counting from 1, for a [Status Bar](/docs/components/status-bar). `select` selects a part of the code and scrolls to it, for a list of problems or of results.
+
+## Keyboard
+
+| Key                           | Action                               |
+| ----------------------------- | ------------------------------------ |
+| `Tab`, `Shift+Tab`            | Indents the lines, or takes one back |
+| `Escape`, then `Tab`          | Leaves the editor                    |
+| `Enter`                       | New line, with the same indentation  |
+| `Alt+Up`, `Alt+Down`          | Moves the lines                      |
+| `Ctrl+/`, or `Cmd+/` on macOS | Comments the lines                   |
+
+The other keys are the ones of [Textarea](/docs/components/textarea).
+
+## API
+
+<ApiTable name="CodeEditor" />

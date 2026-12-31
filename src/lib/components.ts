@@ -21,6 +21,7 @@ export const CATEGORY_BY_SLUG: Record<string, ComponentCategory> = {
   checkbox: 'forms',
   'chip-group': 'display',
   'code-block': 'display',
+  'code-editor': 'forms',
   collapsible: 'display',
   'color-picker': 'forms',
   combobox: 'forms',
