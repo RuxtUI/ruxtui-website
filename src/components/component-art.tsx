@@ -1,4 +1,6 @@
 import {
+  ArrowUp,
+  Bell,
   CalendarDays,
   Check,
   ChevronDown,
@@ -6,15 +8,20 @@ import {
   CircleAlert,
   CircleCheck,
   Copy,
+  FileText,
   Folder,
   GitBranch,
+  GripVertical,
+  Image as ImageIcon,
   LoaderCircle,
   Mail,
   Minus,
   MousePointer2,
+  Paperclip,
   Plus,
   Search,
   Star,
+  Upload,
   X,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -104,6 +111,26 @@ const DRAWINGS: Record<string, ReactNode> = {
       </div>
     </div>
   ),
+  attachment: (
+    <div className={`${SURFACE} flex items-center gap-2 p-2 pr-3`}>
+      <span className="rounded-md bg-fd-muted p-2">
+        <FileText className="size-4" />
+      </span>
+      <span className="flex flex-col">
+        <span className="font-medium">report.pdf</span>
+        <span className={MUTED}>PDF, 2.4 MB</span>
+      </span>
+    </div>
+  ),
+  autocomplete: (
+    <div className="flex w-40 flex-col gap-1">
+      <span className={`${SURFACE} px-2.5 py-1.5`}>Lon</span>
+      <div className={`${SURFACE} flex flex-col p-1 shadow-sm`}>
+        <span className="rounded bg-fd-muted px-2 py-0.5">London</span>
+        <span className="px-2 py-0.5">Londrina</span>
+      </div>
+    </div>
+  ),
   avatar: (
     <div className="flex items-center gap-2 font-medium">
       <span className="grid size-8 place-items-center rounded-full bg-fd-foreground/10">AS</span>
@@ -129,6 +156,12 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className={MUTED}>Website</span>
       <ChevronRight className={`size-3.5 ${MUTED}`} />
       <span className="font-medium">Settings</span>
+    </div>
+  ),
+  bubble: (
+    <div className="flex w-44 flex-col gap-1.5">
+      <span className="mr-auto rounded-2xl bg-fd-muted px-3 py-1.5">Are we still on?</span>
+      <span className={`${PRIMARY} ml-auto rounded-2xl px-3 py-1.5`}>Yes!</span>
     </div>
   ),
   button: (
@@ -167,10 +200,45 @@ const DRAWINGS: Record<string, ReactNode> = {
       </div>
     </div>
   ),
+  carousel: (
+    <div className="flex items-center gap-2">
+      <ChevronRight className="size-4 rotate-180" />
+      <div className="flex flex-col items-center gap-2">
+        <span className={`${SURFACE} grid h-16 w-28 place-items-center text-sm font-medium`}>
+          2
+        </span>
+        <span className="flex gap-1">
+          <span className="size-1.5 rounded-full bg-fd-foreground/20" />
+          <span className="size-1.5 rounded-full bg-fd-primary" />
+          <span className="size-1.5 rounded-full bg-fd-foreground/20" />
+        </span>
+      </div>
+      <ChevronRight className="size-4" />
+    </div>
+  ),
+  chart: (
+    <div className="flex h-20 w-40 items-end gap-2 border-b">
+      <span className="h-1/2 flex-1 rounded-t bg-[#257DE0]" />
+      <span className="h-4/5 flex-1 rounded-t bg-[#257DE0]" />
+      <span className="h-3/5 flex-1 rounded-t bg-[#257DE0]" />
+      <span className="h-full flex-1 rounded-t bg-[#257DE0]" />
+      <span className="h-2/3 flex-1 rounded-t bg-[#257DE0]" />
+    </div>
+  ),
   checkbox: (
     <div className="flex flex-col gap-2.5 font-medium">
       <Box on label="Email me updates" />
       <Box label="Share usage data" />
+    </div>
+  ),
+  'chip-group': (
+    <div className="flex items-center gap-1.5">
+      <span className="flex items-center gap-1 rounded-md bg-fd-muted px-2 py-1 font-medium">
+        Open <X className={`size-3 ${MUTED}`} />
+      </span>
+      <span className="flex items-center gap-1 rounded-md bg-fd-muted px-2 py-1 font-medium">
+        Mine <X className={`size-3 ${MUTED}`} />
+      </span>
     </div>
   ),
   collapsible: (
@@ -181,6 +249,13 @@ const DRAWINGS: Record<string, ReactNode> = {
       </span>
       <span className={`${SURFACE} px-2.5 py-1.5`}>Region</span>
       <span className={`${SURFACE} px-2.5 py-1.5`}>Timeout</span>
+    </div>
+  ),
+  'color-picker': (
+    <div className={`${SURFACE} flex w-36 flex-col gap-2 p-2`}>
+      <span className="h-12 rounded-md bg-linear-to-br from-white via-[#F15322] to-black" />
+      <span className="h-2 rounded-full bg-[linear-gradient(to_right,red,yellow,lime,cyan,blue,magenta,red)]" />
+      <span className="font-mono">#F15322</span>
     </div>
   ),
   combobox: (
@@ -270,6 +345,15 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className="font-medium">$48.00</span>
     </div>
   ),
+  'desktop-notification': (
+    <div className={`${SURFACE} flex w-48 gap-2.5 p-3 shadow-lg`}>
+      <Bell className="mt-0.5 size-4 shrink-0" />
+      <span className="flex flex-1 flex-col gap-1">
+        <span className="font-medium">Export finished</span>
+        <span className={MUTED}>24 photos are ready.</span>
+      </span>
+    </div>
+  ),
   dialog: (
     <div className="grid size-full place-items-center bg-black/40">
       <div className="flex w-48 flex-col gap-2.5 rounded-xl border bg-fd-background p-3">
@@ -298,6 +382,15 @@ const DRAWINGS: Record<string, ReactNode> = {
       </div>
     </div>
   ),
+  drawer: (
+    <div className="flex h-24 w-44 flex-col justify-end overflow-hidden rounded-lg border bg-fd-foreground/10">
+      <div className="flex flex-col gap-2 rounded-t-xl border-t bg-fd-background p-3">
+        <span className="mx-auto h-1 w-8 rounded-full bg-fd-foreground/20" />
+        <span className="font-medium">Daily goal</span>
+        <span className={`${LINE} w-2/3`} />
+      </div>
+    </div>
+  ),
   'dropdown-button': (
     <div className="flex gap-px">
       <span className={`rounded-l-lg px-3 py-1.5 font-medium ${PRIMARY}`}>Merge</span>
@@ -318,6 +411,12 @@ const DRAWINGS: Record<string, ReactNode> = {
       </div>
     </div>
   ),
+  dropzone: (
+    <div className="flex w-44 flex-col items-center gap-2 rounded-lg border border-dashed bg-fd-background p-4">
+      <Upload className="size-4" />
+      <span className="font-medium">Drop files here</span>
+    </div>
+  ),
   'empty-state': (
     <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed px-8 py-4">
       <span className="rounded-lg bg-fd-foreground/10 p-2">
@@ -334,6 +433,22 @@ const DRAWINGS: Record<string, ReactNode> = {
         ana@
       </span>
       <span className="text-red-700 dark:text-red-400">Finish the address</span>
+    </div>
+  ),
+  'file-field': (
+    <div className={`${SURFACE} flex w-44 items-center gap-2 px-2.5 py-1.5`}>
+      <Folder className={`size-3.5 ${MUTED}`} />
+      .../photos/exported
+    </div>
+  ),
+  'find-bar': (
+    <div className={`${SURFACE} flex items-center gap-2 px-2.5 py-1.5 shadow-sm`}>
+      <Search className={`size-3.5 ${MUTED}`} />
+      theme
+      <span className={MUTED}>2 of 12</span>
+      <ChevronDown className="size-3.5 rotate-180" />
+      <ChevronDown className="size-3.5" />
+      <X className="size-3.5" />
     </div>
   ),
   'group-box': (
@@ -364,6 +479,11 @@ const DRAWINGS: Record<string, ReactNode> = {
       <Mail className="size-8" />
     </div>
   ),
+  image: (
+    <div className={`${SURFACE} grid h-20 w-32 place-items-center bg-fd-muted`}>
+      <ImageIcon className={`size-6 ${MUTED}`} />
+    </div>
+  ),
   input: (
     <div className={`${SURFACE} flex w-44 items-center px-2.5 py-1.5`}>
       New project
@@ -375,6 +495,21 @@ const DRAWINGS: Record<string, ReactNode> = {
       <Search className={`size-3.5 ${MUTED}`} />
       <span className={MUTED}>Search</span>
       <span className="ml-auto rounded bg-fd-muted px-1.5 font-medium">K</span>
+    </div>
+  ),
+  'input-otp': (
+    <div className="flex items-center gap-2 text-sm font-medium">
+      <span className={`${SURFACE} flex divide-x`}>
+        <span className="px-2.5 py-1.5">4</span>
+        <span className="px-2.5 py-1.5">0</span>
+        <span className="px-2.5 py-1.5">7</span>
+      </span>
+      <Minus className={`size-3 ${MUTED}`} />
+      <span className={`${SURFACE} flex divide-x`}>
+        <span className="px-2.5 py-1.5">1</span>
+        <span className="w-7" />
+        <span className="w-7" />
+      </span>
     </div>
   ),
   item: (
@@ -417,6 +552,13 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className={MUTED}>2 fruits</span>
     </div>
   ),
+  marker: (
+    <div className={`flex w-44 items-center gap-3 ${MUTED}`}>
+      <span className="h-px flex-1 bg-fd-border" />
+      Today
+      <span className="h-px flex-1 bg-fd-border" />
+    </div>
+  ),
   menubar: (
     <div className="flex w-44 flex-col gap-1">
       <div className={`${SURFACE} flex p-0.5 font-medium`}>
@@ -427,6 +569,41 @@ const DRAWINGS: Record<string, ReactNode> = {
       <div className={`${SURFACE} flex w-32 flex-col p-1 shadow-sm`}>
         <span className="px-2 py-1">New file</span>
         <span className="px-2 py-1">Save</span>
+      </div>
+    </div>
+  ),
+  message: (
+    <div className="flex items-end gap-2">
+      <span className="grid size-7 place-items-center rounded-full bg-fd-foreground/10">AS</span>
+      <span className="flex flex-col gap-1">
+        <span className={MUTED}>Ana Souza</span>
+        <span className="rounded-2xl bg-fd-muted px-3 py-1.5">See you tomorrow</span>
+      </span>
+    </div>
+  ),
+  'message-scroller': (
+    <div
+      className={`${SURFACE} relative flex h-24 w-44 flex-col justify-end gap-1.5 overflow-hidden p-2`}
+    >
+      <span className="mr-auto rounded-2xl bg-fd-muted px-3 py-1">Did it build?</span>
+      <span className={`${PRIMARY} ml-auto rounded-2xl px-3 py-1`}>Just now</span>
+      <span className="mr-auto rounded-2xl bg-fd-muted px-3 py-1">Great</span>
+      <span className={`${SURFACE} absolute bottom-2 left-1/2 rounded-full p-1 shadow-sm`}>
+        <ChevronDown className="size-3" />
+      </span>
+    </div>
+  ),
+  'navigation-menu': (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex items-center gap-1 font-medium">
+        <span className="px-2 py-1">Home</span>
+        <span className="flex items-center gap-1 rounded-md bg-fd-muted px-2 py-1">
+          Library <ChevronDown className="size-3 rotate-180" />
+        </span>
+      </div>
+      <div className={`${SURFACE} ml-10 flex w-32 flex-col gap-1 p-2.5 shadow-sm`}>
+        <span className="font-medium">Albums</span>
+        <span className={MUTED}>What you saved</span>
       </div>
     </div>
   ),
@@ -446,6 +623,11 @@ const DRAWINGS: Record<string, ReactNode> = {
       <ChevronRight className="size-4" />
     </div>
   ),
+  'pie-chart': (
+    <div className="grid size-20 place-items-center rounded-full bg-[conic-gradient(#257DE0_0_48%,#F47230_48%_80%,#00B894_80%)]">
+      <span className="size-11 rounded-full bg-fd-background" />
+    </div>
+  ),
   popover: (
     <div className="flex flex-col items-center gap-1.5">
       <span className={`${SURFACE} px-2.5 py-1 font-medium`}>Dimensions</span>
@@ -458,6 +640,28 @@ const DRAWINGS: Record<string, ReactNode> = {
   progress: (
     <div className="h-2 w-44 overflow-hidden rounded-full bg-fd-foreground/15">
       <div className="h-full w-3/5 rounded-full bg-fd-primary" />
+    </div>
+  ),
+  'prompt-input': (
+    <div className={`${SURFACE} flex w-48 flex-col gap-4 p-2.5`}>
+      <span className={MUTED}>Ask anything</span>
+      <span className="flex items-center justify-between">
+        <Paperclip className="size-3.5" />
+        <span className={`${PRIMARY} rounded-md p-1`}>
+          <ArrowUp className="size-3.5" />
+        </span>
+      </span>
+    </div>
+  ),
+  questionnaire: (
+    <div className="flex w-44 flex-col gap-1.5">
+      <span className={MUTED}>Question 1 of 3</span>
+      <span className="rounded-lg border bg-fd-muted px-2.5 py-1.5">
+        <Radio on label="A site" />
+      </span>
+      <span className={`${SURFACE} px-2.5 py-1.5`}>
+        <Radio label="An app" />
+      </span>
     </div>
   ),
   'radio-group': (
@@ -529,6 +733,11 @@ const DRAWINGS: Record<string, ReactNode> = {
       </div>
     </div>
   ),
+  shimmer: (
+    <span className="bg-linear-to-r from-fd-foreground/30 via-fd-foreground to-fd-foreground/30 bg-clip-text text-sm font-medium text-transparent">
+      Thinking...
+    </span>
+  ),
   'shortcut-input': (
     <div className={`${SURFACE} flex w-44 items-center gap-1 px-2.5 py-1.5`}>
       {['Ctrl', 'Shift', 'P'].map((key) => (
@@ -573,7 +782,28 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className="absolute top-1/2 left-2/3 size-4 -translate-1/2 rounded-full border-2 border-fd-primary bg-fd-background" />
     </div>
   ),
+  sortable: (
+    <div className="flex w-40 flex-col gap-1.5 font-medium">
+      <span className={`${SURFACE} flex items-center gap-2 px-2 py-1.5`}>
+        <GripVertical className={`size-3.5 ${MUTED}`} /> Write
+      </span>
+      <span className="h-0.5 rounded-full bg-fd-primary" />
+      <span className={`${SURFACE} flex items-center gap-2 px-2 py-1.5`}>
+        <GripVertical className={`size-3.5 ${MUTED}`} /> Review
+      </span>
+    </div>
+  ),
   spinner: <LoaderCircle className="size-7" />,
+  status: (
+    <div className="flex items-center gap-4 font-medium">
+      <span className="flex items-center gap-1.5">
+        <span className="size-2 rounded-full bg-green-700 dark:bg-green-400" /> Online
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span className="size-2 rounded-full bg-amber-700 dark:bg-amber-400" /> Away
+      </span>
+    </div>
+  ),
   'status-bar': (
     <div className={`${SURFACE} flex h-24 w-52 flex-col overflow-hidden`}>
       <div className="flex flex-1 flex-col gap-2 p-3">
@@ -635,6 +865,12 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className="h-3.5 w-px bg-fd-foreground" />
     </div>
   ),
+  'time-field': (
+    <div className={`${SURFACE} flex items-center px-2.5 py-1.5 text-sm`}>
+      <span className={`${PRIMARY} rounded px-0.5`}>09</span>:<span className="px-0.5">30</span>
+      <span className={`ml-1 ${MUTED}`}>AM</span>
+    </div>
+  ),
   'title-bar': (
     <div className={`${SURFACE} w-52 overflow-hidden`}>
       <div className="flex items-center gap-2 border-b px-2.5 py-1.5 font-medium">
@@ -675,6 +911,19 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className={`px-2.5 py-1 ${MUTED}`}>Month</span>
     </div>
   ),
+  'tool-window': (
+    <div className={`${SURFACE} w-32 shadow-lg`}>
+      <span className="flex items-center justify-between border-b px-2.5 py-1.5 font-medium">
+        Colors <X className={`size-3 ${MUTED}`} />
+      </span>
+      <span className="grid grid-cols-4 gap-1.5 p-2.5">
+        <span className="aspect-square rounded bg-[#257DE0]" />
+        <span className="aspect-square rounded bg-[#F47230]" />
+        <span className="aspect-square rounded bg-[#00B894]" />
+        <span className="aspect-square rounded bg-[#F2A600]" />
+      </span>
+    </div>
+  ),
   toolbar: (
     <div className={`${SURFACE} flex items-center gap-1 p-1`}>
       <span className="rounded-md p-1.5">
@@ -700,6 +949,19 @@ const DRAWINGS: Record<string, ReactNode> = {
       </span>
     </div>
   ),
+  trace: (
+    <div className="flex w-44 flex-col gap-2">
+      <span className="flex items-center gap-2">
+        <Search className={`size-3.5 ${MUTED}`} /> Searched the project
+      </span>
+      <span className="flex items-center gap-2">
+        <CircleCheck className={`size-3.5 ${MUTED}`} /> Ran the linter
+      </span>
+      <span className="flex items-center gap-2">
+        <LoaderCircle className={`size-3.5 ${MUTED}`} /> Changing the theme
+      </span>
+    </div>
+  ),
   tree: (
     <div className="flex w-36 flex-col gap-0.5">
       <span className="flex items-center gap-1.5 px-1.5 py-1 font-medium">
@@ -710,6 +972,14 @@ const DRAWINGS: Record<string, ReactNode> = {
       <span className="flex items-center gap-1.5 px-1.5 py-1 font-medium">
         <ChevronRight className="size-3.5" /> tests
       </span>
+    </div>
+  ),
+  typography: (
+    <div className="flex w-44 flex-col gap-2">
+      <span className="text-lg leading-none font-semibold">Release notes</span>
+      <span className={`${LINE} w-full`} />
+      <span className={`${LINE} w-5/6`} />
+      <span className={`${LINE} w-2/3`} />
     </div>
   ),
   'virtual-list': (

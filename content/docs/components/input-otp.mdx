@@ -1,0 +1,34 @@
+---
+title: Input OTP
+description: A field for a code of a fixed length, such as one sent by email.
+---
+
+<Example id="input_otp/verification" title="Input OTP: verification" />
+
+## Usage
+
+```rust
+let code = cx.new(|cx| InputOtp::new("Verification code", 6, cx).groups([3, 3]));
+```
+
+Like [Input](/docs/components/input), it holds state, so it is a view: create it once with `cx.new` and keep the `Entity`.
+
+It takes digits, or letters too with `alphanumeric`, and drops every other character. A pasted code can have spaces or hyphens, and one with the full length replaces what was there. The arrows move between the slots, and typing on a filled slot replaces it.
+
+## Examples
+
+### Letters and disabled
+
+A code can have one group of slots or several.
+
+<Example id="input_otp/states" title="Input OTP: letters and disabled" />
+
+## API
+
+### InputOtp
+
+<ApiTable name="InputOtp" />
+
+### InputOtpChange
+
+<ApiTable name="InputOtpChange" />

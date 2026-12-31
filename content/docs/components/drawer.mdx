@@ -1,0 +1,29 @@
+---
+title: Drawer
+description: A panel that comes from the bottom of the window and that a drag closes.
+---
+
+<Example id="drawer/goal" title="Drawer: set a goal" tall />
+
+## Usage
+
+```rust
+Drawer::new("goal", "Daily goal")
+    .description("How much you want to write each day.")
+    .open(true)
+    .on_close(|_window, _cx| { /* ... */ })
+    .child("Content")
+    .action(Button::new("save", "Save"));
+```
+
+It works like [Sheet](/docs/components/sheet): render it always, set `open`, and close it in `on_close`, which runs after a drag, on Escape, on the close button and on a click outside. While open, Tab stays inside. Closing gives focus back to the control that had it.
+
+The user drags it by the bar at the top or by the title. A short drag brings it back.
+
+`Styled` methods adjust the panel, for example `.max_w(px(480.))`.
+
+## API
+
+### Drawer
+
+<ApiTable name="Drawer" />

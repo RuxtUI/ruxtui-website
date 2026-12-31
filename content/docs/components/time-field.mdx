@@ -1,0 +1,40 @@
+---
+title: Time Field
+description: A field for a time of the day, edited one part at a time.
+---
+
+<Example id="time_field/hours" title="Time Field: opening hours" />
+
+## Usage
+
+```rust
+TimeField::new("start", "Start time")
+    .value(Time::new(9, 30, 0))
+    .on_change(|time, _window, _cx| println!("{time:?}"));
+```
+
+It is controlled: the caller keeps the time, passes it to `value` and updates it in `on_change`. It gives `None` while a part is empty.
+
+Tab stops once in the field, and Left and Right move between the parts. Digits write a part and go on to the next one when it is complete. Up and Down change it by one, and Backspace empties it. With `twelve_hours`, the first letters of AM and PM pick one of them.
+
+## Examples
+
+### Formats and disabled
+
+Hours up to 12 with AM or PM, or a time with seconds.
+
+<Example id="time_field/formats" title="Time Field: formats and disabled" />
+
+## API
+
+### TimeField
+
+<ApiTable name="TimeField" />
+
+### Time
+
+<ApiTable name="Time" />
+
+### TimeFieldNames
+
+<ApiTable name="TimeFieldNames" />

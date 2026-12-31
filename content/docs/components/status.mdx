@@ -1,0 +1,24 @@
+---
+title: Status
+description: 'The state of a person, a device or a service: a colored dot and its name.'
+---
+
+<Example id="status/people" title="Status: people" />
+
+## Usage
+
+```rust
+Status::new("Online").variant(StatusVariant::Success);
+```
+
+The name is always visible, because color alone does not reach everyone. For a label that stands out more, use [Badge](/docs/components/badge).
+
+## API
+
+### Status
+
+<ApiTable name="Status" />
+
+### StatusVariant
+
+<ApiTable name="StatusVariant" />

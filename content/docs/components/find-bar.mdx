@@ -1,0 +1,35 @@
+---
+title: Find Bar
+description: A bar that searches the content of the window, like Ctrl+F in a browser.
+---
+
+<Example id="find_bar/text" title="Find Bar: in a text" />
+
+## Usage
+
+```rust
+let input = cx.new(|cx| Input::new("Find", cx));
+
+FindBar::new("find", input)
+    .results(Some(2), 12)
+    .on_move(|direction, _window, _cx| println!("{direction:?}"))
+    .on_close(|_window, _cx| println!("closed"));
+```
+
+The caller keeps the [Input](/docs/components/input), searches when it changes (see `find_matches`) and says which result is the current one. Enter goes to the next result, Shift+Enter to the previous one and Escape closes. Focus the input when you open the bar.
+
+`Styled` methods adjust it, for example `.absolute().top_2().right_2()`.
+
+## API
+
+### FindBar
+
+<ApiTable name="FindBar" />
+
+### FindBarNames
+
+<ApiTable name="FindBarNames" />
+
+### FindDirection
+
+<ApiTable name="FindDirection" />

@@ -1,0 +1,22 @@
+---
+title: Shimmer
+description: Text with a light that passes over it while something goes on.
+---
+
+<Example id="shimmer/thinking" title="Shimmer: thinking" />
+
+## Usage
+
+```rust
+Shimmer::new("thinking", "Thinking...");
+```
+
+Screen readers announce the text. The light stands still when the application asks GPUI for reduced motion. For work without words, use [Spinner](/docs/components/spinner).
+
+`Styled` methods adjust the text, for example `.text_sm()`.
+
+## API
+
+### Shimmer
+
+<ApiTable name="Shimmer" />

@@ -1,0 +1,37 @@
+---
+title: Chip Group
+description: Short entries that the user can remove, such as filters.
+---
+
+<Example id="chip_group/filters" title="Chip Group: filters" />
+
+## Usage
+
+```rust
+ChipGroup::new("filters", "Filters")
+    .chips(["Open", "Assigned to me"])
+    .chip(Chip::new("Ana").icon(IconName::User))
+    .on_remove(|index, _window, _cx| println!("{index}"));
+```
+
+It is controlled: the caller keeps the entries and takes one out in `on_remove`. Without that, the chips only show.
+
+Tab stops once in the group and the arrows move between the chips. Enter, Space, Delete and Backspace remove the one with the focus, which goes to its neighbor.
+
+## Examples
+
+### Fixed and disabled
+
+Chips that cannot be removed have no button.
+
+<Example id="chip_group/fixed" title="Chip Group: fixed and disabled" />
+
+## API
+
+### ChipGroup
+
+<ApiTable name="ChipGroup" />
+
+### Chip
+
+<ApiTable name="Chip" />

@@ -1,0 +1,22 @@
+---
+title: Message Scroller
+description: A conversation that stays at its end while messages arrive.
+---
+
+<Example id="message_scroller/chat" title="Message Scroller: chat" tall />
+
+## Usage
+
+```rust
+MessageScroller::new("chat", "Chat with Ana")
+    .h(px(400.))
+    .child(Message::new("message-1", "Ana").bubble(Bubble::new("Hi!")));
+```
+
+It opens at the end. When the user scrolls up it stops following, and a button to go back shows up. Give it a height with the `Styled` methods, for example `.h(px(400.))` or `.flex_1()`, and put the messages in it as children. It draws all of them, so load a very long history in parts.
+
+## API
+
+### MessageScroller
+
+<ApiTable name="MessageScroller" />

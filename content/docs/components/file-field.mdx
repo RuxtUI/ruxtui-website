@@ -1,0 +1,33 @@
+---
+title: File Field
+description: A field that keeps the path of a file or of a folder.
+---
+
+<Example id="file_field/folder" title="File Field: folder" />
+
+## Usage
+
+```rust
+FileField::new("export", "Export folder")
+    .folder(true)
+    .placeholder("Choose a folder")
+    .on_change(|paths, _window, _cx| println!("{paths:?}"));
+```
+
+A click, Enter or Space open the dialog of the system, and a file dropped on the field is taken too. Backspace and Delete clear it. A path that does not fit loses its start, so the name stays visible.
+
+It is controlled: the caller keeps the paths, passes them to `value` and updates them in `on_change`. The dialog shows every kind of file, so check the paths there. It fills the width of its container.
+
+## Examples
+
+### More than one file
+
+The dialog lets the user choose many. Files can also be dropped on it.
+
+<Example id="file_field/files" title="File Field: more than one file" />
+
+## API
+
+### FileField
+
+<ApiTable name="FileField" />

@@ -1,0 +1,34 @@
+---
+title: Trace
+description: What a longer work did, step by step.
+---
+
+<Example id="trace/assistant" title="Trace: answer of an assistant" />
+
+## Usage
+
+```rust
+Trace::new("build", "Build")
+    .step(
+        TraceStep::new("fetch", "Fetched the packages")
+            .description("3 s")
+            .open(true)
+            .on_change(|open, _window, _cx| println!("{open}"))
+            .child("42 packages"),
+    )
+    .step(TraceStep::new("compile", "Compiling").status(TraceStatus::Running));
+```
+
+## API
+
+### Trace
+
+<ApiTable name="Trace" />
+
+### TraceStatus
+
+<ApiTable name="TraceStatus" />
+
+### TraceStep
+
+<ApiTable name="TraceStep" />

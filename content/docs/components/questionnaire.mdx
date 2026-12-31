@@ -1,0 +1,45 @@
+---
+title: Questionnaire
+description: Short questions that show one at a time.
+---
+
+<Example id="questionnaire/setup" title="Questionnaire: set up" tall />
+
+## Usage
+
+```rust
+let questions = cx.new(|cx| {
+    Questionnaire::new(
+        "Set up",
+        [
+            Question::new("What do you want to make?").choice("A site").choice("An app"),
+            Question::new("What is its name?").other("Name").optional(true),
+        ],
+        cx,
+    )
+});
+```
+
+The keys 1 to 9 pick a choice. It is a view: create it once with `cx.new` and keep the `Entity`. It emits `QuestionnaireFinish`.
+
+## API
+
+### Questionnaire
+
+<ApiTable name="Questionnaire" />
+
+### Answer
+
+<ApiTable name="Answer" />
+
+### Question
+
+<ApiTable name="Question" />
+
+### QuestionnaireFinish
+
+<ApiTable name="QuestionnaireFinish" />
+
+### QuestionnaireNames
+
+<ApiTable name="QuestionnaireNames" />

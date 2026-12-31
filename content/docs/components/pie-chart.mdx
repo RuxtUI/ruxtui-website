@@ -1,0 +1,31 @@
+---
+title: Pie Chart
+description: A circle that shows how a whole is divided.
+---
+
+<Example id="pie_chart/ring" title="Pie Chart: ring" tall />
+
+## Usage
+
+```rust
+PieChart::new("browsers", "Visitors by browser")
+    .slice("Chrome", 275.)
+    .slice("Safari", 200.)
+    .slice("Other", 90.);
+```
+
+The legend has the share of each part, and the pointer and the arrow keys show the amounts. It takes up to five parts with the colors of the theme: put the rest together in one called "Other". To compare amounts, [Chart](/docs/components/chart) is easier to read.
+
+## Examples
+
+### Circle
+
+The legend has the share of each part.
+
+<Example id="pie_chart/circle" title="Pie Chart: circle" tall />
+
+## API
+
+### PieChart
+
+<ApiTable name="PieChart" />

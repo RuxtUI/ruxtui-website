@@ -139,7 +139,7 @@ function cssColor(value) {
   throw new Error(`Unknown color in theme.rs: ${value}`);
 }
 
-/** The palettes of `Theme::light` and `Theme::dark`, as CSS colors. */
+/** The palettes of `Theme::light` and `Theme::dark`, as CSS colors. Leaves out the list for charts. */
 export function parseThemeColors(source) {
   const text = source.replace(/\r\n/g, '\n');
   const palette = (mode) => {
@@ -147,7 +147,10 @@ export function parseThemeColors(source) {
     if (start === -1) throw new Error(`theme.rs has no Theme::${mode}.`);
     const body = text.slice(start, text.indexOf('\n    }\n', start));
     return Object.fromEntries(
-      [...body.matchAll(/^ {16}(\w+): (.+),$/gm)].map(([, name, value]) => [name, cssColor(value)]),
+      [...body.matchAll(/^ {16}(\w+): ([^[].*),$/gm)].map(([, name, value]) => [
+        name,
+        cssColor(value),
+      ]),
     );
   };
   return { light: palette('light'), dark: palette('dark') };

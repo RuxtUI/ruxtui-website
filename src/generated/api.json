@@ -38,6 +38,21 @@
           "docs": "Neutral information."
         },
         {
+          "name": "Info",
+          "type": null,
+          "docs": "Something worth knowing."
+        },
+        {
+          "name": "Success",
+          "type": null,
+          "docs": "Something worked."
+        },
+        {
+          "name": "Warning",
+          "type": null,
+          "docs": "Something that may need care."
+        },
+        {
           "name": "Destructive",
           "type": null,
           "docs": "Something went wrong."
@@ -175,6 +190,157 @@
       "children": false,
       "kind": "struct"
     },
+    "AttachmentState": {
+      "docs": "How far an `Attachment` is.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Done",
+          "type": null,
+          "docs": "Ready."
+        },
+        {
+          "name": "Loading",
+          "type": null,
+          "docs": "On its way."
+        },
+        {
+          "name": "Failed",
+          "type": null,
+          "docs": "It failed. Say why in the description."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Attachment": {
+      "docs": "File that goes with a message or with a form.\n\nSay its kind and size, or what went wrong, in the description. It is as wide as its content, up to its container.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "name: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an attachment that is ready. The `id` must be unique in the window."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds small text under the name."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the icon."
+        },
+        {
+          "name": "image",
+          "params": [
+            "image: impl Into<ImageSource>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a small picture of the file in the place of the icon."
+        },
+        {
+          "name": "state",
+          "params": [
+            "state: AttachmentState"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how far it is."
+        },
+        {
+          "name": "remove_label",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Changes the word before the name in the button that removes, for other languages."
+        },
+        {
+          "name": "on_open",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user clicks the file, or presses Enter or Space on it."
+        },
+        {
+          "name": "on_remove",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a button that removes the file."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Autocomplete": {
+      "docs": "Text field that suggests how to go on while the user types.\n\nIt adds a list to an `Input`, which keeps the text: the user can pick a suggestion or write anything else. For a value that has to come from the list, use `Combobox`.\n\nThe list opens while the user types and shows the suggestions with every word of the text, whatever the case and the accents. Up and Down move through it, Enter picks and Escape closes it. Down also opens it. Enter without a suggestion submits the field, as usual. Picking one emits `InputChange::Change` like typing does.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "input: Entity<Input>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Adds suggestions to a field. Create the input once and keep its `Entity`. Its size, label and states apply."
+        },
+        {
+          "name": "suggestions",
+          "params": [
+            "suggestions: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the suggestions, in the order they appear."
+        },
+        {
+          "name": "filter",
+          "params": [
+            "filter: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Whether to leave out the suggestions that do not match the text, which is the default. Turn it off for a list that already comes from a search."
+        },
+        {
+          "name": "on_select",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the suggestion the user picked, after its text is in the field."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Avatar": {
       "docs": "Picture of a person, or their initials.\n\nThe initials show while the image loads, when it fails and when there is none. To load images from the internet, set an HTTP client in your GPUI application.",
       "methods": [
@@ -232,9 +398,24 @@
           "docs": "Outline only, for secondary data."
         },
         {
+          "name": "Info",
+          "type": null,
+          "docs": "Something worth knowing."
+        },
+        {
+          "name": "Success",
+          "type": null,
+          "docs": "Something that worked or is available."
+        },
+        {
+          "name": "Warning",
+          "type": null,
+          "docs": "Something that may need care."
+        },
+        {
           "name": "Destructive",
           "type": null,
-          "docs": "Error or warning."
+          "docs": "Error."
         }
       ],
       "styled": false,
@@ -312,6 +493,81 @@
       "members": [],
       "styled": false,
       "children": false,
+      "kind": "struct"
+    },
+    "BubbleVariant": {
+      "docs": "Appearance of a `Bubble`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Default",
+          "type": null,
+          "docs": "The strongest, for what the user of the app wrote."
+        },
+        {
+          "name": "Secondary",
+          "type": null,
+          "docs": "Gray, for what the others wrote."
+        },
+        {
+          "name": "Tinted",
+          "type": null,
+          "docs": "With a soft tone of the primary color."
+        },
+        {
+          "name": "Outline",
+          "type": null,
+          "docs": "With an outline."
+        },
+        {
+          "name": "Ghost",
+          "type": null,
+          "docs": "Without a bubble, for long answers. It takes the whole width."
+        },
+        {
+          "name": "Destructive",
+          "type": null,
+          "docs": "For a message that failed."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Bubble": {
+      "docs": "Balloon with one part of a conversation.\n\nIt is as wide as its content, up to 80% of the container. Put it in a `Message`, which places it on the side of who wrote it and announces its text. Children go under the text.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a bubble. With an empty `text`, it only shows its children."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: BubbleVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the appearance."
+        },
+        {
+          "name": "reactions",
+          "params": [
+            "reactions: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows reactions over the bottom edge."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
       "kind": "struct"
     },
     "ButtonVariant": {
@@ -901,6 +1157,234 @@
       "children": true,
       "kind": "struct"
     },
+    "Carousel": {
+      "docs": "Row of slides that shows one or a few at a time.\n\nIt is controlled: the caller keeps the index of the first slide on screen, passes it to `current` and updates it in `on_change`. It fills the width of its container and is as tall as the tallest slide on screen.\n\nThe buttons at the sides and the dots under it move the slides, and so do Left and Right while the focus is inside. Slides out of sight take neither focus nor clicks. It never moves by itself, and it jumps instead of sliding when the application asks GPUI for reduced motion.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a carousel without slides. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "slides",
+          "params": [
+            "slides: impl IntoIterator<Item = E>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds slides, in the order they appear."
+        },
+        {
+          "name": "current",
+          "params": [
+            "index: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the index of the first slide on screen."
+        },
+        {
+          "name": "visible",
+          "params": [
+            "count: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how many slides are on screen at the same time. By default it is 1.\n\n# Panics\n\nIf `count` is 0."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the index of the slide that comes first after the user moves."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "ChartKind": {
+      "docs": "Shape of the marks of a `Chart`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Bar",
+          "type": null,
+          "docs": "Compares amounts."
+        },
+        {
+          "name": "Line",
+          "type": null,
+          "docs": "Shows how something changes."
+        },
+        {
+          "name": "Area",
+          "type": null,
+          "docs": "Like a line, with weight on the amount."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "ChartSeries": {
+      "docs": "One set of values of a `Chart`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "name: impl Into<SharedString>",
+            "values: impl IntoIterator<Item = f64>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a series with one value for each category, in the same order. A `f64::NAN` leaves a hole."
+        },
+        {
+          "name": "color",
+          "params": [
+            "color: impl Into<Hsla>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the color. Otherwise it comes from the theme, by the place of the series."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Chart": {
+      "docs": "Bars, lines or areas over a list of categories, such as months.\n\nThe pointer and the arrow keys show the values of a category. Screen readers announce every value. The colors come from `ThemeColors::charts`, which has five: group what goes past that.\n\nIt fills the width of its container. `Styled` methods adjust it, and `.h(...)` sets the height of the whole chart.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>",
+            "categories: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a bar chart without series. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "series",
+          "params": [
+            "series: ChartSeries"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a series. With more than one, a legend names them."
+        },
+        {
+          "name": "kind",
+          "params": [
+            "kind: ChartKind"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the shape of the marks."
+        },
+        {
+          "name": "stacked",
+          "params": [
+            "stacked: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Puts the bars or the areas on top of each other, to show the total. Lines do not stack."
+        },
+        {
+          "name": "format",
+          "params": [
+            "format: impl Fn(f64) -> T + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Changes how values are written, for example to add a currency."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "PieChart": {
+      "docs": "Circle that shows how a whole is divided.\n\nThe legend has the share of each part, and the pointer and the arrow keys show the amounts. It takes up to five parts with the colors of the theme: put the rest together in one called \"Other\". To compare amounts, `Chart` is easier to read.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a chart without parts. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "slice",
+          "params": [
+            "name: impl Into<SharedString>",
+            "amount: f64"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a part. Only amounts above zero have a place in the circle."
+        },
+        {
+          "name": "colors",
+          "params": [
+            "colors: impl IntoIterator<Item = C>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Replaces the colors of the theme, in the order of the parts."
+        },
+        {
+          "name": "ring",
+          "params": [
+            "ring: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Draws a ring instead of a full circle."
+        },
+        {
+          "name": "center",
+          "params": [
+            "element: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows something in the middle, such as the total, and draws a ring around it."
+        },
+        {
+          "name": "format",
+          "params": [
+            "format: impl Fn(f64) -> T + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Changes how amounts are written, for example to add a currency."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
     "Checkbox": {
       "docs": "Checkbox with a label.\n\nIt is controlled: the caller keeps the value, passes it to `checked` and updates it in `on_change`. Both box and label are clickable, and Space or Enter toggle it while focused.",
       "methods": [
@@ -947,6 +1431,88 @@
       "children": false,
       "kind": "struct"
     },
+    "Chip": {
+      "docs": "One entry of a `ChipGroup`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a chip."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the label."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "ChipGroup": {
+      "docs": "Short entries that the user can remove, such as filters or the people of a message.\n\nIt is controlled: the caller keeps the entries and takes one out in `on_remove`. Without that, the chips only show.\n\nTab stops once in the group and the arrows move between the chips. Enter, Space, Delete and Backspace remove the one with the focus, which goes to its neighbor.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty group. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "chip",
+          "params": [
+            "chip: impl Into<Chip>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a chip."
+        },
+        {
+          "name": "chips",
+          "params": [
+            "chips: impl IntoIterator<Item = impl Into<Chip>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds several chips."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, no chip can be removed."
+        },
+        {
+          "name": "on_remove",
+          "params": [
+            "handler: impl Fn(&usize, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the position of the chip that the user wants to remove."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Collapsible": {
       "docs": "Section that opens and closes under its title.\n\nIt is controlled: the caller keeps the value, passes it to `open` and updates it in `on_change`. Children show only while it is open. Several in a column make an `Accordion`.",
       "methods": [
@@ -982,6 +1548,131 @@
       "members": [],
       "styled": false,
       "children": true,
+      "kind": "struct"
+    },
+    "ColorPickerNames": {
+      "docs": "Words that a `ColorPicker` announces. The default is English.",
+      "methods": [],
+      "members": [
+        {
+          "name": "shade",
+          "type": "SharedString",
+          "docs": "Name of the square that picks the shade."
+        },
+        {
+          "name": "hue",
+          "type": "SharedString",
+          "docs": "Name of the bar that picks the hue."
+        },
+        {
+          "name": "opacity",
+          "type": "SharedString",
+          "docs": "Name of the bar that picks how opaque the color is."
+        },
+        {
+          "name": "code",
+          "type": "SharedString",
+          "docs": "Name of the field with the code of the color."
+        },
+        {
+          "name": "swatches",
+          "type": "SharedString",
+          "docs": "Name of the group of ready colors."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "ColorPicker": {
+      "docs": "Field that picks a color: a square for the shade, a bar for the hue, the code of the color and, if there are any, ready colors.\n\nIt is controlled: the caller keeps the color, passes it to `value` and updates it in `on_change`, which also runs while dragging. It fills the width of its container.\n\nIn the square and in the bars the arrows move one step, and ten with Shift. The code takes 3 or 6 digits, or 8 with `opacity`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a picker with black. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "value",
+          "params": [
+            "color: impl Into<Hsla>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the current color."
+        },
+        {
+          "name": "opacity",
+          "params": [
+            "opacity: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the user pick how opaque the color is. Otherwise every color is opaque."
+        },
+        {
+          "name": "swatches",
+          "params": [
+            "swatches: impl IntoIterator<Item = (N, C)>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds ready colors, each with its name for screen readers."
+        },
+        {
+          "name": "names",
+          "params": [
+            "names: ColorPickerNames"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Changes the words it announces, for other languages."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor clicks."
+        },
+        {
+          "name": "invalid",
+          "params": [
+            "invalid: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks the color as invalid."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&Hsla, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new color while the user picks one."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
       "kind": "struct"
     },
     "Combobox": {
@@ -1699,6 +2390,72 @@
       "children": false,
       "kind": "struct"
     },
+    "DesktopNotification": {
+      "docs": "Notice from the system, which the user sees outside the window too.\n\nUse it for news that arrive while the user does something else, such as the end of a long task. For news about what the user is doing now, use `Toast`.\n\nThe system needs to know who sends it: call `App::set_app_identity` when the application starts, before opening a window. Without it, or if the user turned the notifications off, nothing appears, and there is no way to know. The browser shows none.\n\nThe library answers the clicks with `App::on_system_notification_response`, so do not set your own handler there.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "tag: impl Into<SharedString>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Describes a notification. A new one with the same `tag` takes the place of the one before. Nothing appears until `show`."
+        },
+        {
+          "name": "body",
+          "params": [
+            "body: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds text under the title."
+        },
+        {
+          "name": "action",
+          "params": [
+            "label: impl Into<SharedString>",
+            "handler: impl Fn(&mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a button. Not every system shows it, so offer the same action somewhere else too."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user clicks the notification itself."
+        },
+        {
+          "name": "show",
+          "params": [
+            "cx: &mut App"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Asks the system to show it."
+        },
+        {
+          "name": "dismiss",
+          "params": [
+            "tag: &str",
+            "cx: &mut App"
+          ],
+          "returns": null,
+          "associated": true,
+          "docs": "Takes the notification with this `tag` away. Some systems cannot do it."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "Dialog": {
       "docs": "Window over the content that asks for attention or input.\n\nIt is controlled: render it always, set `open`, and close it in `on_close`, which runs on Escape, on the close button and on a click outside. While open, Tab stays inside. Closing gives focus back to the control that had it.\n\nIt fades out when it closes, so keep passing the same content.\n\n`Styled` methods adjust the panel, for example `.max_w(px(560.))`.",
       "methods": [
@@ -1892,6 +2649,61 @@
       "children": true,
       "kind": "struct"
     },
+    "Drawer": {
+      "docs": "Panel that comes from the bottom of the window and that the user can drag down to close.\n\nIt works like `Sheet`: render it always, set `open`, and close it in `on_close`, which runs after a drag, on Escape, on the close button and on a click outside. While open, Tab stays inside. Closing gives focus back to the control that had it.\n\nThe user drags it by the bar at the top or by the title. A short drag brings it back.\n\n`Styled` methods adjust the panel, for example `.max_w(px(480.))`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a closed drawer. The `id` must be unique in the window."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Supporting text below the title."
+        },
+        {
+          "name": "open",
+          "params": [
+            "open: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether it is open."
+        },
+        {
+          "name": "action",
+          "params": [
+            "action: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a control to the footer, which is a column. Call it once for each, the main action first."
+        },
+        {
+          "name": "on_close",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user asks to close the drawer."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
     "DropdownButton": {
       "docs": "Button for the main action, joined to a second one that opens a menu of related actions.\n\nGive it the main button. The second one takes its variant, its size, and its disabled and loading states. When no action stands out, use `DropdownMenu`.\n\nTab stops at both buttons. On the second one, Enter, Space, Down and Up open the menu, which then works like the one of `DropdownMenu`.",
       "methods": [
@@ -1972,6 +2784,79 @@
       ],
       "members": [],
       "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Dropzone": {
+      "docs": "Area that takes files dropped on it. A click, Enter or Space open the dialog of the system, for who does not drag.\n\nIt only hands the paths over: show the files with `Attachment`. It takes every kind of file, so check them in `on_choose`. For a single path in a form, use `FileField`.\n\n`Styled` methods adjust it, for example `.h(px(240.))`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an area for one file. The `id` must be unique in the window."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds text under the title, such as the files that it takes."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the icon."
+        },
+        {
+          "name": "folder",
+          "params": [
+            "folder: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Takes folders instead of files."
+        },
+        {
+          "name": "multiple",
+          "params": [
+            "multiple: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Takes more than one at a time. Otherwise it takes the first one."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus, clicks nor files."
+        },
+        {
+          "name": "on_choose",
+          "params": [
+            "handler: impl Fn(&[PathBuf], &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with what the user dropped or chose. There is always at least one path."
+        }
+      ],
+      "members": [],
+      "styled": true,
       "children": false,
       "kind": "struct"
     },
@@ -2064,6 +2949,246 @@
       "members": [],
       "styled": false,
       "children": true,
+      "kind": "struct"
+    },
+    "FileField": {
+      "docs": "Field that keeps the path of a file or of a folder.\n\nA click, Enter or Space open the dialog of the system, and a file dropped on the field is taken too. Backspace and Delete clear it. A path that does not fit loses its start, so the name stays visible.\n\nIt is controlled: the caller keeps the paths, passes them to `value` and updates them in `on_change`. The dialog shows every kind of file, so check the paths there. It fills the width of its container.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty field for one file. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "placeholder",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the text shown while the field is empty."
+        },
+        {
+          "name": "value",
+          "params": [
+            "paths: impl IntoIterator<Item = P>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the current paths. With more than one, the field shows only the names."
+        },
+        {
+          "name": "folder",
+          "params": [
+            "folder: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Asks for a folder instead of a file."
+        },
+        {
+          "name": "multiple",
+          "params": [
+            "multiple: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the user choose more than one."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Replaces the icon of a file or of a folder."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus, clicks nor files."
+        },
+        {
+          "name": "invalid",
+          "params": [
+            "invalid: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks the value as invalid."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&[PathBuf], &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new paths when the user chooses them, and with none when the user clears the field."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "FindDirection": {
+      "docs": "Direction in which a `FindBar` goes through the results.",
+      "methods": [
+        {
+          "name": "step",
+          "params": [
+            "current: usize",
+            "total: usize"
+          ],
+          "returns": "Option<usize>",
+          "associated": false,
+          "docs": "Index of the result to show, out of `total`. After the last one comes the first. `None` while there are no results."
+        }
+      ],
+      "members": [
+        {
+          "name": "Previous",
+          "type": null,
+          "docs": "To the result before the current one."
+        },
+        {
+          "name": "Next",
+          "type": null,
+          "docs": "To the result after the current one."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "FindBarNames": {
+      "docs": "Words of a `FindBar`. The default is English.",
+      "methods": [],
+      "members": [
+        {
+          "name": "bar",
+          "type": "SharedString",
+          "docs": "Name of the bar."
+        },
+        {
+          "name": "previous",
+          "type": "SharedString",
+          "docs": "Button that goes to the previous result."
+        },
+        {
+          "name": "next",
+          "type": "SharedString",
+          "docs": "Button that goes to the next result."
+        },
+        {
+          "name": "match_case",
+          "type": "SharedString",
+          "docs": "Button that tells upper and lower case apart."
+        },
+        {
+          "name": "close",
+          "type": "SharedString",
+          "docs": "Button that closes the bar."
+        },
+        {
+          "name": "no_results",
+          "type": "SharedString",
+          "docs": "Shown when nothing is found."
+        },
+        {
+          "name": "count",
+          "type": "fn(usize, usize) -> String",
+          "docs": "Shows the current result, counted from 1, and how many there are."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "FindBar": {
+      "docs": "Bar that searches the content of the window, like Ctrl+F in a browser.\n\nThe caller keeps the `Input`, searches when it changes (see `find_matches`) and says which result is the current one. Enter goes to the next result, Shift+Enter to the previous one and Escape closes. Focus the input when you open the bar.\n\n`Styled` methods adjust it, for example `.absolute().top_2().right_2()`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "input: Entity<Input>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a bar around a field, which becomes small. The `id` must be unique in the window."
+        },
+        {
+          "name": "results",
+          "params": [
+            "current: Option<usize>",
+            "total: usize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the index of the current result and how many there are."
+        },
+        {
+          "name": "names",
+          "params": [
+            "names: FindBarNames"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Changes the words, for other languages."
+        },
+        {
+          "name": "on_move",
+          "params": [
+            "handler: impl Fn(&FindDirection, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user goes to another result. `FindDirection::step` says which."
+        },
+        {
+          "name": "match_case",
+          "params": [
+            "match_case: bool",
+            "on_change: impl Fn(&bool, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds the button that tells upper and lower case apart, with its current value."
+        },
+        {
+          "name": "on_close",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds the button that closes the bar. Escape does the same."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
       "kind": "struct"
     },
     "GroupBox": {
@@ -2168,6 +3293,44 @@
           "returns": "Self",
           "associated": false,
           "docs": "Sets the color."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Image": {
+      "docs": "Picture that keeps its proportion while it loads, and says what it was if it fails.\n\nIt fills the width of its container, and its height comes from `ratio`, so the content around it never moves. To give the same proportion to something else, use `aspect_ratio` of GPUI.\n\nTo load images from the internet, set an HTTP client in your GPUI application.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "description: impl Into<SharedString>",
+            "source: impl Into<ImageSource>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an image of 16 by 9. Screen readers announce `description`, which also shows if the image fails. The `id` must be unique in the window."
+        },
+        {
+          "name": "ratio",
+          "params": [
+            "ratio: f32"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the width divided by the height.\n\n# Panics\n\nIf `ratio` is not greater than 0."
+        },
+        {
+          "name": "fit",
+          "params": [
+            "fit: ObjectFit"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how the picture fits the space. By default it covers it, and what does not fit is cut."
         }
       ],
       "members": [],
@@ -2334,6 +3497,127 @@
     "InputGroupAddon": {
       "docs": "What an `InputGroup` shows next to the text.\n\nIt is made from an `IconName`, text, a `Kbd`, a `Button` or, for anything else, an `AnyElement`. A button is resized to fit inside the field and keeps its variant.",
       "methods": [],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "InputOtpChange": {
+      "docs": "Events emitted by an `InputOtp`. Listen with `cx.subscribe`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Change",
+          "type": "SharedString",
+          "docs": "The user changed the code. Carries the characters typed so far."
+        },
+        {
+          "name": "Complete",
+          "type": "SharedString",
+          "docs": "The user filled the last empty slot, or changed a full code. Comes after `Change`."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "InputOtp": {
+      "docs": "Field for a code of a fixed length, such as the one sent to confirm a sign in.\n\nLike `Input`, it holds state, so it is a view: create it once with `cx.new` and keep the `Entity`.\n\nIt takes digits, or letters too with `alphanumeric`, and drops every other character. A pasted code can have spaces or hyphens, and one with the full length replaces what was there. The arrows move between the slots, and typing on a filled slot replaces it.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>",
+            "length: usize",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty field with `length` slots in one group. `label` is the name announced by screen readers; showing a visible label is up to the caller.\n\n# Panics\n\nIf `length` is 0."
+        },
+        {
+          "name": "groups",
+          "params": [
+            "groups: impl Into<Vec<usize>>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Splits the slots into groups with a dash between them.\n\n# Panics\n\nIf a group is empty or the groups do not add up to the length of the code."
+        },
+        {
+          "name": "alphanumeric",
+          "params": [
+            "alphanumeric: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Takes the letters from A to Z besides the digits."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor edits."
+        },
+        {
+          "name": "invalid",
+          "params": [
+            "invalid: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks the code as invalid."
+        },
+        {
+          "name": "value",
+          "params": [],
+          "returns": "&str",
+          "associated": false,
+          "docs": "Characters typed so far."
+        },
+        {
+          "name": "set_value",
+          "params": [
+            "value: &str",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Replaces the code from code, for example with an empty one after a wrong try. It drops the characters that the field does not take and those over the length. Does not emit events."
+        },
+        {
+          "name": "set_disabled",
+          "params": [
+            "disabled: bool",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Enables or disables an existing field."
+        },
+        {
+          "name": "set_invalid",
+          "params": [
+            "invalid: bool",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Marks an existing field as invalid or valid."
+        }
+      ],
       "members": [],
       "styled": false,
       "children": false,
@@ -2735,6 +4019,75 @@
       "children": false,
       "kind": "struct"
     },
+    "MarkerVariant": {
+      "docs": "Appearance of a `Marker`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Default",
+          "type": null,
+          "docs": "Text alone, for something that happened between two messages."
+        },
+        {
+          "name": "Separator",
+          "type": null,
+          "docs": "Text in the middle of a line, for a change of day or of subject."
+        },
+        {
+          "name": "Border",
+          "type": null,
+          "docs": "Text over a line, for the start of a part."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Marker": {
+      "docs": "Quiet note between the messages of a conversation or the entries of a history.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a marker."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the text."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: MarkerVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the appearance."
+        },
+        {
+          "name": "loading",
+          "params": [
+            "id: impl Into<ElementId>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows the text as a `Shimmer` while something goes on, and announces it. The `id` must be unique in the window."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "MenuEntry": {
       "docs": "One item of a `MenuList`.",
       "methods": [
@@ -2904,6 +4257,225 @@
       ],
       "members": [],
       "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "Message": {
+      "docs": "One message of a conversation: its bubbles, who wrote it and what goes around them.\n\nScreen readers announce the author and the text of the bubbles. For an answer made of your own elements, add them as children of a `Bubble` and describe them in its text, or add them here.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "author: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a message without content. Screen readers announce `author`. The `id` must be unique in the window."
+        },
+        {
+          "name": "outgoing",
+          "params": [
+            "outgoing: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Puts it on the right, for what the user of the app wrote."
+        },
+        {
+          "name": "avatar",
+          "params": [
+            "avatar: Avatar"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows the author beside the last bubble."
+        },
+        {
+          "name": "header",
+          "params": [
+            "header: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds small text above the bubbles, such as the name of the author."
+        },
+        {
+          "name": "footer",
+          "params": [
+            "footer: impl IntoElement"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds small text or buttons under the bubbles, such as the time or a copy button."
+        },
+        {
+          "name": "bubble",
+          "params": [
+            "bubble: Bubble"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a bubble under the others."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "MessageScroller": {
+      "docs": "Conversation that stays at its end while messages arrive or grow.\n\nIt opens at the end. When the user scrolls up it stops following, and a button to go back shows up. Give it a height with the `Styled` methods, for example `.h(px(400.))` or `.flex_1()`, and put the messages in it as children. It draws all of them, so load a very long history in parts.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty conversation. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "button_label",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Changes the name of the button that goes to the end, for other languages."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": true,
+      "kind": "struct"
+    },
+    "NavigationLink": {
+      "docs": "Place that a `NavigationItem` leads to, inside its panel.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a link."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds text under the title."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows an icon before the title."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called on click, Enter and Space, after the panel closes."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "NavigationItem": {
+      "docs": "Entry of a `NavigationMenu`. With links it opens a panel. Without them it is a link itself.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an item without links."
+        },
+        {
+          "name": "link",
+          "params": [
+            "link: NavigationLink"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a link to the panel."
+        },
+        {
+          "name": "columns",
+          "params": [
+            "columns: u8"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets in how many columns the panel shows the links. By default it is 1.\n\n# Panics\n\nIf `columns` is 0."
+        },
+        {
+          "name": "current",
+          "params": [
+            "current: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks the place where the user is."
+        },
+        {
+          "name": "on_click",
+          "params": [
+            "handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called on click, Enter and Space. An item with links opens its panel instead."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "NavigationMenu": {
+      "docs": "Row with the main places of an application, which open panels with links.\n\nIt keeps by itself which panel is open. For the commands of a window, use `Menubar`, and for a column of places, use `Sidebar`.\n\nTab stops once in the row, and Left and Right move in it. Click, Enter, Space and Down open a panel. While one is open, moving the pointer to another item opens that one. In the panel the arrows and Tab move between the links, and Escape goes back to the row.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty row. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "item",
+          "params": [
+            "item: NavigationItem"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds an item at the end."
+        }
+      ],
+      "members": [],
+      "styled": false,
       "children": false,
       "kind": "struct"
     },
@@ -3216,6 +4788,274 @@
       ],
       "members": [],
       "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "PromptInput": {
+      "docs": "Field for a message to a person or to an assistant, with the files that go with it and a button to send.\n\nEnter sends and Shift+Enter starts a new line. Both Enter and the button make the `Textarea` emit `InputChange::Submit`, so subscribe to it once. An empty message is not sent, nor is one with a file that is still on its way.\n\nThe `Textarea` brings the size and the invalid and disabled states. Give it `max_rows`, or it grows without end.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "textarea: Entity<Textarea>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Puts a field in the group. Create the textarea once and keep its `Entity`."
+        },
+        {
+          "name": "attachment",
+          "params": [
+            "attachment: Attachment"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a file above the text."
+        },
+        {
+          "name": "attachments",
+          "params": [
+            "attachments: impl IntoIterator<Item = Attachment>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds several files above the text."
+        },
+        {
+          "name": "leading",
+          "params": [
+            "addon: impl Into<InputGroupAddon>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a control under the text, at the start."
+        },
+        {
+          "name": "trailing",
+          "params": [
+            "addon: impl Into<InputGroupAddon>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a control under the text, before the button that sends."
+        },
+        {
+          "name": "running",
+          "params": [
+            "running: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Whether the answer is on its way. Nothing is sent meanwhile, but the user can write."
+        },
+        {
+          "name": "labels",
+          "params": [
+            "send: impl Into<SharedString>",
+            "stop: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Changes the names of the button that sends and stops, for other languages."
+        },
+        {
+          "name": "on_stop",
+          "params": [
+            "handler: impl Fn(&mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "While `running`, a button that stops takes the place of the one that sends."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Question": {
+      "docs": "Question of a `Questionnaire`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a question that needs one answer."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds quiet text under the title."
+        },
+        {
+          "name": "choice",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a choice."
+        },
+        {
+          "name": "choice_with",
+          "params": [
+            "label: impl Into<SharedString>",
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a choice with quiet text under it."
+        },
+        {
+          "name": "other",
+          "params": [
+            "placeholder: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a field for an answer in the words of the user. Without choices, it is the only answer."
+        },
+        {
+          "name": "multiple",
+          "params": [
+            "multiple: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Accepts more than one choice."
+        },
+        {
+          "name": "optional",
+          "params": [
+            "optional: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the user go on without an answer."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Answer": {
+      "docs": "What the user answered to a `Question`. Both are empty when they skipped it.",
+      "methods": [],
+      "members": [
+        {
+          "name": "choices",
+          "type": "Vec<usize>",
+          "docs": "Index of each choice, in order."
+        },
+        {
+          "name": "text",
+          "type": "SharedString",
+          "docs": "Answer in the words of the user."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "QuestionnaireFinish": {
+      "docs": "Emitted by a `Questionnaire` after the last question, with an answer for each one.",
+      "methods": [],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "QuestionnaireNames": {
+      "docs": "Texts of a `Questionnaire`, for other languages.",
+      "methods": [],
+      "members": [
+        {
+          "name": "previous",
+          "type": "SharedString",
+          "docs": "Goes back."
+        },
+        {
+          "name": "next",
+          "type": "SharedString",
+          "docs": "Goes on with an answer."
+        },
+        {
+          "name": "skip",
+          "type": "SharedString",
+          "docs": "Goes on without an answer."
+        },
+        {
+          "name": "finish",
+          "type": "SharedString",
+          "docs": "Goes on from the last question."
+        },
+        {
+          "name": "progress",
+          "type": "fn(usize, usize) -> SharedString",
+          "docs": "Where the user is, from the number of the question and how many there are."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "Questionnaire": {
+      "docs": "Short questions, one at a time.\n\nThe keys 1 to 9 pick a choice. It is a view: create it once with `cx.new` and keep the `Entity`. It emits `QuestionnaireFinish`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>",
+            "questions: impl IntoIterator<Item = Question>",
+            "cx: &mut Context<Self>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates it at the first question. `label` is the name announced by screen readers."
+        },
+        {
+          "name": "names",
+          "params": [
+            "names: QuestionnaireNames"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Changes the texts, for other languages."
+        },
+        {
+          "name": "current",
+          "params": [],
+          "returns": "usize",
+          "associated": false,
+          "docs": "Index of the question on screen."
+        },
+        {
+          "name": "answers",
+          "params": [],
+          "returns": "&[Answer]",
+          "associated": false,
+          "docs": "Answers so far, one for each question."
+        },
+        {
+          "name": "restart",
+          "params": [
+            "cx: &mut Context<Self>"
+          ],
+          "returns": null,
+          "associated": false,
+          "docs": "Goes back to the first question and forgets the answers."
+        }
+      ],
+      "members": [],
+      "styled": false,
       "children": false,
       "kind": "struct"
     },
@@ -3659,6 +5499,25 @@
       "children": true,
       "kind": "struct"
     },
+    "Shimmer": {
+      "docs": "Text with a light that passes over it, for work whose end is not known, such as an answer that is on its way.\n\nScreen readers announce the text. The light stands still when the application asks GPUI for reduced motion. For work without words, use `Spinner`.\n\n`Styled` methods adjust the text, for example `.text_sm()`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a text with the light. The `id` must be unique in the window."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
     "ShortcutInput": {
       "docs": "Field that records a keyboard shortcut, for the settings of an application.\n\nIt is controlled: the caller keeps the shortcut and updates it in `on_change`. The shortcut is text written like a GPUI key binding, such as `ctrl-shift-p`, so it can be saved as it is, shown with `Kbd::shortcut` and bound with `KeyBinding::load`. It only records: the application binds the action.\n\nEnter, Space or a click start recording. The first combination that counts as a shortcut ends it: a function key, or any other key pressed with Ctrl, Alt or the Command, Windows or Super key. Shift alone does not count, because it only writes capitals and symbols. Escape cancels, as does leaving the field. Tab and Shift Tab cancel and move on. While it records, the key bindings of the application do not run.",
       "methods": [
@@ -4043,6 +5902,90 @@
       "children": false,
       "kind": "struct"
     },
+    "SortableMove": {
+      "docs": "New place of an item of a `Sortable`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "from",
+          "type": "usize",
+          "docs": "Where the item is."
+        },
+        {
+          "name": "to",
+          "type": "usize",
+          "docs": "Where to insert it, after removing it from its old place."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "SortableItem": {
+      "docs": "Item of a `Sortable`. Children go after the title, for example a `Badge` or a `Switch`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an item. The `id` must be unique in the list and stay the same when the item moves."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "Sortable": {
+      "docs": "List that the user puts in order.\n\nEach item has a handle: drag it, or focus it and press Up, Down, Home or End. It is controlled: the caller keeps the order and changes it in `on_move`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty list. `label` is the name announced by screen readers. The `id` must be unique in the window."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = SortableItem>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds items, in the order of the list."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, the items stay where they are."
+        },
+        {
+          "name": "on_move",
+          "params": [
+            "handler: impl Fn(&SortableMove, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called when the user moves an item."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
     "Spinner": {
       "docs": "Turning circle for work of unknown length.\n\nIt stands still when the application asks GPUI for reduced motion. For work that can be measured, use `Progress`. A `Button` has its own `loading` state.",
       "methods": [
@@ -4073,6 +6016,62 @@
           "returns": "Self",
           "associated": false,
           "docs": "Sets the color. Without it, the spinner takes the color of the text."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "StatusVariant": {
+      "docs": "What the dot of a `Status` says.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Neutral",
+          "type": null,
+          "docs": "Nothing going on: offline, paused, draft."
+        },
+        {
+          "name": "Success",
+          "type": null,
+          "docs": "Available or working: online, connected."
+        },
+        {
+          "name": "Warning",
+          "type": null,
+          "docs": "Needs some care: away, slow."
+        },
+        {
+          "name": "Destructive",
+          "type": null,
+          "docs": "Not available or failed: busy, disconnected."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Status": {
+      "docs": "State of a person, a device or a service: a colored dot and its name.\n\nThe name is always visible, because color alone does not reach everyone. For a label that stands out more, use `Badge`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a neutral status."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: StatusVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the color of the dot."
         }
       ],
       "members": [],
@@ -4570,6 +6569,177 @@
       "children": false,
       "kind": "struct"
     },
+    "Time": {
+      "docs": "Time of a day, without a date or a time zone.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "hour: u8",
+            "minute: u8",
+            "second: u8"
+          ],
+          "returns": "Option<Self>",
+          "associated": true,
+          "docs": "Creates a time, or `None` if it does not exist. The hour goes from 0 to 23."
+        },
+        {
+          "name": "hour",
+          "params": [],
+          "returns": "u8",
+          "associated": false,
+          "docs": "Hour, from 0 to 23."
+        },
+        {
+          "name": "minute",
+          "params": [],
+          "returns": "u8",
+          "associated": false,
+          "docs": "Minute, from 0 to 59."
+        },
+        {
+          "name": "second",
+          "params": [],
+          "returns": "u8",
+          "associated": false,
+          "docs": "Second, from 0 to 59."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "TimeFieldNames": {
+      "docs": "Words a `TimeField` shows and announces. The default is English.",
+      "methods": [],
+      "members": [
+        {
+          "name": "hour",
+          "type": "SharedString",
+          "docs": "Name of the hour for screen readers."
+        },
+        {
+          "name": "minute",
+          "type": "SharedString",
+          "docs": "Name of the minute for screen readers."
+        },
+        {
+          "name": "second",
+          "type": "SharedString",
+          "docs": "Name of the second for screen readers."
+        },
+        {
+          "name": "period",
+          "type": "SharedString",
+          "docs": "Name of the part that picks the half of the day, for screen readers."
+        },
+        {
+          "name": "am",
+          "type": "SharedString",
+          "docs": "Hours before noon."
+        },
+        {
+          "name": "pm",
+          "type": "SharedString",
+          "docs": "Hours from noon."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "TimeField": {
+      "docs": "Field for a time of the day, edited one part at a time.\n\nIt is controlled: the caller keeps the time, passes it to `value` and updates it in `on_change`. It gives `None` while a part is empty.\n\nTab stops once in the field, and Left and Right move between the parts. Digits write a part and go on to the next one when it is complete. Up and Down change it by one, and Backspace empties it. With `twelve_hours`, the first letters of AM and PM pick one of them.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty field with hours from 0 to 23 and minutes. Screen readers announce `label`. The `id` must be unique in the window."
+        },
+        {
+          "name": "value",
+          "params": [
+            "value: Option<Time>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the current time."
+        },
+        {
+          "name": "twelve_hours",
+          "params": [
+            "twelve_hours: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows hours from 1 to 12, with AM or PM."
+        },
+        {
+          "name": "seconds",
+          "params": [
+            "seconds: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows the seconds. Without them, a new time has 0 seconds and an edited one keeps the seconds it had."
+        },
+        {
+          "name": "names",
+          "params": [
+            "names: TimeFieldNames"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the words, for other languages."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: ControlSize"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size."
+        },
+        {
+          "name": "disabled",
+          "params": [
+            "disabled: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "When disabled, it takes neither focus nor edits."
+        },
+        {
+          "name": "invalid",
+          "params": [
+            "invalid: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Marks the time as invalid."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&Option<Time>, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the time the user entered, or `None` when they emptied a part of it."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "TitleBar": {
       "docs": "Bar that takes the place of the title bar of the system, with room for an icon, a title and controls.\n\nOpen the window with `TitleBar::window_options` and put the bar at the top of it. The bar moves the window, and a double click does what it does in the system. On Windows and Linux it also draws the minimize, maximize and close buttons, and a right click opens the window menu. On macOS it leaves room for the buttons of the system. Wrap the root of the window with a `WindowFrame`, which draws the border and the resize edges that Linux then leaves out.\n\nWhat is added with `.child(...)`, `center` and `trailing` does not move the window. Everything else in the bar does.",
       "methods": [
@@ -4925,6 +7095,74 @@
       "children": false,
       "kind": "struct"
     },
+    "ToolWindow": {
+      "docs": "Small window with tools for another one, such as a palette of colors or an inspector.\n\nIt has the title bar of the library, does not minimize, and closes together with the window that opened it. Opening the same `id` again brings the window to the front instead of opening another.\n\nmacOS and Linux keep it above the window that opened it. On Windows it can go behind, because GPUI does not have this there yet. The browser has a single window, so there it fails to open.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<SharedString>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Describes a window of 280 by 360. The `id` must be unique in the application."
+        },
+        {
+          "name": "size",
+          "params": [
+            "size: Size<Pixels>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the size, with the title bar."
+        },
+        {
+          "name": "resizable",
+          "params": [
+            "resizable: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Lets the user resize it. It does not get smaller than its first size."
+        },
+        {
+          "name": "is_open",
+          "params": [
+            "id: &str",
+            "cx: &App"
+          ],
+          "returns": "bool",
+          "associated": true,
+          "docs": "Whether the window with this `id` is open."
+        },
+        {
+          "name": "close",
+          "params": [
+            "id: &str",
+            "cx: &mut App"
+          ],
+          "returns": null,
+          "associated": true,
+          "docs": "Closes the window with this `id`, if it is open."
+        },
+        {
+          "name": "open",
+          "params": [
+            "window: &Window",
+            "cx: &mut App",
+            "build: impl FnOnce(&mut Window, &mut Context<V>) -> V + 'static"
+          ],
+          "returns": "Task<Result<()>>",
+          "associated": false,
+          "docs": "Opens the window near the top right corner of `window`, or brings it to the front. The task gives an error when the system cannot open it."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "ToolbarItem": {
       "docs": "One action of a `Toolbar`.\n\nWith an icon it is a square button, with the label in a tooltip. Without one, the button shows the label.",
       "methods": [
@@ -5103,6 +7341,136 @@
       "children": true,
       "kind": "struct"
     },
+    "TraceStatus": {
+      "docs": "How a `TraceStep` goes.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Done",
+          "type": null,
+          "docs": "It ended well."
+        },
+        {
+          "name": "Running",
+          "type": null,
+          "docs": "It goes on now."
+        },
+        {
+          "name": "Pending",
+          "type": null,
+          "docs": "It waits for its turn."
+        },
+        {
+          "name": "Failed",
+          "type": null,
+          "docs": "It went wrong. Say why in the description or in the content."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "TraceStep": {
+      "docs": "Step of a `Trace`. With children, it opens and closes to show them.\n\nIt is controlled: the caller keeps the value, passes it to `open` and updates it in `on_change`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "title: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a step that ended well. The `id` must be unique in the trace."
+        },
+        {
+          "name": "description",
+          "params": [
+            "description: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds quiet text after the title, such as how long it took."
+        },
+        {
+          "name": "icon",
+          "params": [
+            "icon: IconName"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Changes the icon. Without it, the icon comes from the status."
+        },
+        {
+          "name": "status",
+          "params": [
+            "status: TraceStatus"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets how it goes."
+        },
+        {
+          "name": "open",
+          "params": [
+            "open: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets whether the content shows."
+        },
+        {
+          "name": "on_change",
+          "params": [
+            "handler: impl Fn(&bool, &mut Window, &mut App) + 'static"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Called with the new value when the user opens or closes it."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": true,
+      "kind": "struct"
+    },
+    "Trace": {
+      "docs": "What a longer work did, step by step, such as the answer of an assistant, a build or an import.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "label: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty trace. `label` is the name announced by screen readers. The `id` must be unique in the window."
+        },
+        {
+          "name": "step",
+          "params": [
+            "step: TraceStep"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds a step."
+        },
+        {
+          "name": "steps",
+          "params": [
+            "steps: impl IntoIterator<Item = TraceStep>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Adds several steps."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
     "TreeNode": {
       "docs": "A node of a `Tree`, such as a file or a folder.\n\nA node with `children` is a branch, which opens and closes.\n\nTo load the children only when the user opens a branch, say that it [has them](Self::has_children), load them in `Tree::on_toggle` and pass them on a later render. While an open branch has none, a spinner takes the place of its arrow. If there turn out to be none, pass `has_children(false)`.",
       "methods": [
@@ -5247,6 +7615,178 @@
       ],
       "members": [],
       "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "HeadingLevel": {
+      "docs": "Importance of a `Heading`. A page starts with `One` and does not skip levels, because screen readers use them to move through the page.",
+      "methods": [],
+      "members": [
+        {
+          "name": "One",
+          "type": null,
+          "docs": "Title of the page, 30px."
+        },
+        {
+          "name": "Two",
+          "type": null,
+          "docs": "Section, 24px."
+        },
+        {
+          "name": "Three",
+          "type": null,
+          "docs": "Part of a section, 20px."
+        },
+        {
+          "name": "Four",
+          "type": null,
+          "docs": "Smallest title, 16px."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Heading": {
+      "docs": "Title of a page or of a part of it.\n\n`Styled` methods adjust it, for example `.mt_6()`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>",
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a heading of the second level. The `id` must be unique in the window."
+        },
+        {
+          "name": "level",
+          "params": [
+            "level: HeadingLevel"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the level."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "ParagraphVariant": {
+      "docs": "Appearance of a `Paragraph`.",
+      "methods": [],
+      "members": [
+        {
+          "name": "Body",
+          "type": null,
+          "docs": "Running text."
+        },
+        {
+          "name": "Lead",
+          "type": null,
+          "docs": "Opening of a page, larger and softer."
+        },
+        {
+          "name": "Muted",
+          "type": null,
+          "docs": "Supporting text."
+        },
+        {
+          "name": "Small",
+          "type": null,
+          "docs": "Smallest text, for notes and captions."
+        },
+        {
+          "name": "Quote",
+          "type": null,
+          "docs": "Words of someone else, with a line beside them."
+        }
+      ],
+      "styled": false,
+      "children": false,
+      "kind": "enum"
+    },
+    "Paragraph": {
+      "docs": "Block of text that wraps.\n\n`Styled` methods adjust it, for example `.max_w(px(560.))`.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a paragraph of running text."
+        },
+        {
+          "name": "variant",
+          "params": [
+            "variant: ParagraphVariant"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the appearance."
+        }
+      ],
+      "members": [],
+      "styled": true,
+      "children": false,
+      "kind": "struct"
+    },
+    "Code": {
+      "docs": "Short piece of code inside a text, such as a command or a file name.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "text: impl Into<SharedString>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates a piece of code."
+        }
+      ],
+      "members": [],
+      "styled": false,
+      "children": false,
+      "kind": "struct"
+    },
+    "TextList": {
+      "docs": "List of short texts, with dots or numbers.",
+      "methods": [
+        {
+          "name": "new",
+          "params": [
+            "id: impl Into<ElementId>"
+          ],
+          "returns": "Self",
+          "associated": true,
+          "docs": "Creates an empty list with dots. The `id` must be unique in the window."
+        },
+        {
+          "name": "items",
+          "params": [
+            "items: impl IntoIterator<Item = T>"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Sets the items, in the order they appear."
+        },
+        {
+          "name": "ordered",
+          "params": [
+            "ordered: bool"
+          ],
+          "returns": "Self",
+          "associated": false,
+          "docs": "Shows a number instead of a dot, for steps where the order matters."
+        }
+      ],
+      "members": [],
+      "styled": false,
       "children": false,
       "kind": "struct"
     },
@@ -5459,6 +7999,21 @@
           "docs": "Destructive action and error."
         },
         {
+          "name": "info",
+          "type": "Hsla",
+          "docs": "Something worth knowing."
+        },
+        {
+          "name": "success",
+          "type": "Hsla",
+          "docs": "Something that worked or is available."
+        },
+        {
+          "name": "warning",
+          "type": "Hsla",
+          "docs": "Something that may need care."
+        },
+        {
           "name": "border",
           "type": "Hsla",
           "docs": "Dividers and surface outlines."
@@ -5472,6 +8027,11 @@
           "name": "ring",
           "type": "Hsla",
           "docs": "Focus ring."
+        },
+        {
+          "name": "charts",
+          "type": "[Hsla; 5]",
+          "docs": "Series of a chart, in order. Neighbors stay apart for people who see fewer colors, so keep that in mind when you change them."
         }
       ],
       "styled": false,
@@ -5538,6 +8098,11 @@
           "name": "font_family",
           "type": "SharedString",
           "docs": "Interface font family."
+        },
+        {
+          "name": "mono_font_family",
+          "type": "SharedString",
+          "docs": "Font family of code, with characters of the same width."
         },
         {
           "name": "radius",

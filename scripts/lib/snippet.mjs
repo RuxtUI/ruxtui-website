@@ -131,6 +131,7 @@ export function snippet(source) {
       .map(([, name, value]) => dedent(`let ${name} = ${value};`));
     parts.unshift(...created.statements, ...fields);
   }
+  if (parts.length === 0) return source.trim();
   return parts.reduce((text, part, index) => {
     const compact = !part.includes('\n') && !parts[index - 1].includes('\n');
     return `${text}${compact ? '\n' : '\n\n'}${part}`;

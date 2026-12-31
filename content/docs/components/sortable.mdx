@@ -1,0 +1,30 @@
+---
+title: Sortable
+description: A list that the user puts in order.
+---
+
+<Example id="sortable/tasks" title="Sortable: tasks" />
+
+## Usage
+
+```rust
+Sortable::new("tasks", "Tasks")
+    .items(["Write", "Review"].map(|task| SortableItem::new(task, task)))
+    .on_move(|change, _window, _cx| println!("{} to {}", change.from, change.to));
+```
+
+Each item has a handle: drag it, or focus it and press Up, Down, Home or End. It is controlled: the caller keeps the order and changes it in `on_move`.
+
+## API
+
+### Sortable
+
+<ApiTable name="Sortable" />
+
+### SortableItem
+
+<ApiTable name="SortableItem" />
+
+### SortableMove
+
+<ApiTable name="SortableMove" />

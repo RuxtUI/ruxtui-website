@@ -1,0 +1,35 @@
+---
+title: Tool Window
+description: A small window with tools for another one, such as a palette or an inspector.
+---
+
+<Example id="tool_window/palette" title="Tool Window: palette" />
+
+## Usage
+
+```rust
+struct Palette;
+
+impl Render for Palette {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        "Colors"
+    }
+}
+
+fn show_palette(window: &mut Window, cx: &mut App) {
+    ToolWindow::new("palette", "Colors")
+        .size(size(px(240.), px(320.)))
+        .open(window, cx, |_, _| Palette)
+        .detach_and_log_err(cx);
+}
+```
+
+It has the title bar of the library, does not minimize, and closes together with the window that opened it. Opening the same `id` again brings the window to the front instead of opening another.
+
+macOS and Linux keep it above the window that opened it. On Windows it can go behind, because GPUI does not have this there yet. The browser has a single window, so there it fails to open.
+
+## API
+
+### ToolWindow
+
+<ApiTable name="ToolWindow" />

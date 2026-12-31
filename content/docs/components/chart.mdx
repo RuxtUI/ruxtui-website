@@ -1,0 +1,53 @@
+---
+title: Chart
+description: Bars, lines or areas over a list of categories, such as months.
+---
+
+<Example id="chart/bars" title="Chart: bars" tall />
+
+## Usage
+
+```rust
+Chart::new("visitors", "Visitors by month", ["January", "February", "March"])
+    .kind(ChartKind::Line)
+    .series(ChartSeries::new("Desktop", [186., 305., 237.]))
+    .series(ChartSeries::new("Mobile", [80., 200., 120.]));
+```
+
+The pointer and the arrow keys show the values of a category. Screen readers announce every value. The colors come from `ThemeColors::charts`, which has five: group what goes past that.
+
+It fills the width of its container. `Styled` methods adjust it, and `.h(...)` sets the height of the whole chart.
+
+## Examples
+
+### Stacked bars
+
+They show the total and what it is made of.
+
+<Example id="chart/stacked" title="Chart: stacked bars" tall />
+
+### Line
+
+For how something changes.
+
+<Example id="chart/line" title="Chart: line" tall />
+
+### Area
+
+Like a line, with weight on the amount.
+
+<Example id="chart/area" title="Chart: area" tall />
+
+## API
+
+### Chart
+
+<ApiTable name="Chart" />
+
+### ChartKind
+
+<ApiTable name="ChartKind" />
+
+### ChartSeries
+
+<ApiTable name="ChartSeries" />

@@ -1,0 +1,32 @@
+---
+title: Bubble
+description: A balloon with one part of a conversation.
+---
+
+<Example id="bubble/variants" title="Bubble: variants" tall />
+
+## Usage
+
+```rust
+Bubble::new("See you tomorrow").variant(BubbleVariant::Secondary);
+```
+
+It is as wide as its content, up to 80% of the container. Put it in a [Message](/docs/components/message), which places it on the side of who wrote it and announces its text. Children go under the text.
+
+## Examples
+
+### Reactions
+
+They hang over the bottom edge.
+
+<Example id="bubble/reactions" title="Bubble: reactions" tall />
+
+## API
+
+### Bubble
+
+<ApiTable name="Bubble" />
+
+### BubbleVariant
+
+<ApiTable name="BubbleVariant" />

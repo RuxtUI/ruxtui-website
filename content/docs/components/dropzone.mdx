@@ -1,0 +1,27 @@
+---
+title: Dropzone
+description: An area that takes files dropped on it.
+---
+
+<Example id="dropzone/photos" title="Dropzone: files" tall />
+
+## Usage
+
+```rust
+Dropzone::new("photos", "Drop photos here or click to choose")
+    .description("PNG or JPG, up to 10 MB")
+    .multiple(true)
+    .on_choose(|paths, _window, _cx| println!("{paths:?}"));
+```
+
+A click, Enter or Space open the dialog of the system, for who does not drag.
+
+It only hands the paths over: show the files with [Attachment](/docs/components/attachment). It takes every kind of file, so check them in `on_choose`. For a single path in a form, use [File Field](/docs/components/file-field).
+
+`Styled` methods adjust it, for example `.h(px(240.))`.
+
+## API
+
+### Dropzone
+
+<ApiTable name="Dropzone" />
