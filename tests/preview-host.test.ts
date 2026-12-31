@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-import { guardFocus, hasGraphics, start } from '../public/preview/host.mjs';
+import { guardFocus, hasGraphics, initialize, start } from '../public/preview/host.mjs';
 
 const originalFocus = HTMLElement.prototype.focus;
 let sent: string[];
@@ -82,4 +82,16 @@ test('holds focus back until the reader enters the preview', () => {
   field.blur();
   field.focus();
   expect(document.activeElement).toBe(field);
+});
+
+test('downloads the module again without the cache when the first try fails', async () => {
+  const load = vi.fn().mockRejectedValueOnce(new TypeError('aborted')).mockResolvedValue(null);
+  await initialize({ default: load }, 'https://ruxtui.com/module.wasm');
+  expect(load).toHaveBeenCalledTimes(2);
+  expect(load.mock.calls[1][0].module_or_path.cache).toBe('no-store');
+
+  load.mockReset().mockRejectedValue(new TypeError('offline'));
+  await expect(initialize({ default: load }, 'https://ruxtui.com/module.wasm')).rejects.toThrow(
+    'offline',
+  );
 });

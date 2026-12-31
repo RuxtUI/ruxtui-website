@@ -2,8 +2,20 @@ const DOUBLE_ESCAPE_MS = 1000;
 
 async function loadShowcase(version) {
   const showcase = await import(/* @vite-ignore */ `/showcase/ruxtui_showcase.js?v=${version}`);
-  await showcase.default({ module_or_path: `/showcase/ruxtui_showcase_bg.wasm?v=${version}` });
+  await initialize(showcase, `/showcase/ruxtui_showcase_bg.wasm?v=${version}`);
   return showcase;
+}
+
+/**
+ * Two previews that download the module at the same time share one cache entry, and Chrome
+ * drops the download of one of them when it cannot write it. The second try skips the cache.
+ */
+export async function initialize(showcase, url) {
+  try {
+    await showcase.default({ module_or_path: url });
+  } catch {
+    await showcase.default({ module_or_path: new Request(url, { cache: 'no-store' }) });
+  }
 }
 
 export async function hasGraphics(view) {
