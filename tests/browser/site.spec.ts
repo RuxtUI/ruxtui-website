@@ -193,7 +193,12 @@ test('keeps the header over the sidebar at the end of a page', async ({ page }) 
   await page.locator('footer').getByRole('link', { name: 'llms.txt' }).scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   const logo = page.locator('#nd-subnav').getByRole('link', { name: 'RuxtUI' });
-  await logo.click({ trial: true });
+  // A click scrolls the page, so ask what is under the pointer instead.
+  const onTop = await logo.evaluate((link) => {
+    const { x, y, width, height } = link.getBoundingClientRect();
+    return link.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+  });
+  expect(onTop).toBe(true);
   await expect(page.locator('footer')).toBeInViewport();
 });
 
