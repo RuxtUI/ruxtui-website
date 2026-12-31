@@ -2,21 +2,21 @@ import type { Metadata } from 'next';
 
 import { SampleColumns } from '@/components/samples';
 import { ThemeBuilder } from '@/components/theme-builder';
-import { createRoute } from '@/lib/site';
+import { customizeRoute } from '@/lib/site';
 import { THEME_FONTS } from '@/lib/theme-fonts';
 
-const title = 'Create a theme for your GPUI app';
+const title = 'Customize the theme of your GPUI app';
 const description =
   'Pick the colors, corners and font of RuxtUI, see them on the components and copy the Rust code of the theme.';
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: createRoute },
-  openGraph: { title, description, url: createRoute },
+  alternates: { canonical: customizeRoute },
+  openGraph: { title, description, url: customizeRoute },
 };
 
-export default function CreatePage() {
+export default function CustomizePage() {
   return (
     <ThemeBuilder fonts={THEME_FONTS}>
       <SampleColumns />

@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import CreatePage from '@/app/(home)/create/page';
+import CustomizePage from '@/app/(home)/customize/page';
 import { CodeDialog } from '@/components/code-dialog';
 import { CopyButton } from '@/components/copy-button';
 import { RustLines } from '@/components/rust-lines';
@@ -229,7 +229,7 @@ test('opens the code over the page and closes it', () => {
 });
 
 test('draws the components on the page and keeps them out of the way of assistive tools', () => {
-  const html = renderToStaticMarkup(<CreatePage />);
+  const html = renderToStaticMarkup(<CustomizePage />);
   expect(html.match(/<h1/g)).toHaveLength(1);
   const drawings = html.slice(html.indexOf('Builds this week') - 2000);
   expect(html).toContain('Builds this week');

@@ -5,6 +5,9 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  async redirects() {
+    return [{ source: '/create', destination: '/customize', permanent: true }];
+  },
   async rewrites() {
     return [
       { source: '/docs.md', destination: '/llms.mdx/docs.md' },

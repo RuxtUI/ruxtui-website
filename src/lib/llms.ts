@@ -11,7 +11,7 @@ import {
   componentsRoute,
   coreUrl,
   crateUrl,
-  createRoute,
+  customizeRoute,
   dependencyCommand,
   docsRoute,
   examplesRoute,
@@ -108,7 +108,7 @@ ${[
   ),
   link(
     'Theme builder',
-    absoluteUrl(createRoute),
+    absoluteUrl(customizeRoute),
     'picks colors and corners and writes the Rust code.',
   ),
   link('Source code', coreUrl, 'the library and the Showcase application.'),

@@ -3,7 +3,7 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import {
   componentsRoute,
   coreUrl,
-  createRoute,
+  customizeRoute,
   docsRoute,
   examplesRoute,
   faqRoute,
@@ -33,6 +33,6 @@ export const searchLinks: [string, string][] = [
   ['Install RuxtUI', `${docsRoute}/installation`],
   ['Browse the components', componentsRoute],
   ['See complete screens', examplesRoute],
-  ['Create a theme', createRoute],
+  ['Customize the theme', customizeRoute],
   ['Questions and answers', faqRoute],
 ];

@@ -79,7 +79,7 @@ test('lists pages in the sitemap and creates social images', async () => {
   const entries = sitemap();
   expect(entries).toHaveLength(source.getPages().length + 3);
   const urls = entries.map(({ url }) => url);
-  for (const route of ['/docs/components', '/examples', '/create']) {
+  for (const route of ['/docs/components', '/examples', '/customize']) {
     expect(urls).toContain(`http://localhost:3000${route}`);
   }
   expect((await OpenGraphImage()).headers.get('content-type')).toBe('image/png');

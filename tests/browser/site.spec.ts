@@ -94,7 +94,7 @@ test('scrolls the page with the pointer over a preview', async ({ page }) => {
 for (const path of [
   '/',
   '/examples',
-  '/create',
+  '/customize',
   '/docs/installation',
   '/docs/faq',
   '/docs/components',
@@ -214,7 +214,7 @@ test('centers the footer on a phone, with the badge between the links and the si
   expect(Math.abs(center(signature) - middle)).toBeLessThanOrEqual(1);
 });
 
-for (const path of ['/', '/create', '/docs/faq', '/docs/components/button']) {
+for (const path of ['/', '/customize', '/docs/faq', '/docs/components/button']) {
   test(`opens other sites in a new tab: ${path}`, async ({ page }) => {
     await page.goto(path);
     const external = page.locator('a[href^="http"]');
@@ -254,7 +254,7 @@ test('runs a complete screen and shows its code', async ({ page }) => {
 test('creates a theme and copies its Rust code', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/create');
+  await page.goto('/customize');
   await page.getByRole('button', { name: 'Teal' }).click();
   await page.getByRole('button', { name: 'Rivet' }).click();
   await page.getByRole('button', { name: 'Get code' }).click();
